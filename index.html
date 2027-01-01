@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yasir Ramjan Nadaf — Developer, Ethical Hacker, Builder</title>
+<title>Yasir Ramjan Nadaf: developer, ethical hacker, builder</title>
 <meta name="description" content="Yasir Ramjan Nadaf builds AI tools, security systems and automation in Bengaluru. See Night Warden, SignerShield, CHASE and ReFound.">
 <meta property="og:title" content="Yasir Ramjan Nadaf">
 <meta property="og:description" content="Yasir Ramjan Nadaf builds AI tools, security systems and automation in Bengaluru. See Night Warden, SignerShield, CHASE and ReFound.">
@@ -71,18 +71,20 @@ nav::after{content:'';position:absolute;inset:auto 0 0;height:2px;background:var
 .nav-links::before{content:'';position:absolute;left:0;top:0;height:100%;width:var(--w,0);transform:translateX(var(--x,0));background:rgba(255,255,255,.09);border-radius:9px;transition:transform .7s var(--spring),width .7s var(--spring)}
 .nav-links a{position:relative;display:block;padding:9px 16px;font-size:15px;color:var(--t2);text-decoration:none;transition:color .2s}
 .nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
-.nav-cta{font-size:15px;font-weight:500;text-decoration:none;padding:9px 18px;border:1px solid var(--line);border-radius:9px;transition:background .2s,color .2s,border-color .2s}
-.nav-cta:hover{background:var(--acc);border-color:var(--acc);color:#000}
+.nav-cta{font-size:15px;font-weight:500;text-decoration:none;padding:9px 18px;border:1px solid var(--line);border-radius:9px;--ink:var(--acc);transition:--fill .6s var(--out),color .2s,border-color .2s}
+.nav-cta:hover{border-color:var(--acc);color:#000}
 
-/* BUTTONS */
-.btn-p,.btn-s,.btn-g{display:inline-block;font-weight:500;text-decoration:none;border-radius:10px;border:1px solid transparent;transition:background .2s,border-color .2s,color .2s,transform .15s,translate .35s var(--out)}
-.btn-p{font-size:16px;padding:13px 26px;background:var(--acc);color:#000}
-.btn-p:hover{background:#FF7A42}
-.btn-s{font-size:16px;padding:13px 26px;background:rgba(12,12,14,.7);border-color:rgba(255,255,255,.22);color:var(--text)}
-.btn-s:hover{border-color:var(--text)}
-.btn-g{flex:1 1 150px;font-size:18px;padding:20px 24px;color:var(--text);background:rgba(19,19,22,.85);border-color:rgba(255,255,255,.24)}
+/* BUTTONS. Colour floods in from the side the pointer came from, and drains out where it leaves */
+@property --fill{syntax:'<length>';inherits:false;initial-value:-2px}
+.btn-p,.btn-s,.btn-g,.nav-cta{background-image:radial-gradient(circle at var(--px,50%) var(--py,50%),var(--ink) var(--fill),transparent calc(var(--fill) + 1px))}
+@media(hover:hover){.btn-p:hover,.btn-s:hover,.btn-g:hover,.nav-cta:hover{--fill:360px}}
+.btn-p,.btn-s,.btn-g{display:inline-block;font-weight:500;text-decoration:none;border-radius:10px;border:1px solid transparent;transition:--fill .6s var(--out),background-color .2s,border-color .2s,color .2s,transform .15s,translate .35s var(--out)}
+.btn-p{font-size:16px;padding:13px 26px;background-color:var(--acc);--ink:var(--text);color:#000}
+.btn-s{font-size:16px;padding:13px 26px;background-color:rgba(12,12,14,.7);--ink:var(--text);border-color:rgba(255,255,255,.22);color:var(--text)}
+@media(hover:hover){.btn-s:hover{border-color:var(--text);color:#000}}
+.btn-g{flex:1 1 150px;font-size:18px;padding:20px 24px;color:var(--text);background-color:rgba(19,19,22,.85);--ink:#33190F;border-color:rgba(255,255,255,.24)}
 .btn-g:hover{border-color:var(--acc)}
-.btn-g[aria-pressed=true]{background:#33190F;border-color:var(--acc)}
+.btn-g[aria-pressed=true]{background-color:#33190F;border-color:var(--acc)}
 .btn-p:active,.btn-s:active,.btn-g:active{transform:scale(.96)}
 
 /* HERO */
@@ -112,7 +114,7 @@ html:not(.gl) .tip{display:none}
 
 /* GAME */
 .game{padding-block:clamp(90px,15vh,170px) clamp(30px,5vh,60px)}
-.game .big{max-width:17em;font-size:clamp(31px,4.5vw,66px)}
+.game .big{max-width:12.6em;font-size:clamp(31px,4.5vw,66px)}
 .game-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;margin-top:64px;scroll-margin-top:88px}
 .game-grid .stage{height:460px}
 .game-text{min-height:460px}
@@ -136,12 +138,13 @@ html:not(.gl) .tip{display:none}
 .game-list .lnk{padding:0}
 
 /* PROJECTS */
-.projects{padding-top:clamp(60px,9vh,100px)}
+.projects{padding-top:clamp(60px,9vh,100px);scroll-margin-top:14px}
 .proj{display:grid;gap:28px clamp(28px,4.5vw,68px);padding-top:clamp(96px,20vh,200px);scroll-margin-top:calc(96px - clamp(96px,20vh,200px))}
 /* Every project title is sized to fill the page width: --em is how wide the word is */
 .big+.proj{padding-top:clamp(64px,10vh,100px);scroll-margin-top:0}
 .proj-hd{grid-column:1/-1;min-width:0;container-type:inline-size}
-.proj-name{font-family:var(--d);font-weight:800;font-size:calc(100cqi/var(--em));line-height:.95;letter-spacing:-.045em;white-space:nowrap}
+.proj-name{font-family:var(--d);font-weight:800;font-size:calc(100cqi/var(--em));line-height:.95;letter-spacing:-.045em;white-space:nowrap;position:relative}
+.proj-name i,.contact-h i{display:inline-block;font-style:normal;transition:translate .45s var(--out),rotate .45s var(--out)}
 .proj-code{font-size:clamp(18px,1.9vw,25px);color:var(--t2);line-height:1.4;margin-top:14px}
 .shot{min-width:0}
 .shot button{display:block;width:100%;background:none;border:0;border-radius:12px;box-shadow:0 0 0 1px var(--line);cursor:zoom-in}
@@ -209,7 +212,7 @@ html:not(.gl) .tip{display:none}
 /* CONTACT */
 .contact{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-block:140px 90px;margin-top:clamp(60px,12vh,140px)}
 .contact>*{position:relative}
-.contact-h{font-family:var(--d);font-weight:800;font-size:min(132px,calc((100vw - 2*var(--gut) - 15px)/8.5));line-height:.94;letter-spacing:-.045em;filter:drop-shadow(0 0 7px var(--bg)) drop-shadow(0 0 7px var(--bg));pointer-events:none}
+.contact-h{font-family:var(--d);font-weight:800;font-size:min(132px,calc((100vw - 2*var(--gut) - 15px)/8.5));line-height:.94;letter-spacing:-.045em;white-space:nowrap;filter:drop-shadow(0 0 7px var(--bg)) drop-shadow(0 0 7px var(--bg));pointer-events:none}
 .contact-h em{font-style:normal;color:var(--acc)}
 .contact .stage{position:absolute;right:max(-50px,-3vw);bottom:-30px;width:min(52vw,680px);height:min(52vw,680px)}
 .mail{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:38px}
@@ -246,15 +249,48 @@ footer b{font-family:var(--d);font-weight:800;letter-spacing:.03em}
 .js .stack-row:not(.in) .ti{opacity:0}
 .in .ti{animation:drop .95s var(--spring) calc(var(--i)*35ms) backwards}
 @keyframes drop{from{opacity:0;transform:translateY(-70px) rotate(var(--r)) scale(.5)}}
+.game-q .w>span{transform:none;animation:word .7s var(--out) calc(var(--i)*20ms) backwards}
+@keyframes word{from{transform:translateY(118%) rotate(7deg)}}
+.game-btns>*{animation:rise .6s var(--out) .25s backwards}.game-btns>:nth-child(2){animation-delay:.33s}
+.case[open] .case-grid>div{animation:rise .7s var(--out) .08s backwards}
+.case[open] .case-grid>:nth-child(2){animation-delay:.15s}.case[open] .case-grid>:nth-child(3){animation-delay:.22s}.case[open] .case-grid>:nth-child(4){animation-delay:.29s}
+
+/* Each project's name arrives the way the project behaves */
+.js .proj-name:not(.in) i,.js .contact-h:not(.in) i{opacity:0}
+.js .proj-name{clip-path:inset(-.1em -100vw -.25em)}
+.js .proj-name.in{clip-path:inset(-2em -100vw);transition:clip-path 0s 2.4s}
+/* Night Warden: bolts slide home from above and below, and flash as they lock */
+#night-warden .in i{animation:bolt .8s calc(var(--i)*38ms) backwards;--y:-140%}
+#night-warden .in i:nth-of-type(even){--y:140%}
+@keyframes bolt{0%{transform:translateY(var(--y));color:var(--acc);animation-timing-function:cubic-bezier(.6,0,.1,1)}62%{transform:none;color:var(--acc);animation-timing-function:ease-out}72%{transform:scale(1.05,.95)}}
+/* SignerShield: the letters rush in, get held, and are let through */
+#signershield .in i{animation:held 1.15s calc(var(--i)*26ms) backwards}
+@keyframes held{0%{transform:translateX(50vw);opacity:0;animation-timing-function:var(--out)}32%{transform:translateX(.42em);opacity:.7;color:var(--acc)}64%{transform:translateX(.36em);opacity:.7;color:var(--acc);animation-timing-function:var(--spring)}}
+/* CHASE: a voice level meter */
+#chase .in i{transform-origin:50% 82%;animation:speak 1.5s calc(var(--i)*70ms) backwards}
+@keyframes speak{0%{transform:scaleY(.03);color:var(--acc)}16%{transform:scaleY(1.3)}30%{transform:scaleY(.25)}44%{transform:scaleY(1.16);color:var(--acc)}58%{transform:scaleY(.55)}74%{transform:scaleY(1.07)}87%{transform:scaleY(.95)}}
+/* ReFound: climbs out of the ground */
+#refound .proj-name:not(.in){clip-path:inset(-2em -100vw .04em)}
+#refound .proj-name.in{animation-name:swell,ground;animation-duration:auto,1.35s;animation-timeline:view(),auto;animation-range:entry 20% cover 42%,normal}
+#refound .in i{animation:unbury .9s calc(var(--i)*45ms) backwards;transform-origin:50% 100%}
+@keyframes ground{0%,99%{clip-path:inset(-2em -100vw .04em)}}
+@keyframes unbury{0%{transform:translateY(112%) rotate(var(--r))}10%{transform:translateY(84%) rotate(calc(var(--r)*-1))}20%{transform:translateY(88%) rotate(var(--r));animation-timing-function:cubic-bezier(.3,1.45,.5,1)}}
+/* Contact: the words are built, one dropped block at a time */
+.contact-h.in i{transform-origin:50% 84%;animation:brick 1.2s calc((var(--i) + 10)*35ms) backwards}
+.contact-h.in em i{animation-delay:calc((var(--i) - 10)*35ms)}
+@keyframes brick{0%{opacity:0;transform:translateY(-22vh) rotate(var(--r));animation-timing-function:cubic-bezier(.5,0,.95,.6)}8%{opacity:1}44%{transform:none;animation-timing-function:ease-out}52%{transform:scale(1.13,.78)}68%{transform:translateY(-.2em) scale(.97,1.05);animation-timing-function:ease-in}82%{transform:scale(1.04,.94)}}
 
 @media(prefers-reduced-motion:no-preference){
   @supports(animation-timeline:view()){
     nav::after{animation:bar linear both;animation-timeline:scroll(root)}
     .proj-name{animation:swell linear both;animation-timeline:view();animation-range:entry 20% cover 42%}
+    /* Scrolling away pulls the name into the globe, letter by letter */
+    .free .hero-name i{animation:suck linear both;animation-timeline:scroll(root);animation-range:calc(3vh + var(--i)*.7vh) calc(27vh + var(--i)*.9vh)}
     .lit{background:linear-gradient(var(--text),var(--text)) 0 0/0% 100% no-repeat,linear-gradient(#7C7874,#7C7874);-webkit-background-clip:text;background-clip:text;color:transparent;animation:lit linear both;animation-timeline:view();animation-range:cover 10% cover 38%}
   }
   @keyframes bar{to{transform:scaleX(1)}}
   @keyframes swell{from{font-weight:400}to{font-weight:800}}
+  @keyframes suck{45%{transform:translate(calc(var(--sx)*.4),calc(var(--sy)*.4)) rotate(calc(var(--r)*1.6)) scale(.86);opacity:1}to{transform:translate(var(--sx),var(--sy)) rotate(calc(var(--r)*9)) scale(.03);opacity:0}}
   @keyframes lit{to{background-size:100% 100%,auto}}
 }
 
@@ -382,7 +418,7 @@ footer b{font-family:var(--d);font-weight:800;letter-spacing:.03em}
       <a class="btn-p" href="https://github.com/ya5ir-dev/signershield" target="_blank" rel="noopener">See the SignerShield code</a>
     </div>
     <details class="case plate"><summary>Read the SignerShield case study</summary><div class="case-grid">
-      <div><h4>The problem</h4><p>In the Bybit attack, owners signed what looked like a normal transfer. It was really a call that replaced the wallet’s code. Enough valid signatures were not enough protection.</p></div>
+      <div><h4>The problem</h4><p>In the Bybit attack, owners signed what looked like a normal transfer. It was really a call that replaced the wallet’s code, and having enough valid signatures didn’t stop it.</p></div>
           <div><h4>How it works</h4><p>A Solidity guard sits on the Safe and checks each transaction before it runs. A separate decoder shows what a transaction really does, and Telegram alerts tell the owners about new ones.</p></div>
           <div><h4>Proof</h4><p>A replay runs the same attack twice on a local chain. Without the guard, the test wallet loses its 10 ETH. With it, one veto blocks the attack and the 10 ETH stays. There are 26 guard tests and 67 backend tests.</p></div>
           <div><h4>Known limits</h4><p>The delay is fixed when the guard is deployed. Any owner can veto, so one bad owner can also block good changes. It should never be attached to a wallet holding real funds.</p></div>
@@ -425,8 +461,8 @@ footer b{font-family:var(--d);font-weight:800;letter-spacing:.03em}
   <div class="about-top">
     <div class="plate">
       <h2 class="big split">I think<br>in systems.</h2>
-      <p class="say"><span class="lit">Not just code. Markets, behavior, risk, geopolitics, technology. Everything is a system with inputs, outputs, and leverage points. I find the leverage.</span></p>
-      <p class="about-p rv">I study what others overlook: the architecture beneath the surface, the mechanisms that actually drive outcomes. Building toward complete financial and intellectual independence.</p>
+      <p class="say"><span class="lit">I look at most things as systems: what goes in, what comes out, and where a small change does the most. That goes for markets, risk, behavior and geopolitics as much as code.</span></p>
+      <p class="about-p rv">I like the parts people skip, like how a thing is built underneath and why it turns out the way it does. I’m working toward being financially and intellectually independent.</p>
     </div>
     <div class="stage" data-stage="lever" aria-hidden="true"></div>
   </div>
@@ -500,8 +536,8 @@ footer b{font-family:var(--d);font-weight:800;letter-spacing:.03em}
 
 <section id="contact" class="contact wrap">
   <div class="stage" data-stage="plane" aria-hidden="true"></div>
-  <h2 class="contact-h split">Let’s build<br><em>something.</em></h2>
-  <p class="sub plate">Deep technical thinking, system design, AI engineering, security analysis. If that’s what you need, let’s talk.</p>
+  <h2 class="contact-h">Let’s build<br><em>something.</em></h2>
+  <p class="sub plate">If you’re working on something that needs system design, AI engineering or security analysis, send me an email.</p>
   <div class="mail plate"><a href="mailto:yasirrn786@gmail.com">yasirrn786@gmail.com</a><button type="button" class="btn-s copy" hidden>Copy email</button><span class="said" aria-live="polite" style="position:absolute;clip-path:inset(50%)"></span></div>
   <ul class="links plate">
     <li><a href="https://www.linkedin.com/in/yasir-nadaf/" target="_blank" rel="noopener"><b>LinkedIn</b><small>yasir-nadaf</small></a></li>
@@ -513,7 +549,7 @@ footer b{font-family:var(--d);font-weight:800;letter-spacing:.03em}
 </section>
 </main>
 
-<footer><b>YRN</b><span>Yasir Ramjan Nadaf, Bengaluru. Built with intention.</span><span>© 2027</span></footer>
+<footer><b>YRN</b><span>Yasir Ramjan Nadaf, Bengaluru</span><span>© 2027</span></footer>
 
 <dialog id="zoom" aria-label="Screenshot, full size"><button type="button" class="btn-s">Close</button></dialog>
 
@@ -523,20 +559,45 @@ const root=document.documentElement,still=matchMedia('(prefers-reduced-motion:re
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)};
 
 // ---------- Entrances ----------
-$$('.split').forEach(h=>{
+const split=h=>{
   let i=0;const walk=n=>{for(const c of [...n.childNodes]){
     if(c.nodeType===1) walk(c);
     else if(c.nodeType===3) c.replaceWith(...c.textContent.split(/(\s+)/).filter(Boolean).map(t=>{
       if(!t.trim()) return ' ';
       const o=document.createElement('span'),s=document.createElement('span');o.className='w';o.style.setProperty('--i',i++);s.textContent=t;o.append(s);return o}));
   }};walk(h);
-});
-const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-$$('.rv,.split,.stack-row').forEach(e=>seen.observe(e));
+};
+$$('.split').forEach(split);
+// One <i> per letter. The full words stay readable to screen readers through the label
+const chop=h=>{
+  const all=[],walk=n=>{for(const c of [...n.childNodes]){
+    if(c.nodeType===1) walk(c);
+    else c.replaceWith(...[...c.textContent].map(t=>{if(!t.trim()) return ' ';const l=document.createElement('i');l.textContent=t;l.ariaHidden=true;all.push(l);return l}));
+  }};
+  h.setAttribute('aria-label',h.innerText.replace(/\s+/g,' ').trim());walk(h);
+  all.forEach((l,i)=>{l.style.setProperty('--i',i);l.style.setProperty('--r',(Math.random()*32-16).toFixed(1)+'deg')});return all;
+};
+const named=$$('.proj-name,.contact-h').map(h=>[h,chop(h)]);
+const reveal=(what,edge)=>{const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{rootMargin:`0px 0px -${edge}% 0px`});$$(what).forEach(e=>seen.observe(e))};
+reveal('.rv,.split,.stack-row,.proj-name',8);reveal('.contact-h',25);
 const letters=$$('.hero-name .row').flatMap(r=>{const l=[...r.textContent].map(c=>{const i=document.createElement('i');i.textContent=c;return i});r.replaceChildren(...l);return l});
-letters.forEach((l,i)=>l.style.setProperty('--i',i));
+letters.forEach((l,i)=>{l.style.setProperty('--i',i);l.style.setProperty('--r',(i%2?1:-1)*(14+i%5*4)+'deg')});
+// Where each letter of the name has to travel to reach the middle of the globe
+const aim=()=>{const g=$('.globe').getBoundingClientRect(),n=$('.hero-name').getBoundingClientRect();letters.forEach(l=>{l.style.setProperty('--sx',g.left+g.width/2-n.left-l.offsetLeft-l.offsetWidth/2+'px');l.style.setProperty('--sy',g.top+g.height/2-n.top-l.offsetTop-l.offsetHeight/2+'px')})};
+// A shockwave moves the words too, at the speed it moves the dots
+const loose=[...letters,...named.flatMap(n=>n[1]),...$$('.ti')];
+function quake(x,y,power){
+  if(still.matches) return;
+  loose.map(el=>[el,el.getBoundingClientRect()]).forEach(([el,r])=>{
+    if(r.bottom<0||r.top>innerHeight) return;
+    const dx=r.left+r.width/2-x,dy=r.top+r.height/2-y,d=Math.hypot(dx,dy)||1,k=power*Math.exp(-d/480);if(k<.04) return;
+    const go=m=>`${dx/d*m*k}px ${dy/d*m*k}px`,a=(Math.random()*36-18)*k;
+    el.animate({translate:['0px 0px',go(46),go(-11),'0px 0px'],rotate:['0deg',a+'deg',a*-.3+'deg','0deg'],offset:[0,.2,.58,1]},{duration:900,delay:d/1.25,easing:'ease-out',composite:'add'});
+  });
+}
 // Start the opening once the name's font is here, or after a second without it
-Promise.race([document.fonts.load('800 90px Syne','Yasir').catch(()=>{}),new Promise(r=>setTimeout(r,1000))]).then(()=>root.classList.add('go'));
+Promise.race([document.fonts.load('800 90px Syne','Yasir').catch(()=>{}),new Promise(r=>setTimeout(r,1000))]).then(()=>{root.classList.add('go');setTimeout(()=>{aim();root.classList.add('free')},2600)});
+addEventListener('resize',aim);
 
 // ---------- Shapes: lists of [x, y, z, colour, part, size], roughly inside a unit sphere. "part" marks dots that move on their own ----------
 // Land map: 180x90 cells of 2 degrees, one bit each. From NASA imagery, see README.
@@ -741,7 +802,7 @@ void main(){float l=length(gl_PointCoord-.5),a=c.a*mix(smoothstep(.5,.34,l),1.,s
     return {...b,make:null,live:0,xyz,rgb,stale:false,bx:load(xyz),bc:load(rgb),temp:true};
   }
 
-  let H=0,w=0,over=0,dpr=1,pos=-1,t=1,last=0,raf=0,lag=16,lite=false,drawn=false,mouse=[0,0,0,0],shock=[0,0,9,0],bar=-1;
+  let H=0,w=0,over=0,dpr=1,pos=-1,t=1,last=0,raf=0,lag=16,lite=false,drawn=false,mouse=[0,0,0,0],shock=[0,0,9,0],goal=0,near=false;
   function size(){
     const r=cv.getBoundingClientRect();w=r.width;H=r.height;over=(H-innerHeight)/2;
     dpr=lite?1:Math.min(innerWidth<=640?2:1.6,devicePixelRatio||1);cv.width=w*dpr;cv.height=H*dpr;gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(u.W,w,H);wake();
@@ -779,6 +840,8 @@ void main(){float l=length(gl_PointCoord-.5),a=c.a*mix(smoothstep(.5,.34,l),1.,s
     const vh=innerHeight,y=scrollY,rs=stages.map(s=>s.el.getBoundingClientRect()),end=stages.length-1;
     let to=0;
     for(let j=1;j<=end;j++){const c=rs[j].top+rs[j].height/2-vh/2,v=clamp(1-(c-.1*vh)/(.66*vh));if(v>0) to=j-1+v}
+    // A menu or project link stops before the picture is in the middle, so finish it there instead of leaving loose dots
+    if(goal){if(to>goal-1&&to<goal){near=true;to=goal}else if(near) goal=0}
     if(y+vh>=root.scrollHeight-4) to=end;
     if(calm) to=Math.round(to);
     if(pos<0||calm) pos=to;
@@ -800,15 +863,18 @@ void main(){float l=length(gl_PointCoord-.5),a=c.a*mix(smoothstep(.5,.34,l),1.,s
       else paint(stages[i],stages[i+1],stages[i].shape,stages[i+1].shape,rs[i],rs[i+1],p);
     }else if(drawn){gl.clear(gl.COLOR_BUFFER_BIT);drawn=false}
     label(stages[0],rs[0],i===0&&p<.02&&(stages[0].m>.8)&&rs[0].bottom>0);
+    $('.tip').style.opacity=i===0&&p<.02?'':0;
     if(calm?stages.some(s=>s.held):drawn||pos!==to) raf=requestAnimationFrame(frame);
   }
   const wake=()=>{if(!raf&&w){last=performance.now();raf=requestAnimationFrame(frame)}};
   addEventListener('scroll',wake,{passive:true});
+  const jump=hash=>{const el=hash&&document.getElementById(hash.slice(1));goal=el?Math.max(0,stages.findIndex(s=>s.img&&el.contains(s.img))):0;near=false;wake()};
+  addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a) jump(a.hash)});jump(location.hash);
   // Phones fire resize each time the address bar moves, which changes nothing here
   let was='';new ResizeObserver(()=>{const k=cv.clientWidth+'x'+cv.clientHeight;if(k!==was){was=k;size()}else wake()}).observe(cv);
   new ResizeObserver(wake).observe(document.body);
   addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse[0]=e.clientX;mouse[1]=e.clientY;mouse[3]=e.buttons?0:performance.now()+1500}},{passive:true});
-  addEventListener('click',e=>{if(!still.matches&&(e.clientX||e.clientY)) shock=[e.clientX,e.clientY,0,1]});
+  addEventListener('click',e=>{if(!still.matches&&(e.clientX||e.clientY)){shock=[e.clientX,e.clientY,0,1];quake(e.clientX,e.clientY,1)}});
   cv.addEventListener('webglcontextlost',()=>{root.classList.remove('gl');stages.forEach(s=>s.img&&(s.img.style.opacity=1))});
   for(const s of stages){
     if(s.img){const fresh=()=>{s.shape.stale=true;wake()};s.img.addEventListener('load',fresh);continue}
@@ -816,7 +882,7 @@ void main(){float l=length(gl_PointCoord-.5),a=c.a*mix(smoothstep(.5,.34,l),1.,s
     s.el.addEventListener('pointermove',e=>{if(!s.held) return;const k=scale(s,s.el.getBoundingClientRect()),n=s.held[2]+(e.clientX-s.held[0])/k;s.vx=s.vx*.6+(n-s.spin)*60*.4;s.spin=n;s.nod=clamp(s.held[3]+(e.clientY-s.held[1])/k,-.9,.9)});
     for(const k of ['pointerup','pointercancel']) s.el.addEventListener(k,()=>{s.held=null;if(still.matches) s.vx=0});
   }
-  root.classList.add('gl');
+  root.classList.add('gl');if(still.matches) $('.tip').textContent='Spin the globe';
   function show(el,shape,time=1.5){
     const s=stages.find(s=>s.el===el);if(s.shape===shape) return;
     s.from=s.from&&s.m<1&&s.m>0?halfway(s):s.shape;s.shape=shape;s.m=0;s.time=time;if(shape===S.plane) s.sent=0;wake();
@@ -854,7 +920,7 @@ void main(){float l=length(gl_PointCoord-.5),a=c.a*mix(smoothstep(.5,.34,l),1.,s
   const button=(cls,text,fn)=>{const b=el('button',cls,text);b.type='button';b.onclick=fn;return b};
   function ask(i,focus){
     const k=Q[i];view.show(k.start);
-    $('.game-n').textContent=`Question ${i+1} of ${Q.length}`;$('.game-q').textContent=k.q;$('.game-a').replaceChildren();
+    $('.game-n').textContent=`Question ${i+1} of ${Q.length}`;$('.game-q').textContent=k.q;split($('.game-q'));$('.game-a').replaceChildren();
     $('.game-btns').replaceChildren(...k.a.map(([label,scene,out],n)=>{
       const b=button('btn-g',label,()=>{
         view.show(scene);picks[i]=n;
@@ -946,14 +1012,16 @@ void main(){float l=length(gl_PointCoord-.5),a=c.a*mix(smoothstep(.5,.34,l),1.,s
   $$('.hero,#game,#projects,#about,#skills,#contact').forEach(s=>spy.observe(s));
   if(still.matches||!matchMedia('(hover:hover)').matches) return;
   // The letters of the name lift out of the pointer's way, as the dots do
-  const hero=$('.hero');let at=[];
+  const lift=(area,box,letters)=>{let at=[];
   const rest=()=>letters.forEach(l=>l.style.translate=l.style.rotate='');
-  hero.addEventListener('pointerenter',()=>{rest();at=letters.map(l=>[l.offsetLeft+l.offsetWidth/2,l.offsetTop+l.offsetHeight/2])});
-  hero.addEventListener('pointermove',e=>{
-    const o=$('.hero-name').getBoundingClientRect();
+  area.addEventListener('pointerenter',()=>{rest();at=letters.map(l=>[l.offsetLeft+l.offsetWidth/2,l.offsetTop+l.offsetHeight/2])});
+  area.addEventListener('pointermove',e=>{
+    const o=box.getBoundingClientRect();
     letters.forEach((l,i)=>{const dx=e.clientX-o.left-at[i][0],k=ease(0,1,1-Math.hypot(dx,(e.clientY-o.top-at[i][1])*1.4)/220);l.style.translate=`0 ${(-.15*k).toFixed(3)}em`;l.style.rotate=(dx>0?-1:1)*Math.min(1,Math.abs(dx)/80)*7*k+'deg'});
   });
-  hero.addEventListener('pointerleave',rest);
+  area.addEventListener('pointerleave',rest)};
+  lift($('.hero'),$('.hero-name'),letters);named.forEach(([h,l])=>lift(h.closest('.proj-hd,.contact'),h,l));
+  for(const k of ['pointerover','pointerout']) document.addEventListener(k,e=>{const b=e.target.closest?.('.btn-p,.btn-s,.btn-g,.nav-cta');if(!b||b.contains(e.relatedTarget)) return;const r=b.getBoundingClientRect();b.style.setProperty('--px',e.clientX-r.left+'px');b.style.setProperty('--py',e.clientY-r.top+'px')});
   $$('.btn-p,.nav-cta,.copy').forEach(b=>{
     b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.18}px ${(e.clientY-r.top-r.height/2)*.28}px`});
     b.addEventListener('pointerleave',()=>b.style.translate='');
