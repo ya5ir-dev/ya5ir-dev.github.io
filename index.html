@@ -8,6 +8,12 @@
 <meta property="og:title" content="Yasir Ramjan Nadaf">
 <meta property="og:description" content="Yasir Ramjan Nadaf builds AI tools, security systems and automation in Bengaluru. See Night Warden, SignerShield, CHASE and ReFound.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://ya5ir-dev.github.io/">
+<meta property="og:image" content="https://ya5ir-dev.github.io/images/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yasir Ramjan Nadaf: AI tools and security systems, with a screenshot of Night Warden">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0C0C0E">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FF5C1A'/%3E%3Cpath d='M9 8l7 9 7-9M16 17v8' stroke='%23000' stroke-width='4' fill='none'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js')</script>
@@ -101,8 +107,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;height:62px;display:flex;ali
 .card-v.a{color:var(--acc)}.card-v.g{color:var(--green)}
 
 /* TECH STACK */
-.stack{margin-bottom:60px}
-.stack-row{margin-bottom:8px}
+.stack-row+.stack-row{margin-top:24px}
 .stack-lbl{font-family:var(--m);font-size:12px;letter-spacing:.12em;color:var(--t3);text-transform:uppercase;margin-bottom:10px;padding-left:2px}
 .stack-icons{display:flex;flex-wrap:wrap;gap:4px}
 .ti{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:88px;padding:14px 6px 10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;cursor:default;transition:background .18s,border-color .18s,transform .15s;gap:8px}
@@ -111,28 +116,15 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;height:62px;display:flex;ali
 .ti span{font-family:var(--m);font-size:12px;letter-spacing:.04em;color:var(--t3);text-align:center;line-height:1.3}
 .ti:hover span{color:var(--t2)}
 
-/* SKILL CARDS */
-.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.sk-card{background:var(--surface);padding:32px 28px;transition:background .2s;position:relative}
-.sk-card:hover{background:var(--s2)}
-.sk-bar{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--acc),transparent);width:0;transition:width .4s ease}
-.sk-card:hover .sk-bar{width:100%}
-.sk-num{font-family:var(--m);font-size:12px;color:var(--acc);letter-spacing:.1em;margin-bottom:14px;display:block}
-.sk-sub{font-family:var(--m);font-size:12px;color:var(--t3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
-.sk-title{font-family:var(--d);font-size:22px;font-weight:700;color:var(--text);margin-bottom:16px;letter-spacing:-.01em}
-.sk-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.chip{font-family:var(--m);font-size:12px;padding:4px 10px;background:var(--s2);color:var(--t2);border-radius:4px;border:1px solid var(--line);letter-spacing:.04em}
-.sk-desc{font-size:13.5px;line-height:1.7;color:var(--t3);font-weight:300}
-
 /* PROJECTS */
-.proj-list{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.proj-card{background:var(--surface);padding:44px 36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 44px;align-items:start}
+.proj-list{display:flex;flex-direction:column;gap:20px}
+.proj-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:36px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 44px;align-items:start}
 .proj-body{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .badge{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:20px;font-family:var(--m);font-size:12px;letter-spacing:.04em}
 .badge::before{content:'';width:5px;height:5px;border-radius:50%}
 .badge-a{background:rgba(34,197,94,.1);color:var(--green)}.badge-a::before{background:var(--green)}
-.badge-c{background:rgba(245,158,11,.1);color:var(--amber)}.badge-c::before{background:var(--amber)}
-.proj-name{font-family:var(--d);font-weight:800;font-size:clamp(28px,3.2vw,42px);letter-spacing:-.03em;color:var(--text);line-height:1.05}
+.badge-n{background:var(--s2);color:var(--t2)}.badge-n::before{display:none}
+.proj-name{font-family:var(--d);font-weight:800;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.03em;color:var(--text);line-height:1.05}
 .proj-code{font-size:15px;color:var(--t3);line-height:1.5;margin-top:8px}
 .proj-desc{font-size:16px;line-height:1.75;color:var(--t2);font-weight:300}
 .proj-desc strong{font-weight:500;color:var(--text)}
@@ -143,30 +135,17 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;height:62px;display:flex;ali
 .proj-shot{margin:0}
 .proj-shot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
 .proj-shot figcaption{font-size:13px;color:var(--t3);margin-top:10px;line-height:1.5}
+.lead{grid-template-columns:minmax(0,1fr);gap:36px}
+.lead .proj-body{display:grid;grid-template-columns:1fr 1fr;gap:20px 44px;align-items:start}
+.lead .proj-body>div{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.lead .proj-name{font-size:clamp(32px,5.2vw,68px);line-height:.98}
+.lead .proj-desc{font-size:17px}
 .case{grid-column:1/-1;border-top:1px solid var(--line)}
 .case summary{cursor:pointer;padding:18px 0 4px;font-size:15px;font-weight:500;color:var(--text);width:fit-content}
 .case summary:hover{color:var(--acc)}
 .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 44px;padding-top:24px}
 .case-grid h4{font-size:15px;font-weight:500;color:var(--acc);margin-bottom:8px}
 .case-grid p{font-size:15px;line-height:1.75;color:var(--t2);font-weight:300;max-width:60ch}
-
-/* SESSION STATUS */
-.status-rows{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:2px}
-.srow{background:var(--surface);padding:18px 20px;display:flex;flex-direction:column;gap:4px}
-.sk{font-family:var(--m);font-size:12px;color:var(--t3)}
-.sv{font-family:var(--m);font-size:14px;color:var(--t2)}
-.sv.g{color:var(--green)}.sv.o{color:var(--acc)}.sv.b{color:#38BDF8}
-
-/* SOCIAL BAR */
-.social-bar{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:2px}
-.si{display:flex;flex-direction:column;align-items:center;gap:9px;padding:20px 12px;background:var(--surface);text-decoration:none;transition:background .2s;cursor:default}
-a.si{cursor:pointer}
-.si:hover{background:var(--s2)}
-.si.featured{background:var(--adim);border-right:1px solid rgba(255,92,26,.2)}
-.si svg{width:30px;height:30px}
-.si-lbl{font-family:var(--m);font-size:12px;letter-spacing:.1em;color:var(--t3);text-transform:uppercase;text-align:center}
-.si-val{font-family:var(--b);font-size:12px;font-weight:500;color:var(--t2);text-align:center}
-a.si:hover .si-val{color:var(--text)}
 
 /* CONTACT */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
@@ -189,6 +168,9 @@ footer{padding:28px 52px;border-top:1px solid var(--line);display:flex;align-ite
 .ft-c{font-family:var(--m);font-size:12px;letter-spacing:.07em;color:var(--t3)}
 .ft-r{font-family:var(--m);font-size:12px;color:var(--t3)}
 
+nav,footer{padding-inline:max(52px,calc((100% - 1136px)/2))}
+.hr{margin-inline:max(52px,calc((100% - 1136px)/2))}
+
 /* REVEAL */
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
 .js .rv.in{opacity:1;transform:translateY(0)}
@@ -205,32 +187,32 @@ footer{padding:28px 52px;border-top:1px solid var(--line);display:flex;align-ite
   .hero-stats{max-width:100%}
   .about-grid{grid-template-columns:1fr}
   .profile-card{position:static}
-  .skills-grid{grid-template-columns:1fr 1fr}
-  .proj-card{grid-template-columns:minmax(0,1fr);gap:24px;padding:32px 24px}
-  .status-rows{grid-template-columns:repeat(3,1fr)}
-  .social-bar{grid-template-columns:repeat(4,1fr)}
   .contact-grid{grid-template-columns:1fr;gap:40px}
   footer{flex-direction:column;gap:10px;text-align:center}
 }
+@media(max-width:800px){
+  .proj-card{grid-template-columns:minmax(0,1fr);gap:24px;padding:32px 24px}
+  .lead .proj-body{grid-template-columns:minmax(0,1fr)}
+}
 @media(max-width:640px){
-  .skills-grid{grid-template-columns:1fr}
   nav{padding:0 20px}
   .nav-cta{display:none}
   .nav-links{gap:18px}
   .nav-links a{padding:12px 0}
   .hero{padding-top:110px}
   .hero-name{font-size:13.5vw}
-  .hero-sub{flex-wrap:wrap;gap:4px 12px}
+  .hero-sub{flex-direction:column;align-items:flex-start;gap:4px}
+  .hero-sub .dot{display:none}
   .ti{width:80px}
   .case-grid{grid-template-columns:1fr}
-  .social-bar,.status-rows{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:380px){
   nav{padding:0 14px}
   .nav-links{gap:12px}
   .nav-links a{font-size:13px}
   .hero-name{font-size:12.5vw}
-  .proj-name{font-size:24px}
+  .btn-p,.btn-s{white-space:nowrap;padding-inline:20px}
+  .proj-name,.lead .proj-name{font-size:24px}
 }
 a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:4px}
 @media(prefers-reduced-motion:reduce){
@@ -246,9 +228,9 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offse
 <nav>
   <a class="nav-logo" href="#">YR<em>N</em></a>
   <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <a href="mailto:yasirrn786@gmail.com" class="nav-cta">Get in touch</a>
@@ -293,10 +275,86 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offse
 
 <div class="hr"></div>
 
+<!-- PROJECTS -->
+<div id="projects" class="wrap">
+  <div class="section">
+    <div class="sec-hd rv"><span class="sec-num">01</span><h2 class="sec-title">Projects & Case Studies</h2><div class="sec-line"></div></div>
+
+    <div class="proj-list">
+      <article class="proj-card lead rv">
+        <div class="proj-body">
+          <div><span class="badge badge-n">Hackathon project</span>
+          <div><h3 class="proj-name">Night Warden</h3><div class="proj-code">Incident response for startups on AWS</div></div></div>
+          <div><p class="proj-desc">Catches a stolen AWS key, locks it, works out what was touched and <strong>drafts the legal reports for a person to approve</strong>. I lead the team and build the backend, the AWS setup and the AI agent.</p>
+          <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">AWS Lambda</span><span class="proj-tag">Amazon Bedrock</span><span class="proj-tag">React</span></div>
+          <a class="proj-link" href="https://github.com/ya5ir-dev/night-warden" target="_blank" rel="noopener">See the Night Warden code ↗</a></div>
+        </div>
+        <figure class="proj-shot"><picture><source media="(max-width:640px)" srcset="images/night-warden-phone.webp" width="605" height="648"><img src="images/night-warden.webp" width="1280" height="720" loading="lazy" alt="Night Warden dashboard: a stolen key is locked and a six-hour reporting countdown is running"></picture><figcaption>A simulated attack on a made-up company.</figcaption></figure>
+        <details class="case"><summary>Read the Night Warden case study</summary><div class="case-grid">
+          <div><h4>The problem</h4><p>A stolen cloud key still works, so nothing looks broken. Turning it off can stop an intruder, but it can also take a live service offline. In India, the team then has 6 hours to report it to CERT-In.</p></div>
+          <div><h4>How it works</h4><p>AWS alarms trigger a Lambda function that finds the guilty key, then locks it or asks first, depending on how you set that key. An AI investigator then checks the logs and answers four questions: whose key, what happened, was personal data touched, and who must be told.</p></div>
+          <div><h4>Keeping the AI in check</h4><p>The AI never holds the lock. Its tools can read and save findings, but not lock, unlock or delete. Each key can be set to lock at once or ask first, and every report needs a named person to approve it.</p></div>
+          <div><h4>Where it stands</h4><p>39 tests run against a simulated AWS. It does one job, from the alarm to the approved report, and is meant for sandbox accounts with fake data. Built with Harshit Talreja, Divyansh and Abdul, and with AI coding assistance.</p></div>
+        </div></details>
+      </article>
+      <article class="proj-card rv">
+        <div class="proj-body">
+          <span class="badge badge-n">Test networks only</span>
+          <div><h3 class="proj-name">SignerShield</h3><div class="proj-code">A safety layer for Safe multisig wallets</div></div>
+          <p class="proj-desc">Routine transactions go straight through. Risky ones must be scheduled, wait out a delay, and <strong>any single owner can veto them</strong>.</p>
+          <div class="proj-tags"><span class="proj-tag">Solidity</span><span class="proj-tag">Foundry</span><span class="proj-tag">TypeScript</span><span class="proj-tag">Next.js</span></div>
+          <a class="proj-link" href="https://github.com/ya5ir-dev/signershield" target="_blank" rel="noopener">See the SignerShield code ↗</a>
+        </div>
+        <figure class="proj-shot"><img src="images/signershield.webp" width="1280" height="720" loading="lazy" alt="Diagram: routine requests pass with no delay, high-risk ones wait, and one owner can block them"><figcaption>How a request moves through the guard.</figcaption></figure>
+        <details class="case"><summary>Read the SignerShield case study</summary><div class="case-grid">
+          <div><h4>The problem</h4><p>In the Bybit attack, owners signed what looked like a normal transfer. It was really a call that replaced the wallet’s code. Enough valid signatures were not enough protection.</p></div>
+          <div><h4>How it works</h4><p>A Solidity guard sits on the Safe and checks each transaction before it runs. A separate decoder shows what a transaction really does, and Telegram alerts tell the owners about new ones.</p></div>
+          <div><h4>Proof</h4><p>A replay runs the same attack twice on a local chain. Without the guard, the test wallet loses its 10 ETH. With it, one veto blocks the attack and the 10 ETH stays. There are 26 guard tests and 67 backend tests.</p></div>
+          <div><h4>Known limits</h4><p>The delay is fixed when the guard is deployed. Any owner can veto, so one bad owner can also block good changes. It should never be attached to a wallet holding real funds.</p></div>
+        </div></details>
+      </article>
+      <article class="proj-card rv">
+        <div class="proj-body">
+          <span class="badge badge-a">Active build</span>
+          <div><h3 class="proj-name">CHASE</h3><div class="proj-code">A voice assistant that runs on your own PC</div></div>
+          <p class="proj-desc">Say “Hey Chase” and it opens apps, manages files and reads the screen. <strong>The AI runs on your own computer</strong>, with no API key, and it asks before risky steps. It is my modified version of Mark LV by FatihMakes.</p>
+          <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">Ollama</span><span class="proj-tag">Whisper</span><span class="proj-tag">Kokoro</span></div>
+          <a class="proj-link" href="https://github.com/ya5ir-dev/CHASE" target="_blank" rel="noopener">See the CHASE code ↗</a>
+        </div>
+        <figure class="proj-shot"><img src="images/chase.webp" width="1280" height="800" loading="lazy" alt="CHASE in Jarvis mode: a blue window with an arc reactor, system readings and a conversation"><figcaption>The real interface with an example conversation.</figcaption></figure>
+        <details class="case"><summary>Read the CHASE case study</summary><div class="case-grid">
+          <div><h4>The idea</h4><p>Most assistants send your voice to someone else’s server. CHASE does its listening, thinking and speaking on your machine. It still uses the internet when you ask for things like weather or a web search.</p></div>
+          <div><h4>How it works</h4><p>Whisper turns speech into text, a Qwen model running in Ollama decides what to do, and Kokoro reads the answer out. Simple commands like “next song” skip the AI and run at once.</p></div>
+          <div><h4>When it asks first</h4><p>Restarting, shutting down, switching Wi-Fi and running AI-written desktop code all wait for a button press. So does clicking anything named like Send, Buy or Delete.</p></div>
+          <div><h4>Credit and limits</h4><p>CHASE is a modified version of <a class="proj-link" href="https://github.com/FatihMakes/Mark-LV" target="_blank" rel="noopener">Mark LV by FatihMakes</a>. It understands spoken English, and replies are slow without a graphics card.</p></div>
+        </div></details>
+      </article>
+      <article class="proj-card rv">
+        <div class="proj-body">
+          <span class="badge badge-n">Code is public</span>
+          <div><h3 class="proj-name">ReFound</h3><div class="proj-code">A searchable library of failed startups</div></div>
+          <p class="proj-desc"><strong>312 failed startups</strong>: what they built, why they died, and the opportunity each one left behind.</p>
+          <div class="proj-tags"><span class="proj-tag">Next.js</span><span class="proj-tag">TypeScript</span><span class="proj-tag">PostgreSQL</span><span class="proj-tag">Tailwind CSS</span></div>
+          <a class="proj-link" href="https://github.com/ya5ir-dev/ReFound" target="_blank" rel="noopener">See the ReFound code ↗</a>
+        </div>
+        <figure class="proj-shot"><img src="images/refound.webp" width="1280" height="800" loading="lazy" alt="ReFound home page: a search box and filters above cards for failed startups"><figcaption>The home page, with search and filters.</figcaption></figure>
+        <details class="case"><summary>Read the ReFound case study</summary><div class="case-grid">
+          <div><h4>The idea</h4><p>It is for people looking for a startup idea who would rather learn from someone else’s mistake than repeat it. Every failure is paired with something a founder could try today.</p></div>
+          <div><h4>How it works</h4><p>Search by industry, failure reason or decade across 16 industries and 12 reasons. Running out of cash is the most common one, in 134 of the 312.</p></div>
+          <div><h4>Keeping it honest</h4><p>Every entry has a source, and 87 have had their dates checked against Wikipedia. Anyone can submit a startup, but it stays hidden until a moderator approves it.</p></div>
+        </div></details>
+      </article>
+    </div>
+
+  </div>
+</div>
+
+<div class="hr"></div>
+
 <!-- ABOUT -->
 <div id="about" class="wrap">
   <div class="section">
-    <div class="sec-hd rv"><span class="sec-num">01</span><span class="sec-title">Profile & Philosophy</span><div class="sec-line"></div></div>
+    <div class="sec-hd rv"><span class="sec-num">02</span><span class="sec-title">Profile & Philosophy</span><div class="sec-line"></div></div>
     <div class="about-grid">
       <div class="rv">
         <h2 class="about-h">I think<br>in systems.</h2>
@@ -324,7 +382,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offse
 <!-- SKILLS -->
 <div id="skills" class="wrap">
   <div class="section">
-    <div class="sec-hd rv"><span class="sec-num">02</span><span class="sec-title">Capability Stack</span><div class="sec-line"></div></div>
+    <div class="sec-hd rv"><span class="sec-num">03</span><h2 class="sec-title">Capability Stack</h2><div class="sec-line"></div></div>
 
     <!-- TECH ICONS -->
     <div class="stack rv">
@@ -377,153 +435,6 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offse
       </div>
     </div>
 
-    <!-- SKILL CARDS -->
-    <div class="skills-grid">
-      <div class="sk-card rv"><div class="sk-bar"></div><span class="sk-num">01</span><div class="sk-sub">Build Layer</div><div class="sk-title">Systems</div><div class="sk-chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">Rust</span></div><p class="sk-desc">Core languages. Python for AI and automation. Rust where safety and speed both matter.</p></div>
-      <div class="sk-card rv d1"><div class="sk-bar"></div><span class="sk-num">02</span><div class="sk-sub">Interfaces</div><div class="sk-title">Frontend</div><div class="sk-chips"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">React</span><span class="chip">UI/UX</span></div><p class="sk-desc">Front-end with intention. Clean structure, minimal clutter. Interfaces that communicate precisely.</p></div>
-      <div class="sk-card rv d2"><div class="sk-bar"></div><span class="sk-num">03</span><div class="sk-sub">AI Layer</div><div class="sk-title">Intelligence</div><div class="sk-chips"><span class="chip">LLMs</span><span class="chip">Prompt Eng.</span><span class="chip">Local AI</span><span class="chip">ML Basics</span></div><p class="sk-desc">Large language models, prompt engineering, local AI pipelines. CHASE is the local one, Night Warden runs on AWS.</p></div>
-      <div class="sk-card rv"><div class="sk-bar"></div><span class="sk-num">04</span><div class="sk-sub">Security</div><div class="sk-title">Intel Ops</div><div class="sk-chips"><span class="chip">Kali Linux</span><span class="chip">OSINT</span><span class="chip">Networking</span><span class="chip">Pen Testing</span></div><p class="sk-desc">Ethical hacking, open-source intelligence, network analysis. Defense-first mindset.</p></div>
-      <div class="sk-card rv d1"><div class="sk-bar"></div><span class="sk-num">05</span><div class="sk-sub">Environment</div><div class="sk-title">Dev Env</div><div class="sk-chips"><span class="chip">Linux</span><span class="chip">Terminal</span><span class="chip">Git</span><span class="chip">Bash</span></div><p class="sk-desc">Linux-first workflow. The terminal is not a tool — it is the environment itself.</p></div>
-      <div class="sk-card rv d2"><div class="sk-bar"></div><span class="sk-num">06</span><div class="sk-sub">Strategy</div><div class="sk-title">Strategic</div><div class="sk-chips"><span class="chip">Automation</span><span class="chip">Markets</span><span class="chip">Scenarios</span><span class="chip">Risk</span></div><p class="sk-desc">Systems thinking beyond code. Market analysis, automation pipelines, outcomes not tasks.</p></div>
-    </div>
-  </div>
-</div>
-
-<div class="hr"></div>
-
-<!-- PROJECTS -->
-<div id="projects" class="wrap">
-  <div class="section">
-    <div class="sec-hd rv"><span class="sec-num">03</span><span class="sec-title">Projects & Case Studies</span><div class="sec-line"></div></div>
-
-    <div class="proj-list">
-      <article class="proj-card rv">
-        <div class="proj-body">
-          <span class="badge badge-a">Hackathon project</span>
-          <div><h3 class="proj-name">Night Warden</h3><div class="proj-code">Incident response for startups on AWS</div></div>
-          <p class="proj-desc">Catches a stolen AWS key, locks it, works out what was touched and <strong>drafts the legal reports for a person to approve</strong>. I lead the team and build the backend, the AWS setup and the AI agent.</p>
-          <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">AWS Lambda</span><span class="proj-tag">Amazon Bedrock</span><span class="proj-tag">React</span></div>
-          <a class="proj-link" href="https://github.com/ya5ir-dev/night-warden" target="_blank" rel="noopener">See the Night Warden code ↗</a>
-        </div>
-        <figure class="proj-shot"><img src="images/night-warden.webp" width="1280" height="720" loading="lazy" alt="Night Warden dashboard: a stolen key is locked and a six-hour reporting countdown is running"><figcaption>A simulated attack on a made-up company.</figcaption></figure>
-        <details class="case"><summary>Read the Night Warden case study</summary><div class="case-grid">
-          <div><h4>The problem</h4><p>A stolen cloud key still works, so nothing looks broken. Turning it off can stop an intruder, but it can also take a live service offline. In India, the team then has 6 hours to report it to CERT-In.</p></div>
-          <div><h4>How it works</h4><p>AWS alarms trigger a Lambda function that finds the guilty key, then locks it or asks first, depending on how you set that key. An AI investigator then checks the logs and answers four questions: whose key, what happened, was personal data touched, and who must be told.</p></div>
-          <div><h4>Keeping the AI in check</h4><p>The AI never holds the lock. Its tools can read and save findings, but not lock, unlock or delete. Each key can be set to lock at once or ask first, and every report needs a named person to approve it.</p></div>
-          <div><h4>Where it stands</h4><p>39 tests run against a simulated AWS. It does one job, from the alarm to the approved report, and is meant for sandbox accounts with fake data. Built with Harshit Talreja, Divyansh and Abdul, and with AI coding assistance.</p></div>
-        </div></details>
-      </article>
-      <article class="proj-card rv">
-        <div class="proj-body">
-          <span class="badge badge-a">Test networks only</span>
-          <div><h3 class="proj-name">SignerShield</h3><div class="proj-code">A safety layer for Safe multisig wallets</div></div>
-          <p class="proj-desc">Routine transactions go straight through. Risky ones must be scheduled, wait out a delay, and <strong>any single owner can veto them</strong>.</p>
-          <div class="proj-tags"><span class="proj-tag">Solidity</span><span class="proj-tag">Foundry</span><span class="proj-tag">TypeScript</span><span class="proj-tag">Next.js</span></div>
-          <a class="proj-link" href="https://github.com/ya5ir-dev/signershield" target="_blank" rel="noopener">See the SignerShield code ↗</a>
-        </div>
-        <figure class="proj-shot"><img src="images/signershield.webp" width="1280" height="720" loading="lazy" alt="Diagram: routine requests pass with no delay, high-risk ones wait, and one owner can block them"><figcaption>How a request moves through the guard.</figcaption></figure>
-        <details class="case"><summary>Read the SignerShield case study</summary><div class="case-grid">
-          <div><h4>The problem</h4><p>In the Bybit attack, owners signed what looked like a normal transfer. It was really a call that replaced the wallet’s code. Enough valid signatures were not enough protection.</p></div>
-          <div><h4>How it works</h4><p>A Solidity guard sits on the Safe and checks each transaction before it runs. A separate decoder shows what a transaction really does, and Telegram alerts tell the owners about new ones.</p></div>
-          <div><h4>Proof</h4><p>A replay runs the same attack twice on a local chain. Without the guard, the test wallet loses its 10 ETH. With it, one veto blocks the attack and the 10 ETH stays. There are 26 guard tests and 67 backend tests.</p></div>
-          <div><h4>Known limits</h4><p>The delay is fixed when the guard is deployed. Any owner can veto, so one bad owner can also block good changes. It should never be attached to a wallet holding real funds.</p></div>
-        </div></details>
-      </article>
-      <article class="proj-card rv">
-        <div class="proj-body">
-          <span class="badge badge-a">Active build</span>
-          <div><h3 class="proj-name">CHASE</h3><div class="proj-code">A voice assistant that runs on your own PC</div></div>
-          <p class="proj-desc">Say “Hey Chase” and it opens apps, manages files and reads the screen. <strong>The AI runs on your own computer</strong>, with no API key, and it asks before risky steps. It is my modified version of Mark LV by FatihMakes.</p>
-          <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">Ollama</span><span class="proj-tag">Whisper</span><span class="proj-tag">Kokoro</span></div>
-          <a class="proj-link" href="https://github.com/ya5ir-dev/CHASE" target="_blank" rel="noopener">See the CHASE code ↗</a>
-        </div>
-        <figure class="proj-shot"><img src="images/chase.webp" width="1280" height="800" loading="lazy" alt="CHASE in Jarvis mode: a blue window with an arc reactor, system readings and a conversation"><figcaption>The real interface with an example conversation.</figcaption></figure>
-        <details class="case"><summary>Read the CHASE case study</summary><div class="case-grid">
-          <div><h4>The idea</h4><p>Most assistants send your voice to someone else’s server. CHASE does its listening, thinking and speaking on your machine. It still uses the internet when you ask for things like weather or a web search.</p></div>
-          <div><h4>How it works</h4><p>Whisper turns speech into text, a Qwen model running in Ollama decides what to do, and Kokoro reads the answer out. Simple commands like “next song” skip the AI and run at once.</p></div>
-          <div><h4>When it asks first</h4><p>Restarting, shutting down, switching Wi-Fi and running AI-written desktop code all wait for a button press. So does clicking anything named like Send, Buy or Delete.</p></div>
-          <div><h4>Credit and limits</h4><p>CHASE is a modified version of <a class="proj-link" href="https://github.com/FatihMakes/Mark-LV" target="_blank" rel="noopener">Mark LV by FatihMakes</a>. It understands spoken English, and replies are slow without a graphics card.</p></div>
-        </div></details>
-      </article>
-      <article class="proj-card rv">
-        <div class="proj-body">
-          <span class="badge badge-a">Code is public</span>
-          <div><h3 class="proj-name">ReFound</h3><div class="proj-code">A searchable library of failed startups</div></div>
-          <p class="proj-desc"><strong>312 failed startups</strong>: what they built, why they died, and the opportunity each one left behind.</p>
-          <div class="proj-tags"><span class="proj-tag">Next.js</span><span class="proj-tag">TypeScript</span><span class="proj-tag">PostgreSQL</span><span class="proj-tag">Tailwind CSS</span></div>
-          <a class="proj-link" href="https://github.com/ya5ir-dev/ReFound" target="_blank" rel="noopener">See the ReFound code ↗</a>
-        </div>
-        <figure class="proj-shot"><img src="images/refound.webp" width="1280" height="800" loading="lazy" alt="ReFound home page: a search box and filters above cards for failed startups"><figcaption>The home page, with search and filters.</figcaption></figure>
-        <details class="case"><summary>Read the ReFound case study</summary><div class="case-grid">
-          <div><h4>The idea</h4><p>It is for people looking for a startup idea who would rather learn from someone else’s mistake than repeat it. Every failure is paired with something a founder could try today.</p></div>
-          <div><h4>How it works</h4><p>Search by industry, failure reason or decade across 16 industries and 12 reasons. Running out of cash is the most common one, in 134 of the 312.</p></div>
-          <div><h4>Keeping it honest</h4><p>Every entry has a source, and 87 have had their dates checked against Wikipedia. Anyone can submit a startup, but it stays hidden until a moderator approves it.</p></div>
-        </div></details>
-      </article>
-      <article class="proj-card rv">
-        <div class="proj-body">
-          <span class="badge badge-c">Concept stage</span>
-          <div><h3 class="proj-name">SIGINT</h3><div class="proj-code">OSINT and intelligence platform</div></div>
-          <p class="proj-desc">A <strong>defense-focused OSINT platform</strong> for ethical security research. The plan is to collect public signals, map who is behind them and turn that into clear reports. No code yet.</p>
-          <div class="proj-tags"><span class="proj-tag">OSINT</span><span class="proj-tag">Security Research</span><span class="proj-tag">Defense</span></div>
-        </div>
-      </article>
-    </div>
-
-    <!-- SESSION STATUS -->
-    <div class="status-rows rv">
-      <div class="srow"><span class="sk">Time on page</span><span class="sv g" id="uptime">00:00:00</span></div>
-      <div class="srow"><span class="sk">Mode</span><span class="sv o">Builder</span></div>
-      <div class="srow"><span class="sk">Env</span><span class="sv b">Kali Linux</span></div>
-      <div class="srow"><span class="sk">Terminal</span><span class="sv g">Active</span></div>
-      <div class="srow"><span class="sk">AI Core</span><span class="sv o">CHASE</span></div>
-      <div class="srow"><span class="sk">Status</span><span class="sv g">Online</span></div>
-    </div>
-
-    <!-- SOCIAL BAR -->
-    <div class="social-bar rv" style="margin-top:2px">
-      <a href="https://www.linkedin.com/in/yasir-nadaf/" target="_blank" rel="noopener" class="si">
-        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="24" rx="5" fill="#0A66C2"/><path d="M10.5 14v8M15 22v-8M15 17.5c0-4.5 6.5-4.8 6.5 0V22" stroke="#fff" stroke-width="2.6"/><circle cx="10.5" cy="10.4" r="1.6" fill="#fff"/></svg>
-        <span class="si-lbl">LinkedIn</span>
-        <span class="si-val">yasir-nadaf</span>
-      </a>
-      <a href="https://github.com/ya5ir-dev" target="_blank" rel="noopener" class="si">
-        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M16 3C8.8 3 3 8.8 3 16c0 5.8 3.8 10.8 9 12.5.7.1.9-.3.9-.6v-2.2c-3.7.8-4.5-1.6-4.5-1.6-.6-1.5-1.5-2-1.5-2-1.2-.8.1-.8.1-.8 1.3.1 2 1.4 2 1.4 1.2 2 3.1 1.4 3.8 1.1.1-.8.5-1.4.9-1.7-2.9-.3-6-1.5-6-6.5 0-1.4.5-2.6 1.3-3.5-.1-.3-.6-1.7.1-3.5 0 0 1.1-.3 3.5 1.3a12 12 0 0 1 6.4 0c2.4-1.7 3.5-1.3 3.5-1.3.7 1.8.3 3.2.1 3.5.8.9 1.3 2.1 1.3 3.5 0 5-3.1 6.2-6 6.5.5.4.9 1.2.9 2.4v3.6c0 .3.2.7.9.6C25.2 26.8 29 21.8 29 16c0-7.2-5.8-13-13-13z" fill="#E8E6E1"/></svg>
-        <span class="si-lbl">GitHub</span>
-        <span class="si-val">ya5ir-dev</span>
-      </a>
-      <a href="https://www.instagram.com/ya5ir___/" target="_blank" rel="noopener" class="si">
-        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><defs><linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f09433"/><stop offset="25%" stop-color="#e6683c"/><stop offset="50%" stop-color="#dc2743"/><stop offset="75%" stop-color="#cc2366"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs><rect x="4" y="4" width="24" height="24" rx="6" fill="url(#ig)"/><rect x="9" y="9" width="14" height="14" rx="4" stroke="white" stroke-width="1.5" fill="none"/><circle cx="16" cy="16" r="3.5" stroke="white" stroke-width="1.5" fill="none"/><circle cx="21.5" cy="10.5" r="1" fill="white"/></svg>
-        <span class="si-lbl">Instagram</span>
-        <span class="si-val">ya5ir___</span>
-      </a>
-      <a href="https://discord.com/users/767762793624895568" target="_blank" rel="noopener" class="si">
-        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M27 7.3A24.8 24.8 0 0 0 21 5.5c-.3.5-.6 1.2-.8 1.7a23 23 0 0 0-8.4 0 18 18 0 0 0-.8-1.7A24.8 24.8 0 0 0 5 7.3C2.1 11.7 1.3 16 1.7 20.2c2.5 1.8 4.9 2.9 7.3 3.6.6-.8 1.1-1.6 1.5-2.5-.8-.3-1.6-.7-2.4-1.1.2-.1.4-.3.6-.4 4.6 2.2 9.6 2.2 14.2 0l.6.4c-.8.4-1.6.8-2.4 1.1.4.9.9 1.7 1.5 2.5 2.4-.7 4.8-1.8 7.3-3.6.5-4.9-.8-9.2-3.3-12.9zM11.4 17.7c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4c1.2 0 2.2 1.1 2.2 2.4 0 1.3-1 2.4-2.2 2.4zm9.2 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4c1.2 0 2.2 1.1 2.2 2.4 0 1.3-1 2.4-2.2 2.4z" fill="#5865F2"/></svg>
-        <span class="si-lbl">Discord</span>
-        <span class="si-val">yasirnadaf</span>
-      </a>
-      <a href="https://open.spotify.com/user/2h2dxpm64oyymp0sntkv6ji61" target="_blank" rel="noopener" class="si">
-        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" fill="#1DB954"/><path d="M11 13.5c3.5-1 7.5-.5 10 1.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/><path d="M11.5 16.5c2.8-.8 6-.4 8.5 1.2" stroke="white" stroke-width="1.6" stroke-linecap="round"/><path d="M12 19.5c2.2-.6 4.5-.3 6.5.9" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg>
-        <span class="si-lbl">Spotify</span>
-        <span class="si-val">Profile</span>
-      </a>
-      <a href="mailto:yasirrn786@gmail.com" class="si">
-        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="4" y="8" width="24" height="16" rx="3" fill="#EA4335"/><path d="M4 8l12 9 12-9" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <span class="si-lbl">Email</span>
-        <span class="si-val">Direct</span>
-      </a>
-      <div class="si">
-        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="#1A1A2E" stroke="rgba(255,255,255,0.1)" stroke-width="1"/><circle cx="16" cy="16" r="5" fill="none" stroke="var(--t3)" stroke-width="1"/><path d="M16 6v4M16 22v4M6 16h4M22 16h4" stroke="var(--t3)" stroke-width="1" stroke-linecap="round"/></svg>
-        <span class="si-lbl">Location</span>
-        <span class="si-val">BLR · UTC+5:30</span>
-      </div>
-      <div class="si">
-        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="4" y="8" width="24" height="18" rx="3" fill="#1A1A1A" stroke="rgba(255,255,255,0.08)" stroke-width="1"/><path d="M9 14h14M9 18h8" stroke="var(--t3)" stroke-width="1.5" stroke-linecap="round"/><circle cx="24" cy="13" r="4" fill="#FF5C1A"/><path d="M22.5 13l1 1 2-2" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="si-lbl">Open to</span>
-        <span class="si-val">Opportunities</span>
-      </div>
-    </div>
-
   </div>
 </div>
 
@@ -539,11 +450,12 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offse
         <p class="contact-sub">Deep technical thinking, system design, AI engineering, security analysis. If that's what you need — let's talk.</p>
       </div>
       <div class="contact-list rv d1">
-        <a href="mailto:yasirrn786@gmail.com" class="ci"><div><div class="ci-lbl">Email</div><div class="ci-name">Direct</div><div class="ci-val">yasirrn786@gmail.com</div></div><span class="ci-arr">↗</span></a>
+        <a href="mailto:yasirrn786@gmail.com" class="ci"><div><div class="ci-lbl">Direct</div><div class="ci-name">Email</div><div class="ci-val">yasirrn786@gmail.com</div></div><span class="ci-arr">↗</span></a>
         <a href="https://www.linkedin.com/in/yasir-nadaf/" target="_blank" rel="noopener" class="ci"><div><div class="ci-lbl">Work</div><div class="ci-name">LinkedIn</div><div class="ci-val">linkedin.com/in/yasir-nadaf</div></div><span class="ci-arr">↗</span></a>
         <a href="https://github.com/ya5ir-dev" target="_blank" rel="noopener" class="ci"><div><div class="ci-lbl">Code Repository</div><div class="ci-name">GitHub</div><div class="ci-val">github.com/ya5ir-dev</div></div><span class="ci-arr">↗</span></a>
-        <a href="https://www.instagram.com/ya5ir___/" target="_blank" rel="noopener" class="ci"><div><div class="ci-lbl">Instagram</div><div class="ci-name">Instagram</div><div class="ci-val">@ya5ir___</div></div><span class="ci-arr">↗</span></a>
+        <a href="https://www.instagram.com/ya5ir___/" target="_blank" rel="noopener" class="ci"><div><div class="ci-lbl">Social</div><div class="ci-name">Instagram</div><div class="ci-val">@ya5ir___</div></div><span class="ci-arr">↗</span></a>
         <a href="https://discord.com/users/767762793624895568" target="_blank" rel="noopener" class="ci"><div><div class="ci-lbl">Messaging</div><div class="ci-name">Discord</div><div class="ci-val">yasirnadaf</div></div><span class="ci-arr">↗</span></a>
+        <a href="https://open.spotify.com/user/2h2dxpm64oyymp0sntkv6ji61" target="_blank" rel="noopener" class="ci"><div><div class="ci-lbl">Music</div><div class="ci-name">Spotify</div><div class="ci-val">What I listen to</div></div><span class="ci-arr">↗</span></a>
       </div>
     </div>
   </div>
@@ -562,18 +474,6 @@ const obs = new IntersectionObserver(entries => {
   entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);} });
 },{threshold:0.05});
 document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
-
-// Uptime
-const t0=Date.now();
-function tick(){
-  const el=document.getElementById('uptime');if(!el)return;
-  const s=Math.floor((Date.now()-t0)/1000);
-  const h=String(Math.floor(s/3600)).padStart(2,'0');
-  const m=String(Math.floor((s%3600)/60)).padStart(2,'0');
-  const sc=String(s%60).padStart(2,'0');
-  el.textContent=h+':'+m+':'+sc;
-}
-setInterval(tick,1000);
 
 </script>
 </body>
