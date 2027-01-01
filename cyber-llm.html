@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBER-LLM, a cybersecurity language model: Yasir Ramjan Nadaf</title>
+<meta name="description" content="A cybersecurity language model built from scratch, with its own tokenizer, transformer, training pipeline and web interface. 13.9M parameters, trained on a laptop GPU.">
+<meta property="og:title" content="CYBER-LLM: a cybersecurity language model built from scratch">
+<meta property="og:description" content="Its own tokenizer, transformer, training pipeline and web interface. 13.9M parameters, trained on a laptop GPU.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ya5ir-dev.github.io/cyber-llm.html">
+<meta property="og:image" content="https://ya5ir-dev.github.io/images/cyber-llm-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The CYBER-LLM web interface, with a prompt, the text the model wrote and every token drawn as a tile">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C0C0E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FF5C1A'/%3E%3Cpath d='M9 8l7 9 7-9M16 17v8' stroke='%23000' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<style>
+/* The rules down to "THIS PAGE" are copied from index.html. Change them in both files */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0C0C0E;--surface:#131316;--s2:#1A1A1F;
+  --line:rgba(255,255,255,.1);
+  --text:#E8E6E1;--t2:#B8B4AF;--t3:#96928D;
+  --acc:#FF5C1A;--green:#22C55E;
+  --d:'Syne',sans-serif;--b:'DM Sans',sans-serif;
+  --out:cubic-bezier(.16,1,.3,1);
+  --spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);
+  --gut:clamp(20px,4vw,52px);
+  interpolate-size:allow-keywords;
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;background:var(--bg)}
+body{position:relative;color:var(--text);font-family:var(--b);font-size:17px;line-height:1.65}
+::selection{background:var(--acc);color:#000}
+a{color:inherit}
+button{font-family:var(--b);cursor:pointer;color:inherit}
+[id]{scroll-margin-top:80px}
+.skip{position:fixed;left:16px;top:-60px;z-index:200;background:var(--acc);color:#000;padding:12px 20px;border-radius:8px;transition:top .2s}
+.skip:focus{top:12px}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--gut)}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto;z-index:100;height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding-inline:max(var(--gut),calc((100% - 1136px)/2));background:rgba(12,12,14,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+nav::after{content:'';position:absolute;inset:auto 0 0;height:2px;background:var(--acc);transform-origin:0 50%;transform:scaleX(0)}
+.nav-logo{font-family:var(--d);font-size:19px;font-weight:800;text-decoration:none;letter-spacing:.03em}
+.nav-logo em{color:var(--acc);font-style:normal}
+.nav-links{position:relative;display:flex;gap:6px;list-style:none}
+.nav-links::before{content:'';position:absolute;left:0;top:0;height:100%;width:var(--w,0);transform:translateX(var(--x,0));background:rgba(255,255,255,.09);border-radius:9px;transition:transform .7s var(--spring),width .7s var(--spring)}
+.nav-links a{position:relative;display:block;padding:9px 16px;font-size:15px;color:var(--t2);text-decoration:none;transition:color .2s}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+.nav-cta{font-size:15px;font-weight:500;text-decoration:none;padding:9px 18px;border:1px solid var(--line);border-radius:9px;--ink:var(--acc);transition:--fill .6s var(--out),color .2s,border-color .2s}
+.nav-cta:hover{border-color:var(--acc);color:#000}
+
+/* BUTTONS. Colour floods in from the side the pointer came from, and drains out where it leaves */
+@property --fill{syntax:'<length>';inherits:false;initial-value:-2px}
+.btn-p,.btn-s,.btn-g,.nav-cta{background-image:radial-gradient(circle at var(--px,50%) var(--py,50%),var(--ink) var(--fill),transparent calc(var(--fill) + 1px))}
+@media(hover:hover){.btn-p:hover,.btn-s:hover,.btn-g:hover,.nav-cta:hover{--fill:360px}}
+.btn-p,.btn-s,.btn-g{display:inline-block;font-weight:500;text-decoration:none;border-radius:10px;border:1px solid transparent;transition:--fill .6s var(--out),background-color .2s,border-color .2s,color .2s,transform .15s,translate .35s var(--out)}
+.btn-p{font-size:16px;padding:13px 26px;background-color:var(--acc);--ink:var(--text);color:#000}
+.btn-s{font-size:16px;padding:13px 26px;background-color:rgba(12,12,14,.7);--ink:var(--text);border-color:rgba(255,255,255,.22);color:var(--text)}
+@media(hover:hover){.btn-s:hover{border-color:var(--text);color:#000}}
+.btn-p:active,.btn-s:active,.btn-g:active{transform:scale(.96)}
+
+.big{font-family:var(--d);font-weight:700;font-size:clamp(33px,5vw,74px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+.proj-hd{grid-column:1/-1;min-width:0;container-type:inline-size}
+.proj-name i{display:inline-block;font-style:normal}
+.proj-name{font-family:var(--d);font-weight:800;font-size:calc(100cqi/var(--em));line-height:.95;letter-spacing:-.045em;white-space:nowrap;position:relative}
+.proj-code{font-size:clamp(18px,1.9vw,25px);color:var(--t2);line-height:1.4;margin-top:14px}
+.proj-body{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.proj-desc{font-size:clamp(18px,1.5vw,21px);line-height:1.6;color:var(--t2);text-wrap:pretty}
+.proj-desc strong{font-weight:500;color:var(--text)}
+.facts{display:grid;gap:10px;line-height:1.5}
+.facts div{display:grid;grid-template-columns:6.2em 1fr;gap:12px}
+.facts dt{color:var(--t3)}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px clamp(28px,4.5vw,68px);padding:22px 0 8px}
+.case-grid h3{font-size:18px;font-weight:500;margin-bottom:6px}
+.case-grid p{color:var(--t2);max-width:60ch}
+.shot{min-width:0}
+.shot button{display:block;width:100%;background:none;border:0;border-radius:12px;box-shadow:0 0 0 1px var(--line);cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto;border-radius:12px}
+.shot figcaption{font-size:15px;color:var(--t3);margin-top:12px}
+#zoom{margin:auto;max-width:none;max-height:none;width:100%;height:100%;background:none;border:0;overflow:auto;cursor:zoom-out}
+#zoom::backdrop{background:rgba(6,6,8,.94)}
+#zoom[open]{display:flex}
+#zoom img{margin:auto;max-width:min(1280px,94vw,150vh);max-height:94vh;border-radius:10px}
+#zoom button{position:fixed;right:20px;top:16px}
+::view-transition-group(shot){animation-duration:.5s;animation-timing-function:var(--out)}
+footer{position:relative;z-index:1;padding:26px max(var(--gut),calc((100% - 1136px)/2));display:flex;justify-content:space-between;gap:10px 30px;flex-wrap:wrap;font-size:15px;color:var(--t3)}
+footer b{font-family:var(--d);font-weight:800;letter-spacing:.03em}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s var(--out),transform .9s var(--out);transition-delay:calc(var(--i,0)*80ms)}
+.js .rv.in{opacity:1;transform:none}
+.w{display:inline-block;overflow:hidden;overflow:clip;padding:.06em .05em .16em 0;margin:-.06em -.05em -.16em 0;vertical-align:top}
+.w>span{display:inline-block;transform:translateY(118%) rotate(7deg);transform-origin:0 100%;transition:transform 1s var(--out);transition-delay:calc(var(--i)*45ms)}
+.in .w>span{transform:none}
+
+/* THIS PAGE */
+main{position:relative;overflow-x:clip}
+.top{padding-top:clamp(104px,17vh,150px)}
+.sec{padding-top:clamp(96px,17vh,180px)}
+.sec .big,.over .big{font-size:clamp(31px,4.2vw,60px)}
+.over{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px clamp(28px,4.5vw,68px);align-items:center;padding-top:clamp(48px,8vh,84px)}
+.over .proj-body{margin-top:26px}
+.over .proj-desc{max-width:34em}
+.mask canvas{display:block;width:100%;aspect-ratio:1/.92;touch-action:pan-y}
+.mask figcaption{color:var(--t2);text-align:center;max-width:27em;margin:4px auto 0;text-wrap:balance}
+html:not(.js) .mask{display:none}
+.built{padding-top:44px;row-gap:38px}
+.made{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px clamp(28px,4.5vw,68px)}
+.made .built{grid-template-columns:1fr}
+.made .mask{position:sticky;top:110px;align-self:start}
+.three{grid-template-columns:repeat(3,1fr)}
+.stats+.shot{margin-top:14px}.big+.shot{margin-top:44px}
+.nb{white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:44px}
+.stats>div{grid-column:span 2;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 26px 24px}
+.stats>.half{grid-column:span 3}
+.stats dt{order:1;color:var(--t2);line-height:1.45;margin-top:10px}
+.stats dd{font-family:var(--d);font-variant-numeric:lining-nums;font-weight:800;font-size:clamp(38px,5vw,70px);line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.stats small{font:400 .36em var(--b);letter-spacing:0;color:var(--t2)}
+.stats em{font-style:normal;color:var(--acc)}
+.sample{margin-top:34px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(24px,3vw,40px) clamp(24px,3vw,40px) clamp(22px,2.6vw,34px)}
+.sample dl{display:grid;grid-template-columns:5.2em 1fr;gap:10px 16px;align-items:baseline}
+.sample dt{color:var(--t3)}
+.sample dd{font-size:clamp(20px,2.3vw,32px);line-height:1.35;font-weight:500;text-wrap:pretty}
+.sample b{font-weight:500;color:var(--acc)}
+.sample figcaption{font-size:15px;color:var(--t3);margin-top:20px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);list-style:none;margin-top:64px}
+.flow li{position:relative;padding:30px 14px 0 0;font-weight:500;line-height:1.35}
+.flow li::before{content:'';position:absolute;left:0;top:6px;width:100%;height:2px;background:rgba(255,255,255,.22);transform-origin:0 0;transition:transform .35s linear calc(var(--i)*.16s)}
+.flow li:last-child::before{display:none}
+.flow li::after{content:'';position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--acc);border:2px solid var(--acc);transition:scale .5s var(--spring) calc(var(--i)*.16s)}
+.flow small{display:block;font-size:15px;font-weight:400;color:var(--t2);margin-top:6px}
+.js .flow:not(.in) li::before{transform:scaleX(0)}
+.js .flow:not(.in) li::after{scale:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(80px,12vh,120px) clamp(28px,4.5vw,68px)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:34px}
+.tags li{font-size:16px;font-weight:500;padding:11px 19px;background:rgba(19,19,22,.85);border:1px solid rgba(255,255,255,.2);border-radius:10px}
+.next{list-style:none;margin-top:24px}
+.next li{padding:15px 0;font-size:19px;line-height:1.45;border-bottom:1px solid var(--line)}
+.back{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(70px,12vh,120px)}
+footer{margin-top:clamp(60px,10vh,110px)}
+/* The name is generated one letter at a time, each starting as a cursor block */
+.js .proj-name:not(.in) i{opacity:0}
+.proj-name.in i{animation:token .5s calc(var(--i)*90ms) steps(1) backwards}
+@keyframes token{0%{opacity:0}1%{opacity:1;color:var(--acc);background:var(--acc)}45%{color:var(--acc);background:none}}
+@media(max-width:1024px){
+  .flow{grid-template-columns:1fr;margin-top:40px}
+  .flow li{padding:0 0 26px 34px}
+  .flow li::before{left:6px;top:8px;width:2px;height:100%}
+  .flow li::after{top:5px}
+  .js .flow:not(.in) li::before{transform:scaleY(0)}
+}
+@media(max-width:860px){
+  .over,.two,.case-grid,.made{grid-template-columns:minmax(0,1fr)}
+  .made .mask{position:static;order:-1;margin-top:30px}
+  .mask canvas{width:min(100%,420px);margin:0 auto}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats>div{grid-column:auto;padding:22px 20px 20px}
+  .stats>:first-child,.stats>.half{grid-column:1/-1}
+  .stats dd{font-size:clamp(34px,10.4vw,62px)}
+  .sample dl{grid-template-columns:1fr;gap:2px}
+  .sample dt+dd+dt{margin-top:14px}
+}
+@media(max-width:640px){
+  nav{height:58px}
+  .nav-cta{display:none}
+  .nav-links{gap:0}
+  .nav-links a{padding:12px 10px}
+  #zoom img{width:auto;max-width:none;height:min(62vh,720px)}
+}
+@media(max-width:380px){
+  nav{gap:8px;padding-inline:14px}
+  .nav-links a{padding:12px 6px;font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+  @supports(animation-timeline:view()){nav::after{animation:bar linear both;animation-timeline:scroll(root)}}
+  @keyframes bar{to{transform:scaleX(1)}}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to the overview</a>
+
+<nav aria-label="Main">
+  <a class="nav-logo" href="index.html" aria-label="YRN, home">YR<em>N</em></a>
+  <ul class="nav-links">
+    <li><a href="index.html#projects" aria-current="true">Projects</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#skills">Skills</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:yasirrn786@gmail.com" class="nav-cta">Get in touch</a>
+</nav>
+
+<main>
+<header class="top wrap">
+  <div class="proj-hd"><h1 class="proj-name" style="--em:9.65">CYBER-LLM</h1><p class="proj-code">A cybersecurity language model built from scratch, with its own tokenizer, transformer, training pipeline and web interface.</p></div>
+</header>
+
+<section id="overview" class="over wrap">
+  <div>
+    <h2 class="big split">Overview</h2>
+    <div class="proj-body">
+      <p class="proj-desc rv">A GPT-style language model for cybersecurity, built entirely from scratch <strong>without pretrained models or API wrappers</strong>, trained on a laptop GPU, with a local web interface for trying it.</p>
+      <dl class="facts rv" style="--i:1"><div><dt>Status</dt><dd>Version 1, complete</dd></div><div><dt>Tags</dt><dd>Python, PyTorch, CUDA, LLM, Cybersecurity</dd></div></dl>
+      <a class="btn-p" href="https://github.com/ya5ir-dev/CYBER-LLM" target="_blank" rel="noopener">View code</a>
+    </div>
+  </div>
+  <figure class="shot rv"><button type="button" aria-label="Open the web interface screenshot full size" aria-describedby="pic-ui"><img id="pic-ui" src="images/cyber-llm-ui.webp" width="2040" height="1500" alt="The CYBER-LLM web interface: a prompt box and settings on the left, and on the right the text the model wrote, with every token drawn as a tile"></button></figure>
+</section>
+
+<section class="sec wrap">
+  <h2 class="big split">What I built</h2>
+  <div class="made">
+    <div class="case-grid built">
+      <div class="rv"><h3>Tokenizer</h3><p>A byte-level BPE tokenizer, written from scratch, with an 8,192-token vocabulary.</p></div>
+      <div class="rv"><h3>Transformer</h3><p>A GPT-style decoder with 13.9M parameters: 6 layers, 6 heads, <span class="nb">384-dim</span> embeddings, a 256-token context and weight tying.</p></div>
+      <div class="rv"><h3>Attention</h3><p>Causal multi-head self-attention, verified against PyTorch’s built-in attention.</p></div>
+      <div class="rv"><h3>Optimiser</h3><p>A custom AdamW with a warm-up and cosine learning-rate schedule, verified against PyTorch’s AdamW.</p></div>
+      <div class="rv"><h3>Training pipeline</h3><p>bfloat16 mixed precision, gradient accumulation, gradient clipping, memory-mapped datasets, crash-safe checkpoints and <span class="nb">best-model</span> saving.</p></div>
+      <div class="rv"><h3>Data pipeline</h3><p>About 26,000 documents from MITRE ATT&amp;CK (Enterprise, Mobile and ICS), CAPEC and CWE, cleaned into 1.1M training tokens.</p></div>
+      <div class="rv"><h3>Web interface and JSON API</h3><p>Runs locally. It has a prompt box, examples, controls for temperature, top-k, length and seed, and a tokenizer view that draws every token as a tile.</p></div>
+      <div class="rv"><h3>Automated tests</h3><p>14 tests, including the checks against PyTorch.</p></div>
+    </div>
+    <figure class="mask"><canvas role="img" aria-label="Eight rows of dots in a staircase: each row is one block longer than the row above it"></canvas><figcaption>Causal attention. Each row is one token. It can look at itself and the tokens before it, never the ones ahead.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <h2 class="big split">Results</h2>
+  <dl class="stats">
+    <div class="rv"><dt>parameters</dt><dd>13.9M</dd></div>
+    <div class="rv" style="--i:1"><dt>approximate training time on an RTX 5050 laptop GPU</dt><dd>8 <small>minutes</small></dd></div>
+    <div class="rv" style="--i:2"><dt>peak GPU memory</dt><dd>1.2 <small>GB</small></dd></div>
+    <div class="half rv"><dt>validation loss. 9.0 is random guessing</dt><dd>9.0 <small>to</small> <em>3.32</em></dd></div>
+    <div class="half rv" style="--i:1"><dt>tokens per second, approximate generation speed</dt><dd>300–400</dd></div>
+  </dl>
+  <figure class="shot rv"><button type="button" aria-label="Open the training chart full size" aria-describedby="pic-loss"><img id="pic-loss" src="images/cyber-llm-loss.webp" width="1600" height="800" loading="lazy" alt="Line chart of loss over 3,000 training steps. Validation loss falls to 3.32 at step 1,500 and then creeps up to about 3.4, while training loss keeps falling to about 1.2"></button><figcaption>Validation loss bottoms out at step 1,500, where the best model is saved automatically.</figcaption></figure>
+</section>
+
+<section class="sec wrap">
+  <h2 class="big split">Tokenizer view</h2>
+  <figure class="shot rv"><button type="button" aria-label="Open the tokenizer view full size" aria-describedby="pic-tok"><img id="pic-tok" src="images/cyber-llm-tokenizer.webp" width="1470" height="645" loading="lazy" alt="The tokenizer view for the prompt APT29: two dashed tiles, APT and 29, then eleven coloured tiles for the words the model wrote"></button><figcaption>Every token drawn as a tile. Dashed tiles are the prompt; coloured tiles are what the model wrote.</figcaption></figure>
+  <figure class="sample rv">
+    <dl><dt>Prompt</dt><dd><b>APT29</b></dd><dt>Output</dt><dd><b>APT29</b> has used valid accounts to remotely move laterally via RDP.</dd></dl>
+    <figcaption>Text written by the model, not threat intelligence.</figcaption>
+  </figure>
+</section>
+
+<section class="sec wrap">
+  <h2 class="big split">Architecture</h2>
+  <ol class="flow">
+    <li>MITRE data<small>ATT&amp;CK, CAPEC and CWE</small></li>
+    <li style="--i:1">BPE tokenizer<small>1.1M training tokens</small></li>
+    <li style="--i:2">GPT transformer<small>6 layers, 6 heads</small></li>
+    <li style="--i:3">Training<small>Best model at step 1,500</small></li>
+    <li style="--i:4">Web interface<small>Prompt box and JSON API</small></li>
+  </ol>
+</section>
+
+<section class="sec wrap">
+  <h2 class="big split">Engineering and security</h2>
+  <div class="case-grid built three">
+    <div class="rv"><h3>Local web API</h3><p>Locked to localhost. It validates every input, and blocks DNS-rebinding and cross-site requests.</p></div>
+    <div class="rv" style="--i:1"><h3>Safe loading</h3><p>Checkpoints load in safe mode, with no code execution.</p></div>
+    <div class="rv" style="--i:2"><h3>Hybrid setup</h3><p>Windows and an NVIDIA GPU for machine learning, with a separate Kali Linux VM for security tools.</p></div>
+  </div>
+</section>
+
+<section class="sec wrap two">
+  <div>
+    <h2 class="big split">Tech stack</h2>
+    <ul class="tags rv"><li>Python</li><li>PyTorch</li><li>NumPy</li><li>CUDA</li><li>Git</li></ul>
+  </div>
+  <div>
+    <h2 class="big split">What’s next</h2>
+    <ul class="next rv"><li>More training data: CVE records from the NVD</li><li>A 30M-parameter model</li><li>Question-answering fine-tuning</li><li>An OpenAI-compatible API</li></ul>
+  </div>
+</section>
+
+<p class="back wrap"><a class="btn-p" href="https://github.com/ya5ir-dev/CYBER-LLM" target="_blank" rel="noopener">View code</a><a class="btn-s" href="index.html#projects">See all projects</a></p>
+</main>
+
+<footer><b>YRN</b><span>Yasir Ramjan Nadaf, Bengaluru</span><span>© 2027</span></footer>
+
+<dialog id="zoom" aria-label="Screenshot, full size"><button type="button" class="btn-s">Close</button></dialog>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+
+// ---------- Entrances, as on the home page ----------
+$$('.split').forEach(h=>{let i=0;h.replaceChildren(...h.textContent.split(/(\s+)/).map(t=>{
+  if(!t.trim()) return ' ';
+  const o=document.createElement('span'),s=document.createElement('span');o.className='w';o.style.setProperty('--i',i++);s.textContent=t;o.append(s);return o}))});
+{const h=$('.proj-name');h.setAttribute('aria-label',h.textContent);h.replaceChildren(...[...h.textContent].map((t,i)=>{const l=document.createElement('i');l.textContent=t;l.ariaHidden=true;l.style.setProperty('--i',i);return l}))}
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.rv,.split,.flow').forEach(e=>seen.observe(e));
+Promise.race([document.fonts.load('800 90px Syne','CYBER'),new Promise(r=>setTimeout(r,1000))]).catch(()=>{}).then(()=>$('.proj-name').classList.add('in'));
+
+// ---------- Menu marker and button colour, as on the home page ----------
+{const ul=$('.nav-links'),a=$('[aria-current]',ul),mark=()=>{ul.style.setProperty('--w',a.offsetWidth+'px');ul.style.setProperty('--x',a.offsetLeft+'px')};mark();document.fonts.ready.then(mark);addEventListener('resize',mark)}
+for(const k of ['pointerover','pointerout']) document.addEventListener(k,e=>{const b=e.target.closest?.('.btn-p,.btn-s,.nav-cta');if(!b||b.contains(e.relatedTarget)) return;const r=b.getBoundingClientRect();b.style.setProperty('--px',e.clientX-r.left+'px');b.style.setProperty('--py',e.clientY-r.top+'px')});
+
+// ---------- Screenshots open full size ----------
+(()=>{
+  const box=$('#zoom'),big=new Image();box.prepend(big);let from;
+  const swap=(a,b,go)=>{
+    if(!document.startViewTransition||still.matches) return go();
+    a.style.viewTransitionName='shot';
+    document.startViewTransition(()=>{a.style.viewTransitionName='';b.style.viewTransitionName='shot';go()}).finished.finally(()=>b.style.viewTransitionName='');
+  };
+  const shut=()=>swap(big,from,()=>box.close());
+  $$('.shot button').forEach(b=>b.onclick=async()=>{from=$('img',b);big.src=from.getAttribute('src');big.alt=from.alt;await big.decode().catch(()=>{});swap(from,big,()=>{box.showModal()})});
+  box.onclick=shut;box.oncancel=e=>{e.preventDefault();shut()};
+})();
+
+// ---------- Causal attention in dots: row n sees tokens 1 to n. Pointing at a row lights up what it can see ----------
+(()=>{
+  const cv=$('.mask canvas'),g=cv.getContext('2d'),n=8,K=7,dots=[];
+  for(let r=0;r<n;r++) for(let c=0;c<=r;c++) for(let a=0;a<K;a++) for(let b=0;b<K;b++){
+    const x=((c+.13+.74*a/(K-1))/n-.5)*1.5,y=((r+.13+.74*b/(K-1))/n-.5)*1.5,rim=!a||!b||a===K-1||b===K-1;
+    for(const z of rim?[.09,.03,-.03,-.09]:[.09]) dots.push({x,y,z,r,hot:c===r,at:r*.13+c*.03+Math.random()*.12,dx:(Math.random()-.5)*.9,dy:-.3-Math.random()*.5});
+  }
+  let w=0,h=0,t=0,last=0,raf=0,row=-1,on=false;
+  const size=()=>{const d=Math.min(2,devicePixelRatio||1);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*d;cv.height=h*d;g.setTransform(d,0,0,d,0,0);draw()};
+  function draw(){
+    const yaw=still.matches?.3:.1+Math.sin(t*.45)*.42,c=Math.cos(yaw),s=Math.sin(yaw),k=Math.min(w,h)*.56,u=k*.0165;
+    g.clearRect(0,0,w,h);
+    for(const hot of [false,true]){
+      g.fillStyle=hot?'#FF5C1A':'#E8E6E1';
+      for(const p of dots){
+        if((row<0?p.hot:p.r===row)!==hot) continue;
+        const e=still.matches?1:1-(1-Math.min(1,Math.max(0,(t-p.at)/.9)))**3;if(!e) continue;
+        const X=p.x+p.dx*(1-e),z=p.z*c-X*s,f=3.6/(3.6-z),q=u*f*(p.z>.08?1:.72);
+        g.globalAlpha=e*(p.z>.08?1:.5)*(row>=0&&!hot?.3:1);
+        g.fillRect(w/2+(X*c+p.z*s)*k*f-q/2,h/2+(p.y+p.dy*(1-e))*k*f-q/2,q,q);
+      }
+    }
+  }
+  const frame=now=>{raf=0;t+=Math.min(.05,(now-last)/1000);last=now;draw();if(on&&!still.matches) raf=requestAnimationFrame(frame)};
+  const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}};
+  new ResizeObserver(size).observe(cv);
+  new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on) wake()}).observe(cv);
+  const point=e=>{const b=cv.getBoundingClientRect(),v=Math.floor(((e.clientY-b.top-h/2)/(Math.min(w,h)*.56)/1.5+.5)*n);row=v>=0&&v<n?v:-1;wake()};
+  cv.addEventListener('pointermove',point);cv.addEventListener('pointerdown',point);
+  cv.addEventListener('pointerleave',()=>{row=-1;wake()});
+})();
+</script>
+</body>
+</html>
