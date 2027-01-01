@@ -1,0 +1,12 @@
+# Yasir Nadaf: portfolio
+
+My personal site: who I am, what I work with, and case studies of my public projects.
+
+- [Night Warden](https://github.com/ya5ir-dev/night-warden): catches and locks stolen AWS keys
+- [SignerShield](https://github.com/ya5ir-dev/signershield): a safety layer for Safe multisig wallets
+- [CHASE](https://github.com/ya5ir-dev/CHASE): a voice assistant that runs on your own PC
+- [ReFound](https://github.com/ya5ir-dev/ReFound): a searchable library of failed startups
+
+## Run it
+
+Open `index.html` in a browser. It is one HTML file plus the pictures in `images/`, with nothing to install or build.

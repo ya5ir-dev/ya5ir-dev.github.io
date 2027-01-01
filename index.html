@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yasir Ramjan Nadaf — Developer, Ethical Hacker, Builder</title>
+<meta name="description" content="Yasir Ramjan Nadaf builds AI tools, security systems and automation in Bengaluru. See Night Warden, SignerShield, CHASE and ReFound.">
+<meta property="og:title" content="Yasir Ramjan Nadaf">
+<meta property="og:description" content="Yasir Ramjan Nadaf builds AI tools, security systems and automation in Bengaluru. See Night Warden, SignerShield, CHASE and ReFound.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0C0C0E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FF5C1A'/%3E%3Cpath d='M9 8l7 9 7-9M16 17v8' stroke='%23000' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0C0C0E;--surface:#131316;--s2:#1A1A1F;
+  --line:rgba(255,255,255,0.07);--line2:rgba(255,255,255,0.04);
+  --text:#E8E6E1;--t2:#B0ACA8;--t3:#8F8B87;
+  --acc:#FF5C1A;--adim:rgba(255,92,26,0.12);
+  --green:#22C55E;--amber:#F59E0B;
+  --d:'Syne',sans-serif;--b:'DM Sans',sans-serif;--m:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--text);font-family:var(--b);overflow-x:hidden}
+::selection{background:var(--acc);color:#000}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 52px;background:rgba(12,12,14,0.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--line)}
+.nav-logo{font-family:var(--d);font-size:18px;font-weight:800;color:var(--text);text-decoration:none;letter-spacing:.04em}
+.nav-logo em{color:var(--acc);font-style:normal}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{font-size:14px;color:var(--t2);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{font-size:13px;font-weight:500;color:var(--text);background:var(--s2);border:1px solid var(--line);padding:9px 22px;text-decoration:none;border-radius:8px;transition:border-color .2s,background .2s,color .2s}
+.nav-cta:hover{border-color:var(--acc);background:var(--adim);color:var(--acc)}
+
+/* HERO */
+.hero{min-height:100vh;padding:130px 52px 80px;max-width:1240px;margin:0 auto;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:40px;opacity:0;animation:fup .5s .1s ease forwards}
+.edot{flex-shrink:0;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(34,197,94,.15);animation:dp 2.5s ease-in-out infinite}
+@keyframes dp{0%,100%{box-shadow:0 0 0 3px rgba(34,197,94,.15)}50%{box-shadow:0 0 0 7px rgba(34,197,94,.05)}}
+.eyebrow span{font-family:var(--m);font-size:12px;color:var(--t3);letter-spacing:.1em}
+
+.hero-name{font-family:var(--d);font-weight:800;font-size:clamp(62px,9vw,128px);line-height:.91;letter-spacing:-.025em;margin-bottom:28px}
+.hn{display:block;overflow:hidden;padding:0 .04em .09em 0;margin-bottom:-.09em}
+.hn span{display:block;opacity:0;transform:translateY(105%);animation:su .75s cubic-bezier(.16,1,.3,1) forwards}
+.hn:nth-child(1) span{animation-delay:.2s}
+.hn:nth-child(2) span{animation-delay:.32s}
+.hn:nth-child(3) span{animation-delay:.44s;color:var(--acc)}
+@keyframes su{to{opacity:1;transform:translateY(0)}}
+@keyframes fup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+.hero-sub{display:flex;align-items:center;gap:16px;margin-bottom:48px;opacity:0;animation:fup .6s .55s ease forwards}
+.hero-sub span{font-family:var(--d);font-size:clamp(20px,2.8vw,34px);font-weight:700;color:var(--acc);letter-spacing:-.01em}
+.hero-sub .dot{color:var(--t3);font-weight:300;font-size:1.2em}
+
+.hero-bottom{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;opacity:0;animation:fup .65s .75s ease forwards}
+.hero-desc{font-size:17px;line-height:1.78;color:var(--t2);font-weight:300;max-width:500px}
+.hero-desc strong{font-weight:500;color:var(--text)}
+.hero-right{display:flex;flex-direction:column;align-items:flex-end;gap:24px}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;width:100%;max-width:300px}
+.stat{background:var(--surface);padding:22px 22px 18px}
+.stat-n{position:relative;font-variant-numeric:lining-nums;font-family:var(--d);font-size:44px;font-weight:700;line-height:1;color:var(--text);letter-spacing:-.02em}
+.stat-n sup{position:absolute;top:.2em;font-size:.42em;color:var(--acc)}
+.stat-l{font-family:var(--m);font-size:12px;letter-spacing:.1em;color:var(--t3);margin-top:6px;text-transform:uppercase}
+.hero-cta{display:flex;gap:12px}
+.btn-p{font-size:14px;font-weight:500;padding:13px 28px;background:var(--acc);color:#000;text-decoration:none;border-radius:8px;transition:opacity .2s,transform .15s;display:inline-flex;align-items:center;gap:8px}
+.btn-p:hover{opacity:.88;transform:translateY(-1px)}
+.btn-s{font-size:14px;font-weight:400;padding:13px 28px;background:transparent;color:var(--t2);border:1px solid var(--line);text-decoration:none;border-radius:8px;transition:border-color .2s,color .2s}
+.btn-s:hover{border-color:var(--t3);color:var(--text)}
+
+/* DIVIDER */
+.hr{height:1px;background:var(--line);margin:0 52px}
+
+/* WRAP + SECTION */
+.wrap{max-width:1240px;margin:0 auto;padding:0 52px}
+.section{padding:96px 0}
+.sec-hd{display:flex;align-items:center;gap:16px;margin-bottom:60px}
+.sec-num{font-family:var(--m);font-size:12px;color:var(--acc);letter-spacing:.1em}
+.sec-title{font-family:var(--d);font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--t3);text-transform:uppercase}
+.sec-line{flex:1;height:1px;background:var(--line)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:2fr 1fr;gap:52px;align-items:start}
+.about-h{font-family:var(--d);font-size:clamp(34px,3.8vw,56px);font-weight:700;line-height:1.08;letter-spacing:-.02em;margin-bottom:24px}
+.about-p{font-size:15.5px;line-height:1.82;color:var(--t2);font-weight:300;margin-bottom:14px}
+.about-p strong{font-weight:500;color:var(--text)}
+.about-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.tag{font-family:var(--m);font-size:12px;letter-spacing:.06em;padding:6px 14px;background:var(--s2);color:var(--t2);border-radius:20px;border:1px solid var(--line);transition:background .2s,color .2s,border-color .2s}
+.tag:hover{background:var(--adim);color:var(--acc);border-color:rgba(255,92,26,.3)}
+.profile-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;position:sticky;top:82px}
+.card-title{font-family:var(--m);font-size:12px;letter-spacing:.12em;color:var(--t3);text-transform:uppercase;margin-bottom:20px}
+.card-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line2)}
+.card-row:last-child{border-bottom:none}
+.card-k{font-family:var(--m);font-size:12px;color:var(--t3);letter-spacing:.06em}
+.card-v{font-size:13px;font-weight:500;color:var(--text);text-align:right}
+.card-v.a{color:var(--acc)}.card-v.g{color:var(--green)}
+
+/* TECH STACK */
+.stack{margin-bottom:60px}
+.stack-row{margin-bottom:8px}
+.stack-lbl{font-family:var(--m);font-size:12px;letter-spacing:.12em;color:var(--t3);text-transform:uppercase;margin-bottom:10px;padding-left:2px}
+.stack-icons{display:flex;flex-wrap:wrap;gap:4px}
+.ti{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:88px;padding:14px 6px 10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;cursor:default;transition:background .18s,border-color .18s,transform .15s;gap:8px}
+.ti:hover{background:var(--s2);border-color:rgba(255,92,26,.22);transform:translateY(-3px)}
+.ti svg{width:28px;height:28px;flex-shrink:0}
+.ti span{font-family:var(--m);font-size:12px;letter-spacing:.04em;color:var(--t3);text-align:center;line-height:1.3}
+.ti:hover span{color:var(--t2)}
+
+/* SKILL CARDS */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.sk-card{background:var(--surface);padding:32px 28px;transition:background .2s;position:relative}
+.sk-card:hover{background:var(--s2)}
+.sk-bar{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--acc),transparent);width:0;transition:width .4s ease}
+.sk-card:hover .sk-bar{width:100%}
+.sk-num{font-family:var(--m);font-size:12px;color:var(--acc);letter-spacing:.1em;margin-bottom:14px;display:block}
+.sk-sub{font-family:var(--m);font-size:12px;color:var(--t3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.sk-title{font-family:var(--d);font-size:22px;font-weight:700;color:var(--text);margin-bottom:16px;letter-spacing:-.01em}
+.sk-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chip{font-family:var(--m);font-size:12px;padding:4px 10px;background:var(--s2);color:var(--t2);border-radius:4px;border:1px solid var(--line);letter-spacing:.04em}
+.sk-desc{font-size:13.5px;line-height:1.7;color:var(--t3);font-weight:300}
+
+/* PROJECTS */
+.proj-list{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.proj-card{background:var(--surface);padding:44px 36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 44px;align-items:start}
+.proj-body{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:20px;font-family:var(--m);font-size:12px;letter-spacing:.04em}
+.badge::before{content:'';width:5px;height:5px;border-radius:50%}
+.badge-a{background:rgba(34,197,94,.1);color:var(--green)}.badge-a::before{background:var(--green)}
+.badge-c{background:rgba(245,158,11,.1);color:var(--amber)}.badge-c::before{background:var(--amber)}
+.proj-name{font-family:var(--d);font-weight:800;font-size:clamp(28px,3.2vw,42px);letter-spacing:-.03em;color:var(--text);line-height:1.05}
+.proj-code{font-size:15px;color:var(--t3);line-height:1.5;margin-top:8px}
+.proj-desc{font-size:16px;line-height:1.75;color:var(--t2);font-weight:300}
+.proj-desc strong{font-weight:500;color:var(--text)}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px}
+.proj-tag{font-family:var(--m);font-size:12px;padding:5px 12px;background:var(--s2);color:var(--t2);border-radius:4px;border:1px solid var(--line2)}
+.proj-link{font-size:15px;font-weight:500;color:var(--acc);text-decoration:none;padding:8px 0}
+.proj-link:hover{text-decoration:underline;text-underline-offset:4px}
+.proj-shot{margin:0}
+.proj-shot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.proj-shot figcaption{font-size:13px;color:var(--t3);margin-top:10px;line-height:1.5}
+.case{grid-column:1/-1;border-top:1px solid var(--line)}
+.case summary{cursor:pointer;padding:18px 0 4px;font-size:15px;font-weight:500;color:var(--text);width:fit-content}
+.case summary:hover{color:var(--acc)}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 44px;padding-top:24px}
+.case-grid h4{font-size:15px;font-weight:500;color:var(--acc);margin-bottom:8px}
+.case-grid p{font-size:15px;line-height:1.75;color:var(--t2);font-weight:300;max-width:60ch}
+
+/* SESSION STATUS */
+.status-rows{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:2px}
+.srow{background:var(--surface);padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.sk{font-family:var(--m);font-size:12px;color:var(--t3)}
+.sv{font-family:var(--m);font-size:14px;color:var(--t2)}
+.sv.g{color:var(--green)}.sv.o{color:var(--acc)}.sv.b{color:#38BDF8}
+
+/* SOCIAL BAR */
+.social-bar{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:2px}
+.si{display:flex;flex-direction:column;align-items:center;gap:9px;padding:20px 12px;background:var(--surface);text-decoration:none;transition:background .2s;cursor:default}
+a.si{cursor:pointer}
+.si:hover{background:var(--s2)}
+.si.featured{background:var(--adim);border-right:1px solid rgba(255,92,26,.2)}
+.si svg{width:30px;height:30px}
+.si-lbl{font-family:var(--m);font-size:12px;letter-spacing:.1em;color:var(--t3);text-transform:uppercase;text-align:center}
+.si-val{font-family:var(--b);font-size:12px;font-weight:500;color:var(--t2);text-align:center}
+a.si:hover .si-val{color:var(--text)}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+.contact-h{font-family:var(--d);font-size:clamp(42px,5.5vw,76px);font-weight:700;letter-spacing:-.03em;line-height:.95;margin-bottom:22px}
+.contact-h span{color:var(--acc)}
+.contact-sub{font-size:16px;line-height:1.72;color:var(--t2);font-weight:300;max-width:380px}
+.contact-list{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ci{display:flex;align-items:center;justify-content:space-between;padding:22px 26px;background:var(--surface);text-decoration:none;transition:background .2s}
+a.ci{cursor:pointer}
+.ci:hover{background:var(--s2)}
+.ci-lbl{font-family:var(--m);font-size:12px;letter-spacing:.1em;color:var(--t3);text-transform:uppercase;margin-bottom:4px}
+.ci-name{font-family:var(--d);font-size:20px;font-weight:700;color:var(--text);letter-spacing:-.01em}
+.ci-val{font-size:13px;color:var(--t3);font-weight:300;margin-top:2px}
+.ci-arr{font-size:18px;color:var(--t3);transition:color .2s,transform .2s}
+.ci:hover .ci-arr{color:var(--acc);transform:translate(3px,-3px)}
+
+/* FOOTER */
+footer{padding:28px 52px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.ft-logo{font-family:var(--d);font-size:16px;font-weight:700;color:var(--t3);letter-spacing:.04em}
+.ft-c{font-family:var(--m);font-size:12px;letter-spacing:.07em;color:var(--t3)}
+.ft-r{font-family:var(--m);font-size:12px;color:var(--t3)}
+
+/* REVEAL */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  nav,footer{padding-left:28px;padding-right:28px}
+  .nav-links{gap:26px}
+  .hero,.wrap{padding-left:28px;padding-right:28px}
+  .hr{margin:0 28px}
+  .hero-bottom{grid-template-columns:1fr;gap:36px}
+  .hero-right{align-items:flex-start}
+  .hero-stats{max-width:100%}
+  .about-grid{grid-template-columns:1fr}
+  .profile-card{position:static}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .proj-card{grid-template-columns:minmax(0,1fr);gap:24px;padding:32px 24px}
+  .status-rows{grid-template-columns:repeat(3,1fr)}
+  .social-bar{grid-template-columns:repeat(4,1fr)}
+  .contact-grid{grid-template-columns:1fr;gap:40px}
+  footer{flex-direction:column;gap:10px;text-align:center}
+}
+@media(max-width:640px){
+  .skills-grid{grid-template-columns:1fr}
+  nav{padding:0 20px}
+  .nav-cta{display:none}
+  .nav-links{gap:18px}
+  .nav-links a{padding:12px 0}
+  .hero{padding-top:110px}
+  .hero-name{font-size:13.5vw}
+  .hero-sub{flex-wrap:wrap;gap:4px 12px}
+  .ti{width:80px}
+  .case-grid{grid-template-columns:1fr}
+  .social-bar,.status-rows{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:380px){
+  nav{padding:0 14px}
+  .nav-links{gap:12px}
+  .nav-links a{font-size:13px}
+  .hero-name{font-size:12.5vw}
+  .proj-name{font-size:24px}
+}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
+[id]{scroll-margin-top:62px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">YR<em>N</em></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:yasirrn786@gmail.com" class="nav-cta">Get in touch</a>
+</nav>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="eyebrow">
+    <div class="edot"></div>
+    <span>Available for opportunities · Bengaluru, India</span>
+  </div>
+  <h1 class="hero-name">
+    <span class="hn"><span>Yasir</span></span>
+    <span class="hn"><span>Ramjan</span></span>
+    <span class="hn"><span>Nadaf</span></span>
+  </h1>
+  <div class="hero-sub">
+    <span>Developer</span>
+    <span class="dot">·</span>
+    <span>Ethical Hacker</span>
+    <span class="dot">·</span>
+    <span>Builder</span>
+  </div>
+  <div class="hero-bottom">
+    <p class="hero-desc">
+      I build things that work: <strong>AI tools, security systems, automation and apps</strong>.<br><br>
+      I study Information Technology at Alliance University, and I keep coming back to one question: <strong>when should software act on its own, and when should it ask first?</strong>
+    </p>
+    <div class="hero-right">
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-n">4</div><div class="stat-l">Public projects</div></div>
+        <div class="stat"><div class="stat-n">6<sup>+</sup></div><div class="stat-l">Years building</div></div>
+      </div>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-p">View projects →</a>
+        <a href="#contact" class="btn-s">Contact</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- ABOUT -->
+<div id="about" class="wrap">
+  <div class="section">
+    <div class="sec-hd rv"><span class="sec-num">01</span><span class="sec-title">Profile & Philosophy</span><div class="sec-line"></div></div>
+    <div class="about-grid">
+      <div class="rv">
+        <h2 class="about-h">I think<br>in systems.</h2>
+        <p class="about-p">Not just code. <strong>Markets, behavior, risk, geopolitics, technology.</strong> Everything is a system with inputs, outputs, and leverage points. I find the leverage.</p>
+        <p class="about-p">I study what others overlook — the architecture beneath the surface, the mechanisms that actually drive outcomes. Building toward complete financial and intellectual independence.</p>
+        <div class="about-tags">
+          <span class="tag">Systems Thinking</span><span class="tag">Scenario Planning</span><span class="tag">Risk Analysis</span><span class="tag">Financial Independence</span><span class="tag">Self-directed</span>
+        </div>
+      </div>
+      <div class="profile-card rv d1">
+        <div class="card-title">Quick profile</div>
+        <div class="card-row"><span class="card-k">Callsign</span><span class="card-v a">YRN</span></div>
+        <div class="card-row"><span class="card-k">Base</span><span class="card-v">Bengaluru, IN</span></div>
+        <div class="card-row"><span class="card-k">Archetype</span><span class="card-v">Builder / Analyst</span></div>
+        <div class="card-row"><span class="card-k">Primary OS</span><span class="card-v">Kali Linux</span></div>
+        <div class="card-row"><span class="card-k">Core Lang</span><span class="card-v">Python + TypeScript</span></div>
+        <div class="card-row"><span class="card-k">Status</span><span class="card-v g">Always learning</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="hr"></div>
+
+<!-- SKILLS -->
+<div id="skills" class="wrap">
+  <div class="section">
+    <div class="sec-hd rv"><span class="sec-num">02</span><span class="sec-title">Capability Stack</span><div class="sec-line"></div></div>
+
+    <!-- TECH ICONS -->
+    <div class="stack rv">
+      <div class="stack-row">
+        <div class="stack-lbl">Languages & Core</div>
+        <div class="stack-icons">
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M15.9 4C11.5 4 11.8 5.9 11.8 5.9V8h4.2v.8H9.5S7 8.5 7 13c0 4.4 2.4 4.3 2.4 4.3h1.5v-2.1s-.1-2.4 2.4-2.4h4.1s2.3 0 2.3-2.2V6.2S20.2 4 15.9 4z" fill="#4B8BBE"/><path d="M16 6.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z" fill="#fff"/><path d="M16.1 28c4.4 0 4.1-1.9 4.1-1.9V24h-4.2v-.8h6.5S25 23.5 25 19c0-4.4-2.4-4.3-2.4-4.3h-1.5v2.1s.1 2.4-2.4 2.4h-4.1s-2.3 0-2.3 2.2v3.5S11.8 28 16.1 28z" fill="#FFD43B"/><path d="M16 25.5a1 1 0 1 1 2 0 1 1 0 0 1-2 0z" fill="#fff"/></svg><span>Python</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M12.5 22.5s-1.2.7.85.93c2.5.28 3.77.24 6.52-.27 0 0 .72.45 1.73.84-6.16 2.64-13.94-.15-9.1-1.5z" fill="#E76F00"/><path d="M11.8 19.4s-1.35 1 .7 1.22c2.64.27 4.72.3 8.33-.4 0 0 .5.51 1.3.78-7.38 2.16-15.6.17-10.33-1.6z" fill="#E76F00"/><path d="M17.3 13.2c1.5 1.73-.4 3.28-.4 3.28s3.8-1.96 2.06-4.42c-1.63-2.3-2.88-3.44 3.88-7.38 0 0-10.6 2.65-5.54 8.52z" fill="#E76F00"/><path d="M24.3 24.7s.88.73-1 1.3c-3.5 1.06-14.6 1.38-17.67.04-1.1-.48 1-.1 1-.1 2.16-.75-3.8-.5.6-1.7 4.37-.55 11.45-.26 17.07.46z" fill="#E76F00"/><path d="M13.5 16.3s-6.16 1.46-2.18 1.99c1.68.23 5.03.18 8.15-.09 2.55-.22 5.1-.7 5.1-.7s-.9.38-1.55.82c-6.26 1.65-18.35.93-14.86-.8 2.94-1.47 5.34-1.22 5.34-1.22z" fill="#E76F00"/><path d="M18.5 5S21.8 8.3 15.3 12.8c-5.2 3.6-.72 5.65 0 7.99-2.65-2.39-4.6-4.5-3.3-6.46C13.8 11.8 19.88 10.2 18.5 5z" fill="#E76F00"/></svg><span>Java</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="24" rx="2" fill="#F7DF1E"/><path d="M19.5 22.5c.4.65.92 1.13 1.85 1.13.78 0 1.27-.39 1.27-.93 0-.64-.51-.87-1.37-1.24l-.47-.2c-1.36-.58-2.26-1.3-2.26-2.83 0-1.41 1.07-2.48 2.75-2.48 1.19 0 2.05.42 2.67 1.5l-1.46.94c-.32-.58-.67-.8-1.21-.8-.55 0-.9.35-.9.8 0 .56.35.79 1.16 1.14l.47.2c1.6.69 2.5 1.39 2.5 2.96 0 1.7-1.33 2.62-3.12 2.62-1.75 0-2.88-.83-3.43-1.93l1.5-.88zM12.5 22.7c.3.52.56.96 1.2.96.61 0 1-.24 1-1.17V16.1h1.85v6.44c0 1.93-1.13 2.8-2.78 2.8-1.49 0-2.36-.77-2.8-1.7l1.53-.94z" fill="#333"/></svg><span>JS/TS</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" stroke="#CE412B" stroke-width="2"/><path d="M16 8v3M16 21v3M8 16h3M21 16h3" stroke="#CE412B" stroke-width="1.5" stroke-linecap="round"/><circle cx="16" cy="16" r="3.5" fill="#CE412B"/><path d="M21.5 10.5l-2 2M12.5 19.5l-2 2M21.5 21.5l-2-2M12.5 12.5l-2-2" stroke="#CE412B" stroke-width="1.2" stroke-linecap="round"/></svg><span>Rust</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" fill="#004482"/><text x="16" y="20" font-size="10" font-weight="bold" fill="white" text-anchor="middle" font-family="monospace">C++</text></svg><span>C/C++</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M7 17.5c0-3.6 2.9-6.5 6.5-6.5h5c3.6 0 6.5 2.9 6.5 6.5S22.1 24 18.5 24h-5C9.9 24 7 21.1 7 17.5z" fill="#00ACD7"/><circle cx="12" cy="17" r="1.5" fill="white"/><path d="M16 14v7M19 14v7M19 17.5h2.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg><span>Go</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="4" y="6" width="24" height="20" rx="3" fill="#1D1D1D"/><path d="M9 12l4 4-4 4" stroke="#4CAF50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 20h8" stroke="#4CAF50" stroke-width="1.8" stroke-linecap="round"/></svg><span>Bash</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="11" rx="9" ry="4" fill="#336791"/><path d="M7 11v10c0 2.2 4 4 9 4s9-1.8 9-4V11" fill="#336791"/><path d="M7 16c0 2.2 4 4 9 4s9-1.8 9-4" fill="#4A90D9" opacity="0.5"/></svg><span>SQL</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M16 4l8 5v6l-8 5-8-5V9z" fill="#363636"/><path d="M16 4l8 5-8 5-8-5z" fill="#666"/><path d="M8 9v6l8 5V14z" fill="#2C2C2C"/><path d="M16 14v6l8-5V9z" fill="#444"/></svg><span>Solidity</span></div>
+        </div>
+      </div>
+      <div class="stack-row">
+        <div class="stack-lbl">Frontend & UI</div>
+        <div class="stack-icons">
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M6 4l2 22 8 2.5 8-2.5 2-22H6z" fill="#E34F26"/><path d="M16 26.2V6h8.3L22.7 24z" fill="#EF652A"/><path d="M9.8 10h6.2v3H13l.2 2.5H16v3h-2.7L13 21l3 .8V25l-5.5-1.5L6 10z" fill="white"/><path d="M16 10h6.2l-.5 5.5H16v-3h2.5l.2-2.5H16z" fill="white"/></svg><span>HTML</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M6 4l2 22 8 2.5 8-2.5 2-22H6z" fill="#1572B6"/><path d="M16 26.2V6h8.3L22.7 24z" fill="#33A9DC"/><path d="M9.8 10h6.2v3H13l.2 2.5H16v3h-2.7L13 21l3 .8V25l-5.5-1.5L6 10z" fill="white"/><path d="M16 10h6.2l-.5 5.5H16v-3h2.5l.2-2.5H16z" fill="white"/></svg><span>CSS</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="2.5" fill="#61DAFB"/><ellipse cx="16" cy="16" rx="11" ry="4.5" stroke="#61DAFB" stroke-width="1.5" fill="none"/><ellipse cx="16" cy="16" rx="11" ry="4.5" stroke="#61DAFB" stroke-width="1.5" fill="none" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="11" ry="4.5" stroke="#61DAFB" stroke-width="1.5" fill="none" transform="rotate(120 16 16)"/></svg><span>React</span></div>
+        </div>
+      </div>
+      <div class="stack-row">
+        <div class="stack-lbl">AI / ML & Tools</div>
+        <div class="stack-icons">
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="6" y="8" width="20" height="16" rx="3" fill="#7C3AED"/><path d="M11 14h10M11 18h6" stroke="white" stroke-width="1.8" stroke-linecap="round"/><circle cx="23" cy="11" r="4" fill="#A78BFA"/><path d="M21.5 11l1 1 2-2" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LLM/RAG</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M16 5c-1 3-5 5-5 10a8 8 0 0 0 16 0c0-3-1.5-5.5-3-7l-2 2c1 1.5 2 3.5 2 5a5 5 0 0 1-10 0c0-4 3-6 2-10z" fill="#EE4C2C"/><circle cx="21" cy="11" r="1.5" fill="#EE4C2C"/></svg><span>PyTorch</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="5" y="5" width="22" height="22" rx="3" fill="#65A637"/><path d="M10 22l5-14 5 14M12.5 17h5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Splunk</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="#E15A2B"/><circle cx="16" cy="16" r="5" fill="white"/><circle cx="16" cy="16" r="2.5" fill="#E15A2B"/></svg><span>ChromaDB</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="8" y="6" width="5" height="20" rx="2" fill="#150458"/><rect x="19" y="6" width="5" height="20" rx="2" fill="#E70488"/><rect x="8" y="13" width="16" height="6" rx="1" fill="#150458" opacity="0.5"/></svg><span>Pandas</span></div>
+        </div>
+      </div>
+      <div class="stack-row">
+        <div class="stack-lbl">Security & Infrastructure</div>
+        <div class="stack-icons">
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M7 17c0-4 2.5-6.5 6-7l1.5 1.5L16 10l1.5 1.5 1.5-1 1.5 1.5C23 13 25 15.5 25 17c0 4.4-3.6 8-9 8S7 21.4 7 17z" fill="#0db7ed"/><rect x="10" y="14" width="3" height="3" rx=".5" fill="white"/><rect x="14" y="14" width="3" height="3" rx=".5" fill="white"/><rect x="18" y="14" width="3" height="3" rx=".5" fill="white"/><rect x="14" y="10" width="3" height="3" rx=".5" fill="white"/></svg><span>Docker</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="#326CE5"/><path d="M16 9v14M9 16h14M11 11l10 10M21 11L11 21" stroke="white" stroke-width="1.2" stroke-linecap="round"/><circle cx="16" cy="16" r="2.5" fill="white"/></svg><span>K8S</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M27.7 14.7L17.3 4.3a1.5 1.5 0 0 0-2.1 0L13 6.5l2.7 2.7a1.8 1.8 0 0 1 2.3 2.3l2.6 2.6a1.8 1.8 0 1 1-1.1 1.7 1.8 1.8 0 0 1 .1-.6l-2.4-2.4v6.3a1.8 1.8 0 1 1-1.5 0v-6.4a1.8 1.8 0 0 1-1-2.4L12 7.5l-7.7 7.7a1.5 1.5 0 0 0 0 2.1l10.4 10.4a1.5 1.5 0 0 0 2.1 0l10.9-11a1.5 1.5 0 0 0 0-2z" fill="#F05032"/></svg><span>Git</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="#1679A7" stroke="none"/><path d="M12 13c2-3 6-3 8 0s2 6 0 9" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M14 14c1-1.5 3-1.5 4 0s1 3 0 4.5" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg><span>Wireshark</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="5" y="5" width="22" height="22" rx="3" fill="#2A2A2A"/><path d="M10 22V10l6 7 6-7v12" stroke="#E74C3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Metasploit</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="#1A1A2E" stroke="#E74C3C" stroke-width="1.5"/><circle cx="16" cy="16" r="6" fill="none" stroke="#E74C3C" stroke-width="1" stroke-dasharray="2 2"/><circle cx="16" cy="16" r="2" fill="#E74C3C"/><path d="M16 16l7-3" stroke="#E74C3C" stroke-width="1.5" stroke-linecap="round"/></svg><span>Nmap</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M10 18c-1.7 1-2.7 2.3-2.4 3.4.4 1.5 2.6 2 5.1 1.2l.5-.2c1.5 1 3.6 1.5 5.8 1 3-.7 5-3 4.7-5.2-.1-.7-.4-1.3-.9-1.8" stroke="#FF9900" stroke-width="1.5" stroke-linecap="round"/><path d="M16 8c-3.3 0-6 2-6 4.5 0 1.6 1 3 2.5 3.8" stroke="#FF9900" stroke-width="1.5" stroke-linecap="round"/><path d="M22 14.5c0-3.6-2.7-6.5-6-6.5M22 14.5c1 .5 1.8 1.4 2 2.5" stroke="#FF9900" stroke-width="1.5" stroke-linecap="round"/></svg><span>AWS</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M13 7l7 4v8l-7-4V7zM6 11l6 3.5v7L6 18v-7zM20 11l6 3.5V14l-6-3.5V11zM13 20.5l7 4V28l-7-4v-3.5z" fill="#7B42BC"/></svg><span>Terraform</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M16 6l10 9-4 11H10L6 15z" fill="#0F1689"/><path d="M13 16a3 3 0 0 1 6 0" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="16" cy="18" r="1.5" fill="white"/></svg><span>Helm</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="5" y="5" width="22" height="22" rx="3" fill="#F46800"/><path d="M9 22l4-8 4 5 3-4 3 7" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Grafana</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SKILL CARDS -->
+    <div class="skills-grid">
+      <div class="sk-card rv"><div class="sk-bar"></div><span class="sk-num">01</span><div class="sk-sub">Build Layer</div><div class="sk-title">Systems</div><div class="sk-chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">Rust</span></div><p class="sk-desc">Core languages. Python for AI and automation. Rust where safety and speed both matter.</p></div>
+      <div class="sk-card rv d1"><div class="sk-bar"></div><span class="sk-num">02</span><div class="sk-sub">Interfaces</div><div class="sk-title">Frontend</div><div class="sk-chips"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">React</span><span class="chip">UI/UX</span></div><p class="sk-desc">Front-end with intention. Clean structure, minimal clutter. Interfaces that communicate precisely.</p></div>
+      <div class="sk-card rv d2"><div class="sk-bar"></div><span class="sk-num">03</span><div class="sk-sub">AI Layer</div><div class="sk-title">Intelligence</div><div class="sk-chips"><span class="chip">LLMs</span><span class="chip">Prompt Eng.</span><span class="chip">Local AI</span><span class="chip">ML Basics</span></div><p class="sk-desc">Large language models, prompt engineering, local AI pipelines. CHASE is the local one, Night Warden runs on AWS.</p></div>
+      <div class="sk-card rv"><div class="sk-bar"></div><span class="sk-num">04</span><div class="sk-sub">Security</div><div class="sk-title">Intel Ops</div><div class="sk-chips"><span class="chip">Kali Linux</span><span class="chip">OSINT</span><span class="chip">Networking</span><span class="chip">Pen Testing</span></div><p class="sk-desc">Ethical hacking, open-source intelligence, network analysis. Defense-first mindset.</p></div>
+      <div class="sk-card rv d1"><div class="sk-bar"></div><span class="sk-num">05</span><div class="sk-sub">Environment</div><div class="sk-title">Dev Env</div><div class="sk-chips"><span class="chip">Linux</span><span class="chip">Terminal</span><span class="chip">Git</span><span class="chip">Bash</span></div><p class="sk-desc">Linux-first workflow. The terminal is not a tool — it is the environment itself.</p></div>
+      <div class="sk-card rv d2"><div class="sk-bar"></div><span class="sk-num">06</span><div class="sk-sub">Strategy</div><div class="sk-title">Strategic</div><div class="sk-chips"><span class="chip">Automation</span><span class="chip">Markets</span><span class="chip">Scenarios</span><span class="chip">Risk</span></div><p class="sk-desc">Systems thinking beyond code. Market analysis, automation pipelines, outcomes not tasks.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="hr"></div>
+
+<!-- PROJECTS -->
+<div id="projects" class="wrap">
+  <div class="section">
+    <div class="sec-hd rv"><span class="sec-num">03</span><span class="sec-title">Projects & Case Studies</span><div class="sec-line"></div></div>
+
+    <div class="proj-list">
+      <article class="proj-card rv">
+        <div class="proj-body">
+          <span class="badge badge-a">Hackathon project</span>
+          <div><h3 class="proj-name">Night Warden</h3><div class="proj-code">Incident response for startups on AWS</div></div>
+          <p class="proj-desc">Catches a stolen AWS key, locks it, works out what was touched and <strong>drafts the legal reports for a person to approve</strong>. I lead the team and build the backend, the AWS setup and the AI agent.</p>
+          <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">AWS Lambda</span><span class="proj-tag">Amazon Bedrock</span><span class="proj-tag">React</span></div>
+          <a class="proj-link" href="https://github.com/ya5ir-dev/night-warden" target="_blank" rel="noopener">See the Night Warden code ↗</a>
+        </div>
+        <figure class="proj-shot"><img src="images/night-warden.webp" width="1280" height="720" loading="lazy" alt="Night Warden dashboard: a stolen key is locked and a six-hour reporting countdown is running"><figcaption>A simulated attack on a made-up company.</figcaption></figure>
+        <details class="case"><summary>Read the Night Warden case study</summary><div class="case-grid">
+          <div><h4>The problem</h4><p>A stolen cloud key still works, so nothing looks broken. Turning it off can stop an intruder, but it can also take a live service offline. In India, the team then has 6 hours to report it to CERT-In.</p></div>
+          <div><h4>How it works</h4><p>AWS alarms trigger a Lambda function that finds the guilty key, then locks it or asks first, depending on how you set that key. An AI investigator then checks the logs and answers four questions: whose key, what happened, was personal data touched, and who must be told.</p></div>
+          <div><h4>Keeping the AI in check</h4><p>The AI never holds the lock. Its tools can read and save findings, but not lock, unlock or delete. Each key can be set to lock at once or ask first, and every report needs a named person to approve it.</p></div>
+          <div><h4>Where it stands</h4><p>39 tests run against a simulated AWS. It does one job, from the alarm to the approved report, and is meant for sandbox accounts with fake data. Built with Harshit Talreja, Divyansh and Abdul, and with AI coding assistance.</p></div>
+        </div></details>
+      </article>
+      <article class="proj-card rv">
+        <div class="proj-body">
+          <span class="badge badge-a">Test networks only</span>
+          <div><h3 class="proj-name">SignerShield</h3><div class="proj-code">A safety layer for Safe multisig wallets</div></div>
+          <p class="proj-desc">Routine transactions go straight through. Risky ones must be scheduled, wait out a delay, and <strong>any single owner can veto them</strong>.</p>
+          <div class="proj-tags"><span class="proj-tag">Solidity</span><span class="proj-tag">Foundry</span><span class="proj-tag">TypeScript</span><span class="proj-tag">Next.js</span></div>
+          <a class="proj-link" href="https://github.com/ya5ir-dev/signershield" target="_blank" rel="noopener">See the SignerShield code ↗</a>
+        </div>
+        <figure class="proj-shot"><img src="images/signershield.webp" width="1280" height="720" loading="lazy" alt="Diagram: routine requests pass with no delay, high-risk ones wait, and one owner can block them"><figcaption>How a request moves through the guard.</figcaption></figure>
+        <details class="case"><summary>Read the SignerShield case study</summary><div class="case-grid">
+          <div><h4>The problem</h4><p>In the Bybit attack, owners signed what looked like a normal transfer. It was really a call that replaced the wallet’s code. Enough valid signatures were not enough protection.</p></div>
+          <div><h4>How it works</h4><p>A Solidity guard sits on the Safe and checks each transaction before it runs. A separate decoder shows what a transaction really does, and Telegram alerts tell the owners about new ones.</p></div>
+          <div><h4>Proof</h4><p>A replay runs the same attack twice on a local chain. Without the guard, the test wallet loses its 10 ETH. With it, one veto blocks the attack and the 10 ETH stays. There are 26 guard tests and 67 backend tests.</p></div>
+          <div><h4>Known limits</h4><p>The delay is fixed when the guard is deployed. Any owner can veto, so one bad owner can also block good changes. It should never be attached to a wallet holding real funds.</p></div>
+        </div></details>
+      </article>
+      <article class="proj-card rv">
+        <div class="proj-body">
+          <span class="badge badge-a">Active build</span>
+          <div><h3 class="proj-name">CHASE</h3><div class="proj-code">A voice assistant that runs on your own PC</div></div>
+          <p class="proj-desc">Say “Hey Chase” and it opens apps, manages files and reads the screen. <strong>The AI runs on your own computer</strong>, with no API key, and it asks before risky steps. It is my modified version of Mark LV by FatihMakes.</p>
+          <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">Ollama</span><span class="proj-tag">Whisper</span><span class="proj-tag">Kokoro</span></div>
+          <a class="proj-link" href="https://github.com/ya5ir-dev/CHASE" target="_blank" rel="noopener">See the CHASE code ↗</a>
+        </div>
+        <figure class="proj-shot"><img src="images/chase.webp" width="1280" height="800" loading="lazy" alt="CHASE in Jarvis mode: a blue window with an arc reactor, system readings and a conversation"><figcaption>The real interface with an example conversation.</figcaption></figure>
+        <details class="case"><summary>Read the CHASE case study</summary><div class="case-grid">
+          <div><h4>The idea</h4><p>Most assistants send your voice to someone else’s server. CHASE does its listening, thinking and speaking on your machine. It still uses the internet when you ask for things like weather or a web search.</p></div>
+          <div><h4>How it works</h4><p>Whisper turns speech into text, a Qwen model running in Ollama decides what to do, and Kokoro reads the answer out. Simple commands like “next song” skip the AI and run at once.</p></div>
+          <div><h4>When it asks first</h4><p>Restarting, shutting down, switching Wi-Fi and running AI-written desktop code all wait for a button press. So does clicking anything named like Send, Buy or Delete.</p></div>
+          <div><h4>Credit and limits</h4><p>CHASE is a modified version of <a class="proj-link" href="https://github.com/FatihMakes/Mark-LV" target="_blank" rel="noopener">Mark LV by FatihMakes</a>. It understands spoken English, and replies are slow without a graphics card.</p></div>
+        </div></details>
+      </article>
+      <article class="proj-card rv">
+        <div class="proj-body">
+          <span class="badge badge-a">Code is public</span>
+          <div><h3 class="proj-name">ReFound</h3><div class="proj-code">A searchable library of failed startups</div></div>
+          <p class="proj-desc"><strong>312 failed startups</strong>: what they built, why they died, and the opportunity each one left behind.</p>
+          <div class="proj-tags"><span class="proj-tag">Next.js</span><span class="proj-tag">TypeScript</span><span class="proj-tag">PostgreSQL</span><span class="proj-tag">Tailwind CSS</span></div>
+          <a class="proj-link" href="https://github.com/ya5ir-dev/ReFound" target="_blank" rel="noopener">See the ReFound code ↗</a>
+        </div>
+        <figure class="proj-shot"><img src="images/refound.webp" width="1280" height="800" loading="lazy" alt="ReFound home page: a search box and filters above cards for failed startups"><figcaption>The home page, with search and filters.</figcaption></figure>
+        <details class="case"><summary>Read the ReFound case study</summary><div class="case-grid">
+          <div><h4>The idea</h4><p>It is for people looking for a startup idea who would rather learn from someone else’s mistake than repeat it. Every failure is paired with something a founder could try today.</p></div>
+          <div><h4>How it works</h4><p>Search by industry, failure reason or decade across 16 industries and 12 reasons. Running out of cash is the most common one, in 134 of the 312.</p></div>
+          <div><h4>Keeping it honest</h4><p>Every entry has a source, and 87 have had their dates checked against Wikipedia. Anyone can submit a startup, but it stays hidden until a moderator approves it.</p></div>
+        </div></details>
+      </article>
+      <article class="proj-card rv">
+        <div class="proj-body">
+          <span class="badge badge-c">Concept stage</span>
+          <div><h3 class="proj-name">SIGINT</h3><div class="proj-code">OSINT and intelligence platform</div></div>
+          <p class="proj-desc">A <strong>defense-focused OSINT platform</strong> for ethical security research. The plan is to collect public signals, map who is behind them and turn that into clear reports. No code yet.</p>
+          <div class="proj-tags"><span class="proj-tag">OSINT</span><span class="proj-tag">Security Research</span><span class="proj-tag">Defense</span></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- SESSION STATUS -->
+    <div class="status-rows rv">
+      <div class="srow"><span class="sk">Time on page</span><span class="sv g" id="uptime">00:00:00</span></div>
+      <div class="srow"><span class="sk">Mode</span><span class="sv o">Builder</span></div>
+      <div class="srow"><span class="sk">Env</span><span class="sv b">Kali Linux</span></div>
+      <div class="srow"><span class="sk">Terminal</span><span class="sv g">Active</span></div>
+      <div class="srow"><span class="sk">AI Core</span><span class="sv o">CHASE</span></div>
+      <div class="srow"><span class="sk">Status</span><span class="sv g">Online</span></div>
+    </div>
+
+    <!-- SOCIAL BAR -->
+    <div class="social-bar rv" style="margin-top:2px">
+      <a href="https://www.linkedin.com/in/yasir-nadaf/" target="_blank" rel="noopener" class="si">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="24" rx="5" fill="#0A66C2"/><path d="M10.5 14v8M15 22v-8M15 17.5c0-4.5 6.5-4.8 6.5 0V22" stroke="#fff" stroke-width="2.6"/><circle cx="10.5" cy="10.4" r="1.6" fill="#fff"/></svg>
+        <span class="si-lbl">LinkedIn</span>
+        <span class="si-val">yasir-nadaf</span>
+      </a>
+      <a href="https://github.com/ya5ir-dev" target="_blank" rel="noopener" class="si">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M16 3C8.8 3 3 8.8 3 16c0 5.8 3.8 10.8 9 12.5.7.1.9-.3.9-.6v-2.2c-3.7.8-4.5-1.6-4.5-1.6-.6-1.5-1.5-2-1.5-2-1.2-.8.1-.8.1-.8 1.3.1 2 1.4 2 1.4 1.2 2 3.1 1.4 3.8 1.1.1-.8.5-1.4.9-1.7-2.9-.3-6-1.5-6-6.5 0-1.4.5-2.6 1.3-3.5-.1-.3-.6-1.7.1-3.5 0 0 1.1-.3 3.5 1.3a12 12 0 0 1 6.4 0c2.4-1.7 3.5-1.3 3.5-1.3.7 1.8.3 3.2.1 3.5.8.9 1.3 2.1 1.3 3.5 0 5-3.1 6.2-6 6.5.5.4.9 1.2.9 2.4v3.6c0 .3.2.7.9.6C25.2 26.8 29 21.8 29 16c0-7.2-5.8-13-13-13z" fill="#E8E6E1"/></svg>
+        <span class="si-lbl">GitHub</span>
+        <span class="si-val">ya5ir-dev</span>
+      </a>
+      <a href="https://www.instagram.com/ya5ir___/" target="_blank" rel="noopener" class="si">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><defs><linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f09433"/><stop offset="25%" stop-color="#e6683c"/><stop offset="50%" stop-color="#dc2743"/><stop offset="75%" stop-color="#cc2366"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs><rect x="4" y="4" width="24" height="24" rx="6" fill="url(#ig)"/><rect x="9" y="9" width="14" height="14" rx="4" stroke="white" stroke-width="1.5" fill="none"/><circle cx="16" cy="16" r="3.5" stroke="white" stroke-width="1.5" fill="none"/><circle cx="21.5" cy="10.5" r="1" fill="white"/></svg>
+        <span class="si-lbl">Instagram</span>
+        <span class="si-val">ya5ir___</span>
+      </a>
+      <a href="https://discord.com/users/767762793624895568" target="_blank" rel="noopener" class="si">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M27 7.3A24.8 24.8 0 0 0 21 5.5c-.3.5-.6 1.2-.8 1.7a23 23 0 0 0-8.4 0 18 18 0 0 0-.8-1.7A24.8 24.8 0 0 0 5 7.3C2.1 11.7 1.3 16 1.7 20.2c2.5 1.8 4.9 2.9 7.3 3.6.6-.8 1.1-1.6 1.5-2.5-.8-.3-1.6-.7-2.4-1.1.2-.1.4-.3.6-.4 4.6 2.2 9.6 2.2 14.2 0l.6.4c-.8.4-1.6.8-2.4 1.1.4.9.9 1.7 1.5 2.5 2.4-.7 4.8-1.8 7.3-3.6.5-4.9-.8-9.2-3.3-12.9zM11.4 17.7c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4c1.2 0 2.2 1.1 2.2 2.4 0 1.3-1 2.4-2.2 2.4zm9.2 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4c1.2 0 2.2 1.1 2.2 2.4 0 1.3-1 2.4-2.2 2.4z" fill="#5865F2"/></svg>
+        <span class="si-lbl">Discord</span>
+        <span class="si-val">yasirnadaf</span>
+      </a>
+      <a href="https://open.spotify.com/user/2h2dxpm64oyymp0sntkv6ji61" target="_blank" rel="noopener" class="si">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" fill="#1DB954"/><path d="M11 13.5c3.5-1 7.5-.5 10 1.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/><path d="M11.5 16.5c2.8-.8 6-.4 8.5 1.2" stroke="white" stroke-width="1.6" stroke-linecap="round"/><path d="M12 19.5c2.2-.6 4.5-.3 6.5.9" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <span class="si-lbl">Spotify</span>
+        <span class="si-val">Profile</span>
+      </a>
+      <a href="mailto:yasirrn786@gmail.com" class="si">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="4" y="8" width="24" height="16" rx="3" fill="#EA4335"/><path d="M4 8l12 9 12-9" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="si-lbl">Email</span>
+        <span class="si-val">Direct</span>
+      </a>
+      <div class="si">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="#1A1A2E" stroke="rgba(255,255,255,0.1)" stroke-width="1"/><circle cx="16" cy="16" r="5" fill="none" stroke="var(--t3)" stroke-width="1"/><path d="M16 6v4M16 22v4M6 16h4M22 16h4" stroke="var(--t3)" stroke-width="1" stroke-linecap="round"/></svg>
+        <span class="si-lbl">Location</span>
+        <span class="si-val">BLR · UTC+5:30</span>
+      </div>
+      <div class="si">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="4" y="8" width="24" height="18" rx="3" fill="#1A1A1A" stroke="rgba(255,255,255,0.08)" stroke-width="1"/><path d="M9 14h14M9 18h8" stroke="var(--t3)" stroke-width="1.5" stroke-linecap="round"/><circle cx="24" cy="13" r="4" fill="#FF5C1A"/><path d="M22.5 13l1 1 2-2" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="si-lbl">Open to</span>
+        <span class="si-val">Opportunities</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="hr"></div>
+
+<!-- CONTACT -->
+<div id="contact" class="wrap">
+  <div class="section">
+    <div class="sec-hd rv"><span class="sec-num">04</span><span class="sec-title">Get in touch</span><div class="sec-line"></div></div>
+    <div class="contact-grid">
+      <div class="rv">
+        <h2 class="contact-h">Let's build<br><span>something.</span></h2>
+        <p class="contact-sub">Deep technical thinking, system design, AI engineering, security analysis. If that's what you need — let's talk.</p>
+      </div>
+      <div class="contact-list rv d1">
+        <a href="mailto:yasirrn786@gmail.com" class="ci"><div><div class="ci-lbl">Email</div><div class="ci-name">Direct</div><div class="ci-val">yasirrn786@gmail.com</div></div><span class="ci-arr">↗</span></a>
+        <a href="https://www.linkedin.com/in/yasir-nadaf/" target="_blank" rel="noopener" class="ci"><div><div class="ci-lbl">Work</div><div class="ci-name">LinkedIn</div><div class="ci-val">linkedin.com/in/yasir-nadaf</div></div><span class="ci-arr">↗</span></a>
+        <a href="https://github.com/ya5ir-dev" target="_blank" rel="noopener" class="ci"><div><div class="ci-lbl">Code Repository</div><div class="ci-name">GitHub</div><div class="ci-val">github.com/ya5ir-dev</div></div><span class="ci-arr">↗</span></a>
+        <a href="https://www.instagram.com/ya5ir___/" target="_blank" rel="noopener" class="ci"><div><div class="ci-lbl">Instagram</div><div class="ci-name">Instagram</div><div class="ci-val">@ya5ir___</div></div><span class="ci-arr">↗</span></a>
+        <a href="https://discord.com/users/767762793624895568" target="_blank" rel="noopener" class="ci"><div><div class="ci-lbl">Messaging</div><div class="ci-name">Discord</div><div class="ci-val">yasirnadaf</div></div><span class="ci-arr">↗</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+<footer>
+  <div class="ft-logo">YRN</div>
+  <div class="ft-c">Yasir Ramjan Nadaf · Bengaluru · Built with intention</div>
+  <div class="ft-r">© 2027</div>
+</footer>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);} });
+},{threshold:0.05});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+// Uptime
+const t0=Date.now();
+function tick(){
+  const el=document.getElementById('uptime');if(!el)return;
+  const s=Math.floor((Date.now()-t0)/1000);
+  const h=String(Math.floor(s/3600)).padStart(2,'0');
+  const m=String(Math.floor((s%3600)/60)).padStart(2,'0');
+  const sc=String(s%60).padStart(2,'0');
+  el.textContent=h+':'+m+':'+sc;
+}
+setInterval(tick,1000);
+
+</script>
+</body>
+</html>
