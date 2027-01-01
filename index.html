@@ -12,262 +12,312 @@
 <meta property="og:image" content="https://ya5ir-dev.github.io/images/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Yasir Ramjan Nadaf: AI tools and security systems, with a screenshot of Night Warden">
+<meta property="og:image:alt" content="Yasir Ramjan Nadaf: developer, ethical hacker, builder, next to a globe made of dots with Bengaluru marked">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0C0C0E">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FF5C1A'/%3E%3Cpath d='M9 8l7 9 7-9M16 17v8' stroke='%23000' stroke-width='4' fill='none'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --bg:#0C0C0E;--surface:#131316;--s2:#1A1A1F;
-  --line:rgba(255,255,255,0.07);--line2:rgba(255,255,255,0.04);
-  --text:#E8E6E1;--t2:#B0ACA8;--t3:#8F8B87;
-  --acc:#FF5C1A;--adim:rgba(255,92,26,0.12);
-  --green:#22C55E;--amber:#F59E0B;
-  --d:'Syne',sans-serif;--b:'DM Sans',sans-serif;--m:'DM Mono',monospace;
+  --line:rgba(255,255,255,.1);
+  --text:#E8E6E1;--t2:#B8B4AF;--t3:#96928D;
+  --acc:#FF5C1A;--green:#22C55E;
+  --d:'Syne',sans-serif;--b:'DM Sans',sans-serif;
+  --out:cubic-bezier(.16,1,.3,1);
+  --spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);
+  --gut:clamp(20px,4vw,52px);
+  interpolate-size:allow-keywords;
 }
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
-body{background:var(--bg);color:var(--text);font-family:var(--b);overflow-x:hidden}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;background:var(--bg)}
+body{position:relative;color:var(--text);font-family:var(--b);font-size:17px;line-height:1.65}
 ::selection{background:var(--acc);color:#000}
+a{color:inherit}
+button{font-family:var(--b);cursor:pointer;color:inherit}
+[id]{scroll-margin-top:80px}
+.skip{position:fixed;left:16px;top:-60px;z-index:200;background:var(--acc);color:#000;padding:12px 20px;border-radius:8px;transition:top .2s}
+.skip:focus{top:12px}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:6px}
+
+/* THE SWARM: one canvas that follows the window, behind everything */
+#sky{position:absolute;inset:0;overflow:hidden;overflow:clip;pointer-events:none;z-index:0}
+#sky canvas{position:absolute;left:0;top:0;width:100%;height:130vh;height:130lvh;will-change:transform}
+.pin{position:absolute;left:0;top:0;font-size:15px;font-weight:500;line-height:1;white-space:nowrap;text-shadow:0 0 6px var(--bg),0 0 6px var(--bg),0 0 12px var(--bg);opacity:0;will-change:transform}
+.pin::before,.pin::after{content:'';position:absolute;left:-20px;top:2px;width:11px;height:11px;border-radius:50%;background:var(--acc)}
+.pin::after{background:none;border:1.5px solid var(--acc);animation:ping 2s ease-out infinite}
+.pin b{font-weight:500;display:block}
+.pin.flip b{transform:translateX(calc(-100% - 30px))}
+@keyframes ping{to{transform:scale(4.4);opacity:0}}
+main{position:relative;z-index:1;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--gut)}
+.stage{touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.stage:active{cursor:grabbing}
+html:not(.gl) .stage{display:none}
+
+/* Words sit on a soft patch of the page colour, so flying dots pass behind them */
+.plate{position:relative}
+.plate::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(12,12,14,.93);box-shadow:0 0 26px 20px rgba(12,12,14,.93)}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 52px;background:rgba(12,12,14,0.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--line)}
-.nav-logo{font-family:var(--d);font-size:18px;font-weight:800;color:var(--text);text-decoration:none;letter-spacing:.04em}
+nav{position:fixed;inset:0 0 auto;z-index:100;height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding-inline:max(var(--gut),calc((100% - 1136px)/2));background:rgba(12,12,14,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+nav::after{content:'';position:absolute;inset:auto 0 0;height:2px;background:var(--acc);transform-origin:0 50%;transform:scaleX(0)}
+.nav-logo{font-family:var(--d);font-size:19px;font-weight:800;text-decoration:none;letter-spacing:.03em}
 .nav-logo em{color:var(--acc);font-style:normal}
-.nav-links{display:flex;gap:40px;list-style:none}
-.nav-links a{font-size:14px;color:var(--t2);text-decoration:none;transition:color .2s}
-.nav-links a:hover{color:var(--text)}
-.nav-cta{font-size:13px;font-weight:500;color:var(--text);background:var(--s2);border:1px solid var(--line);padding:9px 22px;text-decoration:none;border-radius:8px;transition:border-color .2s,background .2s,color .2s}
-.nav-cta:hover{border-color:var(--acc);background:var(--adim);color:var(--acc)}
+.nav-links{position:relative;display:flex;gap:6px;list-style:none}
+.nav-links::before{content:'';position:absolute;left:0;top:0;height:100%;width:var(--w,0);transform:translateX(var(--x,0));background:rgba(255,255,255,.09);border-radius:9px;transition:transform .7s var(--spring),width .7s var(--spring)}
+.nav-links a{position:relative;display:block;padding:9px 16px;font-size:15px;color:var(--t2);text-decoration:none;transition:color .2s}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+.nav-cta{font-size:15px;font-weight:500;text-decoration:none;padding:9px 18px;border:1px solid var(--line);border-radius:9px;transition:background .2s,color .2s,border-color .2s}
+.nav-cta:hover{background:var(--acc);border-color:var(--acc);color:#000}
+
+/* BUTTONS */
+.btn-p,.btn-s,.btn-g{display:inline-block;font-weight:500;text-decoration:none;border-radius:10px;border:1px solid transparent;transition:background .2s,border-color .2s,color .2s,transform .15s,translate .35s var(--out)}
+.btn-p{font-size:16px;padding:13px 26px;background:var(--acc);color:#000}
+.btn-p:hover{background:#FF7A42}
+.btn-s{font-size:16px;padding:13px 26px;background:rgba(12,12,14,.7);border-color:rgba(255,255,255,.22);color:var(--text)}
+.btn-s:hover{border-color:var(--text)}
+.btn-g{flex:1 1 150px;font-size:18px;padding:20px 24px;color:var(--text);background:rgba(19,19,22,.85);border-color:rgba(255,255,255,.24)}
+.btn-g:hover{border-color:var(--acc)}
+.btn-g[aria-pressed=true]{background:#33190F;border-color:var(--acc)}
+.btn-p:active,.btn-s:active,.btn-g:active{transform:scale(.96)}
 
 /* HERO */
-.hero{position:relative;min-height:100vh;padding:130px 52px 80px;max-width:1240px;margin:0 auto;display:flex;flex-direction:column;justify-content:center}
-.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:40px;opacity:0;animation:fup .5s .1s ease forwards}
-.edot{flex-shrink:0;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(34,197,94,.15);animation:dp 2.5s ease-in-out infinite}
-@keyframes dp{0%,100%{box-shadow:0 0 0 3px rgba(34,197,94,.15)}50%{box-shadow:0 0 0 7px rgba(34,197,94,.05)}}
-.eyebrow span{font-family:var(--m);font-size:12px;color:var(--t3);letter-spacing:.1em}
-
-.hero-name{font-family:var(--d);font-weight:800;font-size:clamp(62px,9vw,128px);line-height:.91;letter-spacing:-.025em;margin-bottom:28px}
-.hn{display:block;overflow:hidden;padding:0 .04em .09em 0;margin-bottom:-.09em}
-.hn span{display:block;opacity:0;transform:translateY(105%);animation:su .75s cubic-bezier(.16,1,.3,1) forwards}
-.hn:nth-child(1) span{animation-delay:.2s}
-.hn:nth-child(2) span{animation-delay:.32s}
-.hn:nth-child(3) span{animation-delay:.44s;color:var(--acc)}
-@keyframes su{to{opacity:1;transform:translateY(0)}}
-@keyframes fup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-
-.hero-sub{display:flex;align-items:center;gap:16px;margin-bottom:48px;opacity:0;animation:fup .6s .55s ease forwards}
-.hero-sub span{font-family:var(--d);font-size:clamp(20px,2.8vw,34px);font-weight:700;color:var(--acc);letter-spacing:-.01em}
-.hero-sub .dot{color:var(--t3);font-weight:300;font-size:1.2em}
-
-.hero-bottom{max-width:500px;opacity:0;animation:fup .65s .75s ease forwards}
-.hero-desc{font-size:17px;line-height:1.78;color:var(--t2);font-weight:300;max-width:500px}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:104px 64px}
+.hero>*{width:fit-content;position:relative}
+.hero>:not(.stage):not(.hero-cta){pointer-events:none}
+.avail{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--t2);margin-bottom:26px}
+.avail::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.hero-name{font-family:var(--d);font-weight:800;font-size:clamp(50px,min(10.6vw,19vh),158px);line-height:.9;letter-spacing:-.03em;filter:drop-shadow(0 0 7px var(--bg)) drop-shadow(0 0 7px var(--bg))}
+.hero-name .row{display:block;white-space:nowrap}
+.hero-name{position:relative}
+.hero-name .row:last-child{color:var(--acc)}
+.hero-name i{display:inline-block;font-style:normal;transition:translate .45s var(--out),rotate .45s var(--out)}
+.roles{font-family:var(--d);font-weight:700;font-size:clamp(20px,2.5vw,34px);line-height:1.25;margin-top:26px;text-shadow:0 0 10px var(--bg),0 0 20px var(--bg)}
+.hero-desc{font-size:18px;line-height:1.65;color:var(--t2);max-width:30em;margin-top:18px}
 .hero-desc strong{font-weight:500;color:var(--text)}
-.hero-cta{display:flex;gap:12px;margin-top:32px}
-.btn-p{font-size:14px;font-weight:500;padding:13px 28px;background:var(--acc);color:#000;text-decoration:none;border-radius:8px;transition:opacity .2s,transform .15s;display:inline-flex;align-items:center;gap:8px}
-.btn-p:hover{opacity:.88;transform:translateY(-1px)}
-.btn-s{font-size:14px;font-weight:400;padding:13px 28px;background:transparent;color:var(--t2);border:1px solid var(--line);text-decoration:none;border-radius:8px;transition:border-color .2s,color .2s}
-.btn-s:hover{border-color:var(--t3);color:var(--text)}
+.hero-cta{display:flex;gap:12px;margin-top:30px}
+.hero .globe{position:absolute;width:min(62vw,860px,104vh);aspect-ratio:1;right:max(-120px,calc(-6vw - max(0px,100vw - 1240px)/5));top:50%;transform:translateY(-49%)}
+.tip{position:absolute!important;right:var(--gut);bottom:30px;font-size:15px;color:var(--t3);transition:opacity .6s}
+.tip.gone{opacity:0}
+html:not(.gl) .tip{display:none}
 
-.hero>*{width:fit-content;position:relative;z-index:1}
-#globe{position:absolute;z-index:0;right:max(-110px,calc(-5vw - max(0px,100vw - 1240px)/4));top:calc(50% - min(28vw,380px));width:min(56vw,760px);height:min(56vw,760px);mask-image:linear-gradient(90deg,rgba(0,0,0,.1) 28%,#000 50%)}
-main{overflow-x:clip}
-.hero>.tip{position:absolute;right:52px;bottom:56px;font-size:14px;color:var(--t3);transition:opacity .5s;pointer-events:none}
-.hero>.tip.gone{opacity:0}
-canvas{touch-action:pan-y;cursor:grab}
-canvas:active{cursor:grabbing}
+/* HEADINGS */
+.big{font-family:var(--d);font-weight:700;font-size:clamp(33px,5vw,74px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+.big em{font-style:normal;color:var(--acc)}
+.sub{color:var(--t2);font-size:18px;max-width:36em;margin-top:20px}
 
 /* GAME */
-.game-h{font-family:var(--d);font-size:clamp(30px,4.3vw,62px);font-weight:700;line-height:1.08;letter-spacing:-.025em;max-width:17em;text-wrap:balance}
-.game-h span{color:var(--acc);white-space:nowrap}
-.game-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;margin-top:64px}
-.game-grid{scroll-margin-top:84px}
-.game-grid canvas{width:100%;height:480px;mask-image:linear-gradient(270deg,transparent,#000 11%)}
-.game-text{min-height:480px}
-.game-n{font-size:15px;color:var(--t3);margin-bottom:14px}
-.game-q{font-size:clamp(21px,2vw,27px);line-height:1.42;color:var(--text);outline:none;text-wrap:pretty}
+.game{padding-block:clamp(90px,15vh,170px) clamp(30px,5vh,60px)}
+.game .big{max-width:17em;font-size:clamp(31px,4.5vw,66px)}
+.game-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;margin-top:64px;scroll-margin-top:88px}
+.game-grid .stage{height:460px}
+.game-text{min-height:460px}
+.game-n{font-size:16px;color:var(--t3);margin-bottom:12px}
+.game-q{font-size:clamp(22px,2.1vw,29px);line-height:1.4;outline:none;text-wrap:pretty}
 .game-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .game-btns:empty{display:none}
-button{font-family:var(--b);cursor:pointer}
-button.btn-p{border:0}
-.btn-g{flex:1 1 140px;font-size:17px;font-weight:500;padding:19px 24px;color:var(--text);background:var(--surface);border:1px solid rgba(255,255,255,.2);border-radius:8px;transition:border-color .2s,background .2s,transform .15s}
-.btn-g:hover{border-color:var(--acc)}
-.btn-g:active{transform:scale(.98)}
-.btn-g[aria-pressed=true]{background:var(--adim);border-color:var(--acc)}
 .game-a{margin-top:30px}
-.game-a>*{animation:fup .45s ease both}
-.game-out{font-size:19px;line-height:1.5;font-weight:500;color:var(--text)}
-.game-mine{font-size:16px;line-height:1.7;color:var(--t2);margin-top:12px}
-.game-list{display:grid;grid-template-columns:auto 1fr;gap:14px 28px;font-size:16px;line-height:1.5}
+.game-a>*{animation:rise .6s var(--out) backwards}
+.game-a>:nth-child(2){animation-delay:.07s}.game-a>:nth-child(3){animation-delay:.14s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.game-out{font-size:20px;line-height:1.5;font-weight:500}
+.game-mine{line-height:1.7;color:var(--t2);margin-top:12px}
+.game-list{display:grid;grid-template-columns:auto 1fr;gap:14px 28px;line-height:1.5}
 .game-list dt{color:var(--t3)}
-.game-list dd{display:flex;flex-direction:column;color:var(--text)}
-.game-list a{color:var(--acc);text-decoration:none}
-.game-list a:hover{text-decoration:underline;text-underline-offset:4px}
+.game-list dd{display:flex;flex-direction:column}
 .game-list+.game-mine{margin-top:22px}
 .game-go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:26px}
-
-/* DIVIDER */
-.hr{height:1px;background:var(--line);margin:0 52px}
-
-/* WRAP + SECTION */
-.wrap{max-width:1240px;margin:0 auto;padding:0 52px}
-.section{padding:96px 0}
-.sec-hd{display:flex;align-items:center;gap:16px;margin-bottom:60px}
-.sec-num{font-family:var(--m);font-size:12px;color:var(--acc);letter-spacing:.1em}
-.sec-title{font-family:var(--d);font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--t3);text-transform:uppercase}
-.sec-line{flex:1;height:1px;background:var(--line)}
-
-/* ABOUT */
-.about-grid{display:grid;grid-template-columns:2fr 1fr;gap:52px;align-items:start}
-.about-h{font-family:var(--d);font-size:clamp(34px,3.8vw,56px);font-weight:700;line-height:1.08;letter-spacing:-.02em;margin-bottom:24px}
-.about-p{font-size:15.5px;line-height:1.82;color:var(--t2);font-weight:300;margin-bottom:14px}
-.about-p strong{font-weight:500;color:var(--text)}
-.about-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.tag{font-family:var(--m);font-size:12px;letter-spacing:.06em;padding:6px 14px;background:var(--s2);color:var(--t2);border-radius:20px;border:1px solid var(--line);transition:background .2s,color .2s,border-color .2s}
-.tag:hover{background:var(--adim);color:var(--acc);border-color:rgba(255,92,26,.3)}
-.profile-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;position:sticky;top:82px}
-.card-title{font-family:var(--m);font-size:12px;letter-spacing:.12em;color:var(--t3);text-transform:uppercase;margin-bottom:20px}
-.card-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line2)}
-.card-row:last-child{border-bottom:none}
-.card-k{font-family:var(--m);font-size:12px;color:var(--t3);letter-spacing:.06em}
-.card-v{font-size:13px;font-weight:500;color:var(--text);text-align:right}
-.card-v.a{color:var(--acc)}.card-v.g{color:var(--green)}
-
-/* TECH STACK */
-.stack-row+.stack-row{margin-top:24px}
-.stack-lbl{font-family:var(--m);font-size:12px;letter-spacing:.12em;color:var(--t3);text-transform:uppercase;margin-bottom:10px;padding-left:2px}
-.stack-icons{display:flex;flex-wrap:wrap;gap:4px}
-.ti{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:88px;padding:14px 6px 10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;cursor:default;transition:background .18s,border-color .18s,transform .15s;gap:8px}
-.ti:hover{background:var(--s2);border-color:rgba(255,92,26,.22);transform:translateY(-3px)}
-.ti svg{width:28px;height:28px;flex-shrink:0}
-.ti span{font-family:var(--m);font-size:12px;letter-spacing:.04em;color:var(--t3);text-align:center;line-height:1.3}
-.ti:hover span{color:var(--t2)}
+.lnk{color:var(--acc);font-weight:500;text-decoration:none;padding:8px 0}
+.lnk:hover{text-decoration:underline;text-underline-offset:4px}
+.game-list .lnk{padding:0}
 
 /* PROJECTS */
-.proj-list{display:flex;flex-direction:column;gap:20px}
-.proj-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:36px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 44px;align-items:start}
-.proj-body{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
-.badge{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:20px;font-family:var(--m);font-size:12px;letter-spacing:.04em}
-.badge::before{content:'';width:5px;height:5px;border-radius:50%}
-.badge-a{background:rgba(34,197,94,.1);color:var(--green)}.badge-a::before{background:var(--green)}
-.badge-n{background:var(--s2);color:var(--t2)}.badge-n::before{display:none}
-.proj-name{font-family:var(--d);font-weight:800;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.03em;color:var(--text);line-height:1.05}
-.proj-code{font-size:15px;color:var(--t3);line-height:1.5;margin-top:8px}
-.proj-desc{font-size:16px;line-height:1.75;color:var(--t2);font-weight:300}
+.projects{padding-top:clamp(60px,9vh,100px)}
+.proj{display:grid;gap:28px clamp(28px,4.5vw,68px);padding-top:clamp(96px,20vh,200px);scroll-margin-top:calc(96px - clamp(96px,20vh,200px))}
+/* Every project title is sized to fill the page width: --em is how wide the word is */
+.big+.proj{padding-top:clamp(64px,10vh,100px);scroll-margin-top:0}
+.proj-hd{grid-column:1/-1;min-width:0;container-type:inline-size}
+.proj-name{font-family:var(--d);font-weight:800;font-size:calc(100cqi/var(--em));line-height:.95;letter-spacing:-.045em;white-space:nowrap}
+.proj-code{font-size:clamp(18px,1.9vw,25px);color:var(--t2);line-height:1.4;margin-top:14px}
+.shot{min-width:0}
+.shot button{display:block;width:100%;background:none;border:0;border-radius:12px;box-shadow:0 0 0 1px var(--line);cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto;border-radius:12px}
+.shot figcaption{font-size:15px;color:var(--t3);margin-top:12px}
+.proj-body{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.proj-desc{font-size:clamp(18px,1.5vw,21px);line-height:1.6;color:var(--t2);text-wrap:pretty}
 .proj-desc strong{font-weight:500;color:var(--text)}
-.proj-tags{display:flex;flex-wrap:wrap;gap:6px}
-.proj-tag{font-family:var(--m);font-size:12px;padding:5px 12px;background:var(--s2);color:var(--t2);border-radius:4px;border:1px solid var(--line2)}
-.proj-link{font-size:15px;font-weight:500;color:var(--acc);text-decoration:none;padding:8px 0}
-.proj-link:hover{text-decoration:underline;text-underline-offset:4px}
-.proj-shot{margin:0}
-.proj-shot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
-.proj-shot figcaption{font-size:13px;color:var(--t3);margin-top:10px;line-height:1.5}
-.lead{grid-template-columns:minmax(0,1fr);gap:36px}
-.lead .proj-body{display:grid;grid-template-columns:1fr 1fr;gap:20px 44px;align-items:start}
-.lead .proj-body>div{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
-.lead .proj-name{font-size:clamp(32px,5.2vw,68px);line-height:.98}
-.lead .proj-desc{font-size:17px}
-.case{grid-column:1/-1;border-top:1px solid var(--line)}
-.case summary{cursor:pointer;padding:18px 0 4px;font-size:15px;font-weight:500;color:var(--text);width:fit-content}
+.facts{display:grid;gap:10px;line-height:1.5}
+.facts div{display:grid;grid-template-columns:6.2em 1fr;gap:12px}
+.facts dt{color:var(--t3)}
+.case{grid-column:1/-1}
+.case summary{display:flex;align-items:center;gap:14px;width:fit-content;cursor:pointer;padding:12px 0;font-weight:500;list-style:none;transition:color .2s}
+.case summary::-webkit-details-marker{display:none}
+.case summary::before{content:'';width:15px;height:15px;flex:none;background:linear-gradient(var(--acc),var(--acc)) 50%/100% 2px no-repeat,linear-gradient(var(--acc),var(--acc)) 50%/2px 100% no-repeat;transition:transform .5s var(--out),background-size .3s}
+.case[open] summary::before{transform:rotate(180deg);background-size:100% 2px,2px 0}
 .case summary:hover{color:var(--acc)}
-.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 44px;padding-top:24px}
-.case-grid h4{font-size:15px;font-weight:500;color:var(--acc);margin-bottom:8px}
-.case-grid p{font-size:15px;line-height:1.75;color:var(--t2);font-weight:300;max-width:60ch}
+.case::details-content{height:0;overflow:clip;transition:height .55s var(--out),content-visibility .55s allow-discrete}
+.case[open]::details-content{height:auto}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px clamp(28px,4.5vw,68px);padding:22px 0 8px}
+.case-grid h4{font-size:18px;font-weight:500;margin-bottom:6px}
+.case-grid p{color:var(--t2);max-width:60ch}
+.case-grid a{color:var(--acc)}
+@media(min-width:861px){
+  .wide .proj-body{display:grid;grid-template-columns:1.25fr 1fr;gap:22px clamp(28px,4.5vw,68px);align-items:start}
+  .wide .proj-desc{grid-row:span 2}
+  .wide .btn-p{justify-self:start}
+  .side{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}
+  .side .proj-body{align-self:center}
+  .flip{grid-template-columns:minmax(0,1fr) minmax(0,1.62fr)}
+  .flip .shot{order:2}.flip .proj-body{order:1}.flip .case{order:3}
+}
+
+/* ABOUT */
+.about{padding-top:clamp(140px,26vh,260px);scroll-margin-top:calc(120px - clamp(140px,26vh,260px))}
+.about-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4.5vw,68px);align-items:center}
+.about-top .stage{height:min(560px,72vh);min-height:380px}
+.say{font-size:clamp(21px,2.1vw,30px);line-height:1.45;margin:30px 0 20px}
+.about-p{color:var(--t2);max-width:36em}
+.me{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 28px;margin-top:72px}
+.me dt{font-size:16px;color:var(--t3)}
+.me dd{font-size:19px;font-weight:500;line-height:1.35;margin-top:2px}
+
+/* SKILLS */
+.skills{padding-top:clamp(140px,24vh,240px);scroll-margin-top:calc(110px - clamp(140px,24vh,240px))}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.pick button{font-size:16px;font-weight:500;padding:11px 19px;background:rgba(19,19,22,.85);border:1px solid rgba(255,255,255,.2);border-radius:10px;transition:background .2s,border-color .2s,color .2s,transform .15s}
+.pick button:hover{border-color:var(--acc)}
+.pick button:active{transform:scale(.95)}
+.pick [aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#000}
+.sk-grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(28px,4.5vw,68px);margin-top:44px;align-items:start}
+.sk-side{position:sticky;top:90px}
+.sk-side .stage{height:400px}
+.sk-note{text-align:center;color:var(--t2);min-height:3.3em;text-wrap:balance}
+.stack-row+.stack-row{margin-top:26px}
+.stack-lbl{font-size:16px;color:var(--t3);margin-bottom:10px;font-weight:400}
+.stack-icons{display:flex;flex-wrap:wrap;gap:8px}
+.ti{display:flex;flex-direction:column;align-items:center;width:84px;padding:14px 4px 10px;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;scale:calc(1 + .24*var(--k,0));z-index:calc(var(--k,0)*10);position:relative;transition:scale .25s var(--out),opacity .35s,background .35s,border-color .35s,translate .8s var(--spring)}
+.ti svg{width:30px;height:30px}
+.ti span{font-size:14px;line-height:1.3;color:var(--t2)}
+.ti.off{opacity:.24}
+.ti.on{background:#33190F;border-color:var(--acc);translate:0 -5px}
+.ti.on span{color:var(--text)}
 
 /* CONTACT */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
-.contact-h{font-family:var(--d);font-size:clamp(42px,5.5vw,76px);font-weight:700;letter-spacing:-.03em;line-height:.95;margin-bottom:22px}
-.contact-h span{color:var(--acc)}
-.contact-sub{font-size:16px;line-height:1.72;color:var(--t2);font-weight:300;max-width:380px}
-.contact-list{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.ci{display:flex;align-items:center;justify-content:space-between;padding:22px 26px;background:var(--surface);text-decoration:none;transition:background .2s}
-a.ci{cursor:pointer}
-.ci:hover{background:var(--s2)}
-.ci-lbl{font-family:var(--m);font-size:12px;letter-spacing:.1em;color:var(--t3);text-transform:uppercase;margin-bottom:4px}
-.ci-name{font-family:var(--d);font-size:20px;font-weight:700;color:var(--text);letter-spacing:-.01em}
-.ci-val{font-size:13px;color:var(--t3);font-weight:300;margin-top:2px}
-.ci-arr{font-size:18px;color:var(--t3);transition:color .2s,transform .2s}
-.ci:hover .ci-arr{color:var(--acc);transform:translate(3px,-3px)}
+.contact{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-block:140px 90px;margin-top:clamp(60px,12vh,140px)}
+.contact>*{position:relative}
+.contact-h{font-family:var(--d);font-weight:800;font-size:min(132px,calc((100vw - 2*var(--gut) - 15px)/8.5));line-height:.94;letter-spacing:-.045em;filter:drop-shadow(0 0 7px var(--bg)) drop-shadow(0 0 7px var(--bg));pointer-events:none}
+.contact-h em{font-style:normal;color:var(--acc)}
+.contact .stage{position:absolute;right:max(-50px,-3vw);bottom:-30px;width:min(52vw,680px);height:min(52vw,680px)}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:38px}
+.mail a{font-size:clamp(23px,3.1vw,42px);font-weight:500;letter-spacing:.012em;line-height:1.2;text-decoration:none;background:linear-gradient(var(--acc),var(--acc)) 0 100%/100% 2px no-repeat;padding-bottom:4px;transition:color .2s,background-size .5s var(--out)}
+.mail a:hover{color:var(--acc);background-size:0 2px;background-position:100% 100%}
+.links{display:flex;flex-wrap:wrap;gap:14px 40px;list-style:none;margin-top:46px}
+.links a{display:block;text-decoration:none;padding:6px 0}
+.links b{display:block;font-size:19px;font-weight:500;line-height:1.3;transition:color .2s}
+.links small{font-size:15px;color:var(--t2)}
+.links a:hover b{color:var(--acc)}
 
-/* FOOTER */
-footer{padding:28px 52px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
-.ft-logo{font-family:var(--d);font-size:16px;font-weight:700;color:var(--t3);letter-spacing:.04em}
-.ft-c{font-family:var(--m);font-size:12px;letter-spacing:.07em;color:var(--t3)}
-.ft-r{font-family:var(--m);font-size:12px;color:var(--t3)}
+footer{position:relative;z-index:1;padding:26px max(var(--gut),calc((100% - 1136px)/2));display:flex;justify-content:space-between;gap:10px 30px;flex-wrap:wrap;font-size:15px;color:var(--t3)}
+footer b{font-family:var(--d);font-weight:800;letter-spacing:.03em}
 
-nav,footer{padding-inline:max(52px,calc((100% - 1136px)/2))}
-.hr{margin-inline:max(52px,calc((100% - 1136px)/2))}
+/* SCREENSHOT VIEWER */
+#zoom{margin:auto;max-width:none;max-height:none;width:100%;height:100%;background:none;border:0;overflow:auto;cursor:zoom-out}
+#zoom::backdrop{background:rgba(6,6,8,.94)}
+#zoom[open]{display:flex}
+#zoom img{margin:auto;width:min(1280px,94vw,150vh);height:auto;border-radius:10px}
+#zoom button{position:fixed;right:20px;top:16px}
+::view-transition-group(shot){animation-duration:.5s;animation-timing-function:var(--out)}
 
-/* REVEAL */
-.js .rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
-.js .rv.in{opacity:1;transform:translateY(0)}
-.d1{transition-delay:.08s}.d2{transition-delay:.16s}
+/* ENTRANCES. Only when scripts run, so nothing stays hidden without them */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s var(--out),transform .9s var(--out);transition-delay:calc(var(--i,0)*80ms)}
+.js .rv.in{opacity:1;transform:none}
+.w{display:inline-block;overflow:hidden;overflow:clip;padding:.06em .05em .16em 0;margin:-.06em -.05em -.16em 0;vertical-align:top}
+.w>span{display:inline-block;transform:translateY(118%) rotate(7deg);transform-origin:0 100%;transition:transform 1s var(--out);transition-delay:calc(var(--i)*45ms)}
+.in .w>span{transform:none}
+.js .hero-name i{opacity:0;transform:translateY(.7em) rotate(9deg);font-weight:400}
+.js.go .hero-name i{opacity:1;transform:none;font-weight:800;transition:translate .45s var(--out),rotate .45s var(--out),opacity .5s calc(var(--i)*38ms),transform 1.1s var(--out) calc(var(--i)*38ms),font-weight 1.3s var(--out) calc(var(--i)*38ms)}
+.js .hero .avail,.js .hero .roles,.js .hero-desc,.js .hero-cta{opacity:0}
+.js.go .hero .avail,.js.go .hero .roles,.js.go .hero-desc,.js.go .hero-cta{opacity:1;animation:rise .9s var(--out) backwards}
+.js.go .hero .roles{animation-delay:.45s}.js.go .hero-desc{animation-delay:.53s}.js.go .hero-cta{animation-delay:.61s}
+.js .stack-row:not(.in) .ti{opacity:0}
+.in .ti{animation:drop .95s var(--spring) calc(var(--i)*35ms) backwards}
+@keyframes drop{from{opacity:0;transform:translateY(-70px) rotate(var(--r)) scale(.5)}}
 
-/* RESPONSIVE */
-@media(max-width:1024px){
-  nav,footer{padding-left:28px;padding-right:28px}
-  .nav-links{gap:26px}
-  .hero,.wrap{padding-left:28px;padding-right:28px}
-  .hr{margin:0 28px}
-  .about-grid{grid-template-columns:1fr}
-  .profile-card{position:static}
-  .contact-grid{grid-template-columns:1fr;gap:40px}
-  footer{flex-direction:column;gap:10px;text-align:center}
-}
-@media(max-width:800px){
-  .game-grid{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:28px}
-  .game-grid canvas{order:-1;height:250px;mask-image:none}
-  .proj-card{grid-template-columns:minmax(0,1fr);gap:24px;padding:32px 24px}
-  .lead .proj-body{grid-template-columns:minmax(0,1fr)}
-}
-@media(max-width:640px){
-  nav{padding:0 20px}
-  .nav-cta{display:none}
-  .nav-links{gap:18px}
-  .nav-links a{padding:12px 0}
-  .hero{padding-top:110px}
-  .hero-name{font-size:13.5vw}
-  .hero-sub{flex-direction:column;align-items:flex-start;gap:4px}
-  .hero-sub .dot{display:none}
-  .ti{width:80px}
-  .case-grid{grid-template-columns:1fr}
-  .hero{padding-bottom:24px}
-  .hero>.tip{position:relative;right:auto;bottom:auto;margin:4px auto 0}
-  .hero-sub{margin-bottom:28px}
-  #globe{mask-image:none;position:relative;right:auto;top:auto;width:100%;height:340px;margin-top:28px}
-}
-@media(max-width:380px){
-  nav{padding:0 14px}
-  .nav-links{gap:12px}
-  .nav-links a{font-size:13px}
-  .hero-name{font-size:12.5vw}
-  .btn-p,.btn-s{white-space:nowrap;padding-inline:20px}
-  .proj-name,.lead .proj-name{font-size:24px}
-}
-a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:4px}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
-}
-[id]{scroll-margin-top:62px}
-.proj-card{scroll-margin-top:104px}
 @media(prefers-reduced-motion:no-preference){
   @supports(animation-timeline:view()){
-    .lead img{animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
-    @keyframes grow{from{transform:perspective(1200px) rotateX(14deg) scale(.9);transform-origin:50% 100%}to{transform:none;transform-origin:50% 100%}}
+    nav::after{animation:bar linear both;animation-timeline:scroll(root)}
+    .proj-name{animation:swell linear both;animation-timeline:view();animation-range:entry 20% cover 42%}
+    .lit{background:linear-gradient(var(--text),var(--text)) 0 0/0% 100% no-repeat,linear-gradient(#7C7874,#7C7874);-webkit-background-clip:text;background-clip:text;color:transparent;animation:lit linear both;animation-timeline:view();animation-range:cover 10% cover 38%}
   }
+  @keyframes bar{to{transform:scaleX(1)}}
+  @keyframes swell{from{font-weight:400}to{font-weight:800}}
+  @keyframes lit{to{background-size:100% 100%,auto}}
+}
+
+@media(max-width:1024px){
+  .me{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:860px){
+  .proj,.about-top,.sk-grid{grid-template-columns:minmax(0,1fr)}
+  .game-grid{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:20px}
+  .game-grid .stage{order:-1;height:270px}
+  .game-text{min-height:330px}
+  .about-top .stage{height:330px;min-height:0}
+  .sk-side{order:-1;position:static}
+  .sk-side .stage{height:240px}
+  .sk-grid{margin-top:10px;gap:20px}
+  .case-grid{grid-template-columns:1fr}
+  .contact{justify-content:flex-start;padding-block:100px 60px;min-height:0}
+  .contact .stage{order:1;position:relative;right:auto;bottom:auto;width:100%;height:270px;margin:6px 0 -6px}
+  .contact .links{order:2;margin-top:0}
+  #zoom img{width:auto;max-width:none;height:min(62vh,720px)}
+}
+@media(max-width:640px){
+  nav{height:58px}
+  .nav-cta{display:none}
+  .nav-links{gap:0}
+  .nav-links a{padding:12px 10px}
+  .hero{padding-block:88px 20px;min-height:0}
+  .hero-name{font-size:14.6vw}
+  .avail{margin-bottom:18px;font-size:15px}
+  .roles{margin-top:18px;font-size:min(20px,5vw)}
+  .hero-desc{font-size:17px;margin-top:10px}
+  .hero-cta{margin-top:22px}
+  .hero .globe{order:1;position:relative;width:100%;height:330px;aspect-ratio:auto;right:auto;top:auto;transform:none;margin-top:14px}
+  .tip{order:2;position:relative!important;right:auto;bottom:auto;margin:0 auto}
+  .me{grid-template-columns:1fr 1fr;gap:24px 20px;margin-top:40px}
+  .links{gap:10px 34px}
+  .ti{width:76px}
+}
+@media(max-height:740px) and (min-width:641px){
+  .hero{padding-block:84px 30px}
+  .hero-name{font-size:clamp(50px,min(10.6vw,16.5vh),158px)}
+  .avail{margin-bottom:16px}
+  .roles{margin-top:16px;font-size:clamp(18px,2vw,26px)}
+  .hero-desc{margin-top:8px}
+  .hero-cta{margin-top:18px}
+}
+@media(max-width:380px){
+  nav{gap:8px;padding-inline:14px}
+  .nav-links a{padding:12px 6px;font-size:14px}
+  .hero-cta .btn-p,.hero-cta .btn-s{padding-inline:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#projects">Skip to projects</a>
+<div id="sky" aria-hidden="true"><canvas></canvas><span class="pin"><b>Bengaluru</b></span></div>
 
-<!-- NAV -->
-<nav>
-  <a class="nav-logo" href="#">YR<em>N</em></a>
+<nav aria-label="Main">
+  <a class="nav-logo" href="#" aria-label="YRN, back to top">YR<em>N</em></a>
   <ul class="nav-links">
     <li><a href="#projects">Projects</a></li>
     <li><a href="#about">About</a></li>
@@ -278,411 +328,512 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var
 </nav>
 
 <main>
-<!-- HERO -->
-<section class="hero">
-  <div class="eyebrow">
-    <div class="edot"></div>
-    <span>Available for opportunities · Bengaluru, India</span>
+<section class="hero wrap">
+  <div class="stage globe" data-stage="globe" aria-hidden="true"></div>
+  <p class="avail">Available for opportunities in Bengaluru, India</p>
+  <h1 class="hero-name" aria-label="Yasir Ramjan Nadaf"><span class="row" aria-hidden="true">Yasir</span><span class="row" aria-hidden="true">Ramjan</span><span class="row" aria-hidden="true">Nadaf</span></h1>
+  <p class="roles">Developer, ethical hacker, builder</p>
+  <p class="hero-desc plate">I build things that work: <strong>AI tools, security systems, automation and apps</strong>. I study Information Technology at Alliance University.</p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn-p">View projects</a>
+    <a href="#contact" class="btn-s">Contact</a>
   </div>
-  <h1 class="hero-name">
-    <span class="hn"><span>Yasir</span></span>
-    <span class="hn"><span>Ramjan</span></span>
-    <span class="hn"><span>Nadaf</span></span>
-  </h1>
-  <div class="hero-sub">
-    <span>Developer</span>
-    <span class="dot">·</span>
-    <span>Ethical Hacker</span>
-    <span class="dot">·</span>
-    <span>Builder</span>
-  </div>
-  <div class="hero-bottom">
-    <p class="hero-desc">I build things that work: <strong>AI tools, security systems, automation and apps</strong>. I study Information Technology at Alliance University.</p>
-    <div class="hero-cta">
-      <a href="#projects" class="btn-p">View projects →</a>
-      <a href="#contact" class="btn-s">Contact</a>
-    </div>
-  </div>
-  <canvas id="globe" aria-hidden="true"></canvas>
-  <p class="tip" aria-hidden="true">Drag the globe</p>
+  <p class="tip plate" aria-hidden="true">Spin the globe, or tap it</p>
 </section>
 
-<!-- GAME -->
-<section id="game" class="wrap" aria-labelledby="game-h" hidden>
-  <div class="section">
-    <h2 class="game-h rv" id="game-h">When should software act on its own, and when should it <span>ask first?</span></h2>
-    <div class="game-grid">
-      <div class="game-text">
-        <p class="game-n"></p>
-        <p class="game-q" tabindex="-1"></p>
-        <div class="game-btns"></div>
-        <div class="game-a" aria-live="polite"></div>
-      </div>
-      <canvas aria-hidden="true"></canvas>
+<section id="game" class="game wrap" aria-labelledby="game-h" hidden>
+  <h2 class="big split plate" id="game-h">When should software act on its own, and when should it <em>ask first?</em></h2>
+  <div class="game-grid">
+    <div class="game-text plate">
+      <p class="game-n"></p>
+      <p class="game-q" tabindex="-1"></p>
+      <div class="game-btns"></div>
+      <div class="game-a" aria-live="polite"></div>
     </div>
+    <div class="stage" data-stage="open" aria-hidden="true"></div>
   </div>
 </section>
 
-<div class="hr"></div>
+<section id="projects" class="projects wrap">
+  <h2 class="big split plate">Four projects.<br>All the code is public.</h2>
 
-<!-- PROJECTS -->
-<div id="projects" class="wrap">
-  <div class="section">
-    <div class="sec-hd rv"><span class="sec-num">01</span><h2 class="sec-title">Projects & Case Studies</h2><div class="sec-line"></div></div>
-
-    <div class="proj-list">
-      <article id="night-warden" class="proj-card lead rv">
-        <div class="proj-body">
-          <div><span class="badge badge-n">Hackathon project</span>
-          <div><h3 class="proj-name">Night Warden</h3><div class="proj-code">Incident response for startups on AWS</div></div></div>
-          <div><p class="proj-desc">Catches a stolen AWS key, locks it, works out what was touched and <strong>drafts the legal reports for a person to approve</strong>. I lead the team and build the backend, the AWS setup and the AI agent.</p>
-          <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">AWS Lambda</span><span class="proj-tag">Amazon Bedrock</span><span class="proj-tag">React</span></div>
-          <a class="proj-link" href="https://github.com/ya5ir-dev/night-warden" target="_blank" rel="noopener">See the Night Warden code ↗</a></div>
-        </div>
-        <figure class="proj-shot"><picture><source media="(max-width:640px)" srcset="images/night-warden-phone.webp" width="605" height="648"><img src="images/night-warden.webp" width="1280" height="720" loading="lazy" alt="Night Warden dashboard: a stolen key is locked and a six-hour reporting countdown is running"></picture><figcaption>A simulated attack on a made-up company.</figcaption></figure>
-        <details class="case"><summary>Read the Night Warden case study</summary><div class="case-grid">
-          <div><h4>The problem</h4><p>A stolen cloud key still works, so nothing looks broken. Turning it off can stop an intruder, but it can also take a live service offline. In India, the team then has 6 hours to report it to CERT-In.</p></div>
+  <article id="night-warden" class="proj wide">
+    <div class="proj-hd plate"><h3 class="proj-name" style="--em:10.7">Night Warden</h3><p class="proj-code">Incident response for startups on AWS</p></div>
+    <figure class="shot"><button type="button" aria-label="Open the Night Warden screenshot full size"><picture><source media="(max-width:640px)" srcset="images/night-warden-phone.webp" width="605" height="648"><img data-stage src="images/night-warden.webp" width="1280" height="720" loading="lazy" alt="Night Warden dashboard: a stolen key is locked and a six-hour reporting countdown is running"></picture></button><figcaption class="plate">A simulated attack on a made-up company.</figcaption></figure>
+    <div class="proj-body plate">
+      <p class="proj-desc rv">Catches a stolen AWS key, locks it, works out what was touched and <strong>drafts the legal reports for a person to approve</strong>. I lead the team and build the backend, the AWS setup and the AI agent.</p>
+      <dl class="facts rv" style="--i:1"><div><dt>Status</dt><dd>Hackathon project</dd></div><div><dt>Built with</dt><dd>Python, AWS Lambda, Amazon Bedrock, React</dd></div></dl>
+      <a class="btn-p" href="https://github.com/ya5ir-dev/night-warden" target="_blank" rel="noopener">See the Night Warden code</a>
+    </div>
+    <details class="case plate"><summary>Read the Night Warden case study</summary><div class="case-grid">
+      <div><h4>The problem</h4><p>A stolen cloud key still works, so nothing looks broken. Turning it off can stop an intruder, but it can also take a live service offline. In India, the team then has 6 hours to report it to CERT-In.</p></div>
           <div><h4>How it works</h4><p>AWS alarms trigger a Lambda function that finds the guilty key, then locks it or asks first, depending on how you set that key. An AI investigator then checks the logs and answers four questions: whose key, what happened, was personal data touched, and who must be told.</p></div>
           <div><h4>Keeping the AI in check</h4><p>The AI never holds the lock. Its tools can read and save findings, but not lock, unlock or delete. Each key can be set to lock at once or ask first, and every report needs a named person to approve it.</p></div>
           <div><h4>Where it stands</h4><p>39 tests run against a simulated AWS. It does one job, from the alarm to the approved report, and is meant for sandbox accounts with fake data. Built with Harshit Talreja, Divyansh and Abdul, and with AI coding assistance.</p></div>
-        </div></details>
-      </article>
-      <article id="signershield" class="proj-card rv">
-        <div class="proj-body">
-          <span class="badge badge-n">Test networks only</span>
-          <div><h3 class="proj-name">SignerShield</h3><div class="proj-code">A safety layer for Safe multisig wallets</div></div>
-          <p class="proj-desc">Routine transactions go straight through. Risky ones must be scheduled, wait out a delay, and <strong>any single owner can veto them</strong>.</p>
-          <div class="proj-tags"><span class="proj-tag">Solidity</span><span class="proj-tag">Foundry</span><span class="proj-tag">TypeScript</span><span class="proj-tag">Next.js</span></div>
-          <a class="proj-link" href="https://github.com/ya5ir-dev/signershield" target="_blank" rel="noopener">See the SignerShield code ↗</a>
-        </div>
-        <figure class="proj-shot"><img src="images/signershield.webp" width="1280" height="720" loading="lazy" alt="Diagram: routine requests pass with no delay, high-risk ones wait, and one owner can block them"><figcaption>How a request moves through the guard.</figcaption></figure>
-        <details class="case"><summary>Read the SignerShield case study</summary><div class="case-grid">
-          <div><h4>The problem</h4><p>In the Bybit attack, owners signed what looked like a normal transfer. It was really a call that replaced the wallet’s code. Enough valid signatures were not enough protection.</p></div>
+    </div></details>
+  </article>
+
+  <article id="signershield" class="proj side">
+    <div class="proj-hd plate"><h3 class="proj-name" style="--em:9.45">SignerShield</h3><p class="proj-code">A safety layer for Safe multisig wallets</p></div>
+    <figure class="shot"><button type="button" aria-label="Open the SignerShield diagram full size"><img data-stage src="images/signershield.webp" width="1280" height="720" loading="lazy" alt="Diagram: routine requests pass with no delay, high-risk ones wait, and one owner can block them"></button><figcaption class="plate">How a request moves through the guard.</figcaption></figure>
+    <div class="proj-body plate">
+      <p class="proj-desc rv">Routine transactions go straight through. Risky ones must be scheduled, wait out a delay, and <strong>any single owner can veto them</strong>.</p>
+      <dl class="facts rv" style="--i:1"><div><dt>Status</dt><dd>Test networks only</dd></div><div><dt>Built with</dt><dd>Solidity, Foundry, TypeScript, Next.js</dd></div></dl>
+      <a class="btn-p" href="https://github.com/ya5ir-dev/signershield" target="_blank" rel="noopener">See the SignerShield code</a>
+    </div>
+    <details class="case plate"><summary>Read the SignerShield case study</summary><div class="case-grid">
+      <div><h4>The problem</h4><p>In the Bybit attack, owners signed what looked like a normal transfer. It was really a call that replaced the wallet’s code. Enough valid signatures were not enough protection.</p></div>
           <div><h4>How it works</h4><p>A Solidity guard sits on the Safe and checks each transaction before it runs. A separate decoder shows what a transaction really does, and Telegram alerts tell the owners about new ones.</p></div>
           <div><h4>Proof</h4><p>A replay runs the same attack twice on a local chain. Without the guard, the test wallet loses its 10 ETH. With it, one veto blocks the attack and the 10 ETH stays. There are 26 guard tests and 67 backend tests.</p></div>
           <div><h4>Known limits</h4><p>The delay is fixed when the guard is deployed. Any owner can veto, so one bad owner can also block good changes. It should never be attached to a wallet holding real funds.</p></div>
-        </div></details>
-      </article>
-      <article id="chase" class="proj-card rv">
-        <div class="proj-body">
-          <span class="badge badge-a">Active build</span>
-          <div><h3 class="proj-name">CHASE</h3><div class="proj-code">A voice assistant that runs on your own PC</div></div>
-          <p class="proj-desc">Say “Hey Chase” and it opens apps, manages files and reads the screen. <strong>The AI runs on your own computer</strong>, with no API key, and it asks before risky steps. It is my modified version of Mark LV by FatihMakes.</p>
-          <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">Ollama</span><span class="proj-tag">Whisper</span><span class="proj-tag">Kokoro</span></div>
-          <a class="proj-link" href="https://github.com/ya5ir-dev/CHASE" target="_blank" rel="noopener">See the CHASE code ↗</a>
-        </div>
-        <figure class="proj-shot"><img src="images/chase.webp" width="1280" height="800" loading="lazy" alt="CHASE in Jarvis mode: a blue window with an arc reactor, system readings and a conversation"><figcaption>The real interface with an example conversation.</figcaption></figure>
-        <details class="case"><summary>Read the CHASE case study</summary><div class="case-grid">
-          <div><h4>The idea</h4><p>Most assistants send your voice to someone else’s server. CHASE does its listening, thinking and speaking on your machine. It still uses the internet when you ask for things like weather or a web search.</p></div>
+    </div></details>
+  </article>
+
+  <article id="chase" class="proj flip">
+    <div class="proj-hd plate"><h3 class="proj-name" style="--em:6.9">CHASE</h3><p class="proj-code">A voice assistant that runs on your own PC</p></div>
+    <figure class="shot"><button type="button" aria-label="Open the CHASE screenshot full size"><img data-stage src="images/chase.webp" width="1280" height="800" loading="lazy" alt="CHASE in Jarvis mode: a blue window with an arc reactor, system readings and a conversation"></button><figcaption class="plate">The real interface with an example conversation.</figcaption></figure>
+    <div class="proj-body plate">
+      <p class="proj-desc rv">Say “Hey Chase” and it opens apps, manages files and reads the screen. <strong>The AI runs on your own computer</strong>, with no API key, and it asks before risky steps. It is my modified version of Mark LV by FatihMakes.</p>
+      <dl class="facts rv" style="--i:1"><div><dt>Status</dt><dd>Active build</dd></div><div><dt>Built with</dt><dd>Python, Ollama, Whisper, Kokoro</dd></div></dl>
+      <a class="btn-p" href="https://github.com/ya5ir-dev/CHASE" target="_blank" rel="noopener">See the CHASE code</a>
+    </div>
+    <details class="case plate"><summary>Read the CHASE case study</summary><div class="case-grid">
+      <div><h4>The idea</h4><p>Most assistants send your voice to someone else’s server. CHASE does its listening, thinking and speaking on your machine. It still uses the internet when you ask for things like weather or a web search.</p></div>
           <div><h4>How it works</h4><p>Whisper turns speech into text, a Qwen model running in Ollama decides what to do, and Kokoro reads the answer out. Simple commands like “next song” skip the AI and run at once.</p></div>
           <div><h4>When it asks first</h4><p>Restarting, shutting down, switching Wi-Fi and running AI-written desktop code all wait for a button press. So does clicking anything named like Send, Buy or Delete.</p></div>
-          <div><h4>Credit and limits</h4><p>CHASE is a modified version of <a class="proj-link" href="https://github.com/FatihMakes/Mark-LV" target="_blank" rel="noopener">Mark LV by FatihMakes</a>. It understands spoken English, and replies are slow without a graphics card.</p></div>
-        </div></details>
-      </article>
-      <article id="refound" class="proj-card rv">
-        <div class="proj-body">
-          <span class="badge badge-n">Code is public</span>
-          <div><h3 class="proj-name">ReFound</h3><div class="proj-code">A searchable library of failed startups</div></div>
-          <p class="proj-desc"><strong>312 failed startups</strong>: what they built, why they died, and the opportunity each one left behind.</p>
-          <div class="proj-tags"><span class="proj-tag">Next.js</span><span class="proj-tag">TypeScript</span><span class="proj-tag">PostgreSQL</span><span class="proj-tag">Tailwind CSS</span></div>
-          <a class="proj-link" href="https://github.com/ya5ir-dev/ReFound" target="_blank" rel="noopener">See the ReFound code ↗</a>
-        </div>
-        <figure class="proj-shot"><img src="images/refound.webp" width="1280" height="800" loading="lazy" alt="ReFound home page: a search box and filters above cards for failed startups"><figcaption>The home page, with search and filters.</figcaption></figure>
-        <details class="case"><summary>Read the ReFound case study</summary><div class="case-grid">
-          <div><h4>The idea</h4><p>It is for people looking for a startup idea who would rather learn from someone else’s mistake than repeat it. Every failure is paired with something a founder could try today.</p></div>
+          <div><h4>Credit and limits</h4><p>CHASE is a modified version of <a href="https://github.com/FatihMakes/Mark-LV" target="_blank" rel="noopener">Mark LV by FatihMakes</a>. It understands spoken English, and replies are slow without a graphics card.</p></div>
+    </div></details>
+  </article>
+
+  <article id="refound" class="proj wide">
+    <div class="proj-hd plate"><h3 class="proj-name" style="--em:7.25">ReFound</h3><p class="proj-code">A searchable library of failed startups</p></div>
+    <figure class="shot"><button type="button" aria-label="Open the ReFound screenshot full size"><img data-stage src="images/refound.webp" width="1280" height="800" loading="lazy" alt="ReFound home page: a search box and filters above cards for failed startups"></button><figcaption class="plate">The home page, with search and filters.</figcaption></figure>
+    <div class="proj-body plate">
+      <p class="proj-desc rv"><strong>312 failed startups</strong>: what they built, why they died, and the opportunity each one left behind.</p>
+      <dl class="facts rv" style="--i:1"><div><dt>Status</dt><dd>Code is public</dd></div><div><dt>Built with</dt><dd>Next.js, TypeScript, PostgreSQL, Tailwind CSS</dd></div></dl>
+      <a class="btn-p" href="https://github.com/ya5ir-dev/ReFound" target="_blank" rel="noopener">See the ReFound code</a>
+    </div>
+    <details class="case plate"><summary>Read the ReFound case study</summary><div class="case-grid">
+      <div><h4>The idea</h4><p>It is for people looking for a startup idea who would rather learn from someone else’s mistake than repeat it. Every failure is paired with something a founder could try today.</p></div>
           <div><h4>How it works</h4><p>Search by industry, failure reason or decade across 16 industries and 12 reasons. Running out of cash is the most common one, in 134 of the 312.</p></div>
           <div><h4>Keeping it honest</h4><p>Every entry has a source, and 87 have had their dates checked against Wikipedia. Anyone can submit a startup, but it stays hidden until a moderator approves it.</p></div>
-        </div></details>
-      </article>
+    </div></details>
+  </article>
+</section>
+
+<section id="about" class="about wrap">
+  <div class="about-top">
+    <div class="plate">
+      <h2 class="big split">I think<br>in systems.</h2>
+      <p class="say"><span class="lit">Not just code. Markets, behavior, risk, geopolitics, technology. Everything is a system with inputs, outputs, and leverage points. I find the leverage.</span></p>
+      <p class="about-p rv">I study what others overlook: the architecture beneath the surface, the mechanisms that actually drive outcomes. Building toward complete financial and intellectual independence.</p>
     </div>
-
+    <div class="stage" data-stage="lever" aria-hidden="true"></div>
   </div>
-</div>
+  <dl class="me plate">
+    <div class="rv"><dt>Base</dt><dd>Bengaluru, India</dd></div>
+    <div class="rv" style="--i:1"><dt>Studying</dt><dd>Information Technology, Alliance University</dd></div>
+    <div class="rv" style="--i:2"><dt>Building for</dt><dd>6+ years</dd></div>
+    <div class="rv" style="--i:3"><dt>Public projects</dt><dd>4</dd></div>
+    <div class="rv"><dt>Core languages</dt><dd>Python and TypeScript</dd></div>
+    <div class="rv" style="--i:1"><dt>Primary OS</dt><dd>Kali Linux</dd></div>
+    <div class="rv" style="--i:2"><dt>Drawn to</dt><dd>Systems thinking, scenario planning, risk analysis</dd></div>
+    <div class="rv" style="--i:3"><dt>Automated tests</dt><dd>132, across Night Warden and SignerShield</dd></div>
+  </dl>
+</section>
 
-<div class="hr"></div>
-
-<!-- ABOUT -->
-<div id="about" class="wrap">
-  <div class="section">
-    <div class="sec-hd rv"><span class="sec-num">02</span><span class="sec-title">Profile & Philosophy</span><div class="sec-line"></div></div>
-    <div class="about-grid">
-      <div class="rv">
-        <h2 class="about-h">I think<br>in systems.</h2>
-        <p class="about-p">Not just code. <strong>Markets, behavior, risk, geopolitics, technology.</strong> Everything is a system with inputs, outputs, and leverage points. I find the leverage.</p>
-        <p class="about-p">I study what others overlook — the architecture beneath the surface, the mechanisms that actually drive outcomes. Building toward complete financial and intellectual independence.</p>
-        <div class="about-tags">
-          <span class="tag">Systems Thinking</span><span class="tag">Scenario Planning</span><span class="tag">Risk Analysis</span><span class="tag">Financial Independence</span><span class="tag">Self-directed</span>
-        </div>
-      </div>
-      <div class="profile-card rv d1">
-        <div class="card-title">Quick profile</div>
-        <div class="card-row"><span class="card-k">Callsign</span><span class="card-v a">YRN</span></div>
-        <div class="card-row"><span class="card-k">Base</span><span class="card-v">Bengaluru, IN</span></div>
-        <div class="card-row"><span class="card-k">Archetype</span><span class="card-v">Builder / Analyst</span></div>
-        <div class="card-row"><span class="card-k">Primary OS</span><span class="card-v">Kali Linux</span></div>
-        <div class="card-row"><span class="card-k">Core Lang</span><span class="card-v">Python + TypeScript</span></div>
-        <div class="card-row"><span class="card-k">Public projects</span><span class="card-v">4</span></div>
-        <div class="card-row"><span class="card-k">Building for</span><span class="card-v">6+ years</span></div>
-        <div class="card-row"><span class="card-k">Status</span><span class="card-v g">Always learning</span></div>
-      </div>
-    </div>
+<section id="skills" class="skills wrap">
+  <h2 class="big split plate">Skills, and where I used them.</h2>
+  <div class="pick" role="group" aria-label="Show the skills used in one project" hidden>
+    <button type="button" aria-pressed="true">All skills</button>
+    <button type="button" aria-pressed="false">Night Warden</button>
+    <button type="button" aria-pressed="false">SignerShield</button>
+    <button type="button" aria-pressed="false">CHASE</button>
+    <button type="button" aria-pressed="false">ReFound</button>
   </div>
-</div>
-
-<div class="hr"></div>
-
-<!-- SKILLS -->
-<div id="skills" class="wrap">
-  <div class="section">
-    <div class="sec-hd rv"><span class="sec-num">03</span><h2 class="sec-title">Capability Stack</h2><div class="sec-line"></div></div>
-
-    <!-- TECH ICONS -->
-    <div class="stack rv">
+  <div class="sk-grid">
+    <div class="sk-rows plate">
       <div class="stack-row">
-        <div class="stack-lbl">Languages & Core</div>
+        <h3 class="stack-lbl">Used in these projects</h3>
         <div class="stack-icons">
           <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M15.9 4C11.5 4 11.8 5.9 11.8 5.9V8h4.2v.8H9.5S7 8.5 7 13c0 4.4 2.4 4.3 2.4 4.3h1.5v-2.1s-.1-2.4 2.4-2.4h4.1s2.3 0 2.3-2.2V6.2S20.2 4 15.9 4z" fill="#4B8BBE"/><path d="M16 6.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z" fill="#fff"/><path d="M16.1 28c4.4 0 4.1-1.9 4.1-1.9V24h-4.2v-.8h6.5S25 23.5 25 19c0-4.4-2.4-4.3-2.4-4.3h-1.5v2.1s.1 2.4-2.4 2.4h-4.1s-2.3 0-2.3 2.2v3.5S11.8 28 16.1 28z" fill="#FFD43B"/><path d="M16 25.5a1 1 0 1 1 2 0 1 1 0 0 1-2 0z" fill="#fff"/></svg><span>Python</span></div>
-          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M12.5 22.5s-1.2.7.85.93c2.5.28 3.77.24 6.52-.27 0 0 .72.45 1.73.84-6.16 2.64-13.94-.15-9.1-1.5z" fill="#E76F00"/><path d="M11.8 19.4s-1.35 1 .7 1.22c2.64.27 4.72.3 8.33-.4 0 0 .5.51 1.3.78-7.38 2.16-15.6.17-10.33-1.6z" fill="#E76F00"/><path d="M17.3 13.2c1.5 1.73-.4 3.28-.4 3.28s3.8-1.96 2.06-4.42c-1.63-2.3-2.88-3.44 3.88-7.38 0 0-10.6 2.65-5.54 8.52z" fill="#E76F00"/><path d="M24.3 24.7s.88.73-1 1.3c-3.5 1.06-14.6 1.38-17.67.04-1.1-.48 1-.1 1-.1 2.16-.75-3.8-.5.6-1.7 4.37-.55 11.45-.26 17.07.46z" fill="#E76F00"/><path d="M13.5 16.3s-6.16 1.46-2.18 1.99c1.68.23 5.03.18 8.15-.09 2.55-.22 5.1-.7 5.1-.7s-.9.38-1.55.82c-6.26 1.65-18.35.93-14.86-.8 2.94-1.47 5.34-1.22 5.34-1.22z" fill="#E76F00"/><path d="M18.5 5S21.8 8.3 15.3 12.8c-5.2 3.6-.72 5.65 0 7.99-2.65-2.39-4.6-4.5-3.3-6.46C13.8 11.8 19.88 10.2 18.5 5z" fill="#E76F00"/></svg><span>Java</span></div>
           <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="24" rx="2" fill="#F7DF1E"/><path d="M19.5 22.5c.4.65.92 1.13 1.85 1.13.78 0 1.27-.39 1.27-.93 0-.64-.51-.87-1.37-1.24l-.47-.2c-1.36-.58-2.26-1.3-2.26-2.83 0-1.41 1.07-2.48 2.75-2.48 1.19 0 2.05.42 2.67 1.5l-1.46.94c-.32-.58-.67-.8-1.21-.8-.55 0-.9.35-.9.8 0 .56.35.79 1.16 1.14l.47.2c1.6.69 2.5 1.39 2.5 2.96 0 1.7-1.33 2.62-3.12 2.62-1.75 0-2.88-.83-3.43-1.93l1.5-.88zM12.5 22.7c.3.52.56.96 1.2.96.61 0 1-.24 1-1.17V16.1h1.85v6.44c0 1.93-1.13 2.8-2.78 2.8-1.49 0-2.36-.77-2.8-1.7l1.53-.94z" fill="#333"/></svg><span>JS/TS</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="2.5" fill="#61DAFB"/><ellipse cx="16" cy="16" rx="11" ry="4.5" stroke="#61DAFB" stroke-width="1.5" fill="none"/><ellipse cx="16" cy="16" rx="11" ry="4.5" stroke="#61DAFB" stroke-width="1.5" fill="none" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="11" ry="4.5" stroke="#61DAFB" stroke-width="1.5" fill="none" transform="rotate(120 16 16)"/></svg><span>React</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M6 4l2 22 8 2.5 8-2.5 2-22H6z" fill="#E34F26"/><path d="M16 26.2V6h8.3L22.7 24z" fill="#EF652A"/><path d="M9.8 10h6.2v3H13l.2 2.5H16v3h-2.7L13 21l3 .8V25l-5.5-1.5L6 10z" fill="white"/><path d="M16 10h6.2l-.5 5.5H16v-3h2.5l.2-2.5H16z" fill="white"/></svg><span>HTML</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M6 4l2 22 8 2.5 8-2.5 2-22H6z" fill="#1572B6"/><path d="M16 26.2V6h8.3L22.7 24z" fill="#33A9DC"/><path d="M9.8 10h6.2v3H13l.2 2.5H16v3h-2.7L13 21l3 .8V25l-5.5-1.5L6 10z" fill="white"/><path d="M16 10h6.2l-.5 5.5H16v-3h2.5l.2-2.5H16z" fill="white"/></svg><span>CSS</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M16 4l8 5v6l-8 5-8-5V9z" fill="#363636"/><path d="M16 4l8 5-8 5-8-5z" fill="#666"/><path d="M8 9v6l8 5V14z" fill="#2C2C2C"/><path d="M16 14v6l8-5V9z" fill="#444"/></svg><span>Solidity</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="11" rx="9" ry="4" fill="#336791"/><path d="M7 11v10c0 2.2 4 4 9 4s9-1.8 9-4V11" fill="#336791"/><path d="M7 16c0 2.2 4 4 9 4s9-1.8 9-4" fill="#4A90D9" opacity="0.5"/></svg><span>SQL</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M10 18c-1.7 1-2.7 2.3-2.4 3.4.4 1.5 2.6 2 5.1 1.2l.5-.2c1.5 1 3.6 1.5 5.8 1 3-.7 5-3 4.7-5.2-.1-.7-.4-1.3-.9-1.8" stroke="#FF9900" stroke-width="1.5" stroke-linecap="round"/><path d="M16 8c-3.3 0-6 2-6 4.5 0 1.6 1 3 2.5 3.8" stroke="#FF9900" stroke-width="1.5" stroke-linecap="round"/><path d="M22 14.5c0-3.6-2.7-6.5-6-6.5M22 14.5c1 .5 1.8 1.4 2 2.5" stroke="#FF9900" stroke-width="1.5" stroke-linecap="round"/></svg><span>AWS</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="6" y="8" width="20" height="16" rx="3" fill="#7C3AED"/><path d="M11 14h10M11 18h6" stroke="white" stroke-width="1.8" stroke-linecap="round"/><circle cx="23" cy="11" r="4" fill="#A78BFA"/><path d="M21.5 11l1 1 2-2" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LLM/RAG</span></div>
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M27.7 14.7L17.3 4.3a1.5 1.5 0 0 0-2.1 0L13 6.5l2.7 2.7a1.8 1.8 0 0 1 2.3 2.3l2.6 2.6a1.8 1.8 0 1 1-1.1 1.7 1.8 1.8 0 0 1 .1-.6l-2.4-2.4v6.3a1.8 1.8 0 1 1-1.5 0v-6.4a1.8 1.8 0 0 1-1-2.4L12 7.5l-7.7 7.7a1.5 1.5 0 0 0 0 2.1l10.4 10.4a1.5 1.5 0 0 0 2.1 0l10.9-11a1.5 1.5 0 0 0 0-2z" fill="#F05032"/></svg><span>Git</span></div>
+        </div>
+      </div>
+      <div class="stack-row">
+        <h3 class="stack-lbl">Also in my toolkit</h3>
+        <div class="stack-icons">
+          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M12.5 22.5s-1.2.7.85.93c2.5.28 3.77.24 6.52-.27 0 0 .72.45 1.73.84-6.16 2.64-13.94-.15-9.1-1.5z" fill="#E76F00"/><path d="M11.8 19.4s-1.35 1 .7 1.22c2.64.27 4.72.3 8.33-.4 0 0 .5.51 1.3.78-7.38 2.16-15.6.17-10.33-1.6z" fill="#E76F00"/><path d="M17.3 13.2c1.5 1.73-.4 3.28-.4 3.28s3.8-1.96 2.06-4.42c-1.63-2.3-2.88-3.44 3.88-7.38 0 0-10.6 2.65-5.54 8.52z" fill="#E76F00"/><path d="M24.3 24.7s.88.73-1 1.3c-3.5 1.06-14.6 1.38-17.67.04-1.1-.48 1-.1 1-.1 2.16-.75-3.8-.5.6-1.7 4.37-.55 11.45-.26 17.07.46z" fill="#E76F00"/><path d="M13.5 16.3s-6.16 1.46-2.18 1.99c1.68.23 5.03.18 8.15-.09 2.55-.22 5.1-.7 5.1-.7s-.9.38-1.55.82c-6.26 1.65-18.35.93-14.86-.8 2.94-1.47 5.34-1.22 5.34-1.22z" fill="#E76F00"/><path d="M18.5 5S21.8 8.3 15.3 12.8c-5.2 3.6-.72 5.65 0 7.99-2.65-2.39-4.6-4.5-3.3-6.46C13.8 11.8 19.88 10.2 18.5 5z" fill="#E76F00"/></svg><span>Java</span></div>
           <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" stroke="#CE412B" stroke-width="2"/><path d="M16 8v3M16 21v3M8 16h3M21 16h3" stroke="#CE412B" stroke-width="1.5" stroke-linecap="round"/><circle cx="16" cy="16" r="3.5" fill="#CE412B"/><path d="M21.5 10.5l-2 2M12.5 19.5l-2 2M21.5 21.5l-2-2M12.5 12.5l-2-2" stroke="#CE412B" stroke-width="1.2" stroke-linecap="round"/></svg><span>Rust</span></div>
           <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" fill="#004482"/><text x="16" y="20" font-size="10" font-weight="bold" fill="white" text-anchor="middle" font-family="monospace">C++</text></svg><span>C/C++</span></div>
           <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M7 17.5c0-3.6 2.9-6.5 6.5-6.5h5c3.6 0 6.5 2.9 6.5 6.5S22.1 24 18.5 24h-5C9.9 24 7 21.1 7 17.5z" fill="#00ACD7"/><circle cx="12" cy="17" r="1.5" fill="white"/><path d="M16 14v7M19 14v7M19 17.5h2.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg><span>Go</span></div>
           <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="4" y="6" width="24" height="20" rx="3" fill="#1D1D1D"/><path d="M9 12l4 4-4 4" stroke="#4CAF50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 20h8" stroke="#4CAF50" stroke-width="1.8" stroke-linecap="round"/></svg><span>Bash</span></div>
-          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="11" rx="9" ry="4" fill="#336791"/><path d="M7 11v10c0 2.2 4 4 9 4s9-1.8 9-4V11" fill="#336791"/><path d="M7 16c0 2.2 4 4 9 4s9-1.8 9-4" fill="#4A90D9" opacity="0.5"/></svg><span>SQL</span></div>
-          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M16 4l8 5v6l-8 5-8-5V9z" fill="#363636"/><path d="M16 4l8 5-8 5-8-5z" fill="#666"/><path d="M8 9v6l8 5V14z" fill="#2C2C2C"/><path d="M16 14v6l8-5V9z" fill="#444"/></svg><span>Solidity</span></div>
-        </div>
-      </div>
-      <div class="stack-row">
-        <div class="stack-lbl">Frontend & UI</div>
-        <div class="stack-icons">
-          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M6 4l2 22 8 2.5 8-2.5 2-22H6z" fill="#E34F26"/><path d="M16 26.2V6h8.3L22.7 24z" fill="#EF652A"/><path d="M9.8 10h6.2v3H13l.2 2.5H16v3h-2.7L13 21l3 .8V25l-5.5-1.5L6 10z" fill="white"/><path d="M16 10h6.2l-.5 5.5H16v-3h2.5l.2-2.5H16z" fill="white"/></svg><span>HTML</span></div>
-          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M6 4l2 22 8 2.5 8-2.5 2-22H6z" fill="#1572B6"/><path d="M16 26.2V6h8.3L22.7 24z" fill="#33A9DC"/><path d="M9.8 10h6.2v3H13l.2 2.5H16v3h-2.7L13 21l3 .8V25l-5.5-1.5L6 10z" fill="white"/><path d="M16 10h6.2l-.5 5.5H16v-3h2.5l.2-2.5H16z" fill="white"/></svg><span>CSS</span></div>
-          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="2.5" fill="#61DAFB"/><ellipse cx="16" cy="16" rx="11" ry="4.5" stroke="#61DAFB" stroke-width="1.5" fill="none"/><ellipse cx="16" cy="16" rx="11" ry="4.5" stroke="#61DAFB" stroke-width="1.5" fill="none" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="11" ry="4.5" stroke="#61DAFB" stroke-width="1.5" fill="none" transform="rotate(120 16 16)"/></svg><span>React</span></div>
-        </div>
-      </div>
-      <div class="stack-row">
-        <div class="stack-lbl">AI / ML & Tools</div>
-        <div class="stack-icons">
-          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="6" y="8" width="20" height="16" rx="3" fill="#7C3AED"/><path d="M11 14h10M11 18h6" stroke="white" stroke-width="1.8" stroke-linecap="round"/><circle cx="23" cy="11" r="4" fill="#A78BFA"/><path d="M21.5 11l1 1 2-2" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LLM/RAG</span></div>
           <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M16 5c-1 3-5 5-5 10a8 8 0 0 0 16 0c0-3-1.5-5.5-3-7l-2 2c1 1.5 2 3.5 2 5a5 5 0 0 1-10 0c0-4 3-6 2-10z" fill="#EE4C2C"/><circle cx="21" cy="11" r="1.5" fill="#EE4C2C"/></svg><span>PyTorch</span></div>
           <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="5" y="5" width="22" height="22" rx="3" fill="#65A637"/><path d="M10 22l5-14 5 14M12.5 17h5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Splunk</span></div>
           <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="#E15A2B"/><circle cx="16" cy="16" r="5" fill="white"/><circle cx="16" cy="16" r="2.5" fill="#E15A2B"/></svg><span>ChromaDB</span></div>
           <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="8" y="6" width="5" height="20" rx="2" fill="#150458"/><rect x="19" y="6" width="5" height="20" rx="2" fill="#E70488"/><rect x="8" y="13" width="16" height="6" rx="1" fill="#150458" opacity="0.5"/></svg><span>Pandas</span></div>
-        </div>
-      </div>
-      <div class="stack-row">
-        <div class="stack-lbl">Security & Infrastructure</div>
-        <div class="stack-icons">
           <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M7 17c0-4 2.5-6.5 6-7l1.5 1.5L16 10l1.5 1.5 1.5-1 1.5 1.5C23 13 25 15.5 25 17c0 4.4-3.6 8-9 8S7 21.4 7 17z" fill="#0db7ed"/><rect x="10" y="14" width="3" height="3" rx=".5" fill="white"/><rect x="14" y="14" width="3" height="3" rx=".5" fill="white"/><rect x="18" y="14" width="3" height="3" rx=".5" fill="white"/><rect x="14" y="10" width="3" height="3" rx=".5" fill="white"/></svg><span>Docker</span></div>
           <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="#326CE5"/><path d="M16 9v14M9 16h14M11 11l10 10M21 11L11 21" stroke="white" stroke-width="1.2" stroke-linecap="round"/><circle cx="16" cy="16" r="2.5" fill="white"/></svg><span>K8S</span></div>
-          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M27.7 14.7L17.3 4.3a1.5 1.5 0 0 0-2.1 0L13 6.5l2.7 2.7a1.8 1.8 0 0 1 2.3 2.3l2.6 2.6a1.8 1.8 0 1 1-1.1 1.7 1.8 1.8 0 0 1 .1-.6l-2.4-2.4v6.3a1.8 1.8 0 1 1-1.5 0v-6.4a1.8 1.8 0 0 1-1-2.4L12 7.5l-7.7 7.7a1.5 1.5 0 0 0 0 2.1l10.4 10.4a1.5 1.5 0 0 0 2.1 0l10.9-11a1.5 1.5 0 0 0 0-2z" fill="#F05032"/></svg><span>Git</span></div>
           <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="#1679A7" stroke="none"/><path d="M12 13c2-3 6-3 8 0s2 6 0 9" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M14 14c1-1.5 3-1.5 4 0s1 3 0 4.5" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg><span>Wireshark</span></div>
           <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="5" y="5" width="22" height="22" rx="3" fill="#2A2A2A"/><path d="M10 22V10l6 7 6-7v12" stroke="#E74C3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Metasploit</span></div>
           <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="#1A1A2E" stroke="#E74C3C" stroke-width="1.5"/><circle cx="16" cy="16" r="6" fill="none" stroke="#E74C3C" stroke-width="1" stroke-dasharray="2 2"/><circle cx="16" cy="16" r="2" fill="#E74C3C"/><path d="M16 16l7-3" stroke="#E74C3C" stroke-width="1.5" stroke-linecap="round"/></svg><span>Nmap</span></div>
-          <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M10 18c-1.7 1-2.7 2.3-2.4 3.4.4 1.5 2.6 2 5.1 1.2l.5-.2c1.5 1 3.6 1.5 5.8 1 3-.7 5-3 4.7-5.2-.1-.7-.4-1.3-.9-1.8" stroke="#FF9900" stroke-width="1.5" stroke-linecap="round"/><path d="M16 8c-3.3 0-6 2-6 4.5 0 1.6 1 3 2.5 3.8" stroke="#FF9900" stroke-width="1.5" stroke-linecap="round"/><path d="M22 14.5c0-3.6-2.7-6.5-6-6.5M22 14.5c1 .5 1.8 1.4 2 2.5" stroke="#FF9900" stroke-width="1.5" stroke-linecap="round"/></svg><span>AWS</span></div>
           <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M13 7l7 4v8l-7-4V7zM6 11l6 3.5v7L6 18v-7zM20 11l6 3.5V14l-6-3.5V11zM13 20.5l7 4V28l-7-4v-3.5z" fill="#7B42BC"/></svg><span>Terraform</span></div>
           <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M16 6l10 9-4 11H10L6 15z" fill="#0F1689"/><path d="M13 16a3 3 0 0 1 6 0" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="16" cy="18" r="1.5" fill="white"/></svg><span>Helm</span></div>
           <div class="ti"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="5" y="5" width="22" height="22" rx="3" fill="#F46800"/><path d="M9 22l4-8 4 5 3-4 3 7" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Grafana</span></div>
         </div>
       </div>
     </div>
-
-  </div>
-</div>
-
-<div class="hr"></div>
-
-<!-- CONTACT -->
-<div id="contact" class="wrap">
-  <div class="section">
-    <div class="sec-hd rv"><span class="sec-num">04</span><span class="sec-title">Get in touch</span><div class="sec-line"></div></div>
-    <div class="contact-grid">
-      <div class="rv">
-        <h2 class="contact-h">Let's build<br><span>something.</span></h2>
-        <p class="contact-sub">Deep technical thinking, system design, AI engineering, security analysis. If that's what you need — let's talk.</p>
-      </div>
-      <div class="contact-list rv d1">
-        <a href="mailto:yasirrn786@gmail.com" class="ci"><div><div class="ci-lbl">Direct</div><div class="ci-name">Email</div><div class="ci-val">yasirrn786@gmail.com</div></div><span class="ci-arr">↗</span></a>
-        <a href="https://www.linkedin.com/in/yasir-nadaf/" target="_blank" rel="noopener" class="ci"><div><div class="ci-lbl">Work</div><div class="ci-name">LinkedIn</div><div class="ci-val">linkedin.com/in/yasir-nadaf</div></div><span class="ci-arr">↗</span></a>
-        <a href="https://github.com/ya5ir-dev" target="_blank" rel="noopener" class="ci"><div><div class="ci-lbl">Code Repository</div><div class="ci-name">GitHub</div><div class="ci-val">github.com/ya5ir-dev</div></div><span class="ci-arr">↗</span></a>
-        <a href="https://www.instagram.com/ya5ir___/" target="_blank" rel="noopener" class="ci"><div><div class="ci-lbl">Social</div><div class="ci-name">Instagram</div><div class="ci-val">@ya5ir___</div></div><span class="ci-arr">↗</span></a>
-        <a href="https://discord.com/users/767762793624895568" target="_blank" rel="noopener" class="ci"><div><div class="ci-lbl">Messaging</div><div class="ci-name">Discord</div><div class="ci-val">yasirnadaf</div></div><span class="ci-arr">↗</span></a>
-        <a href="https://open.spotify.com/user/2h2dxpm64oyymp0sntkv6ji61" target="_blank" rel="noopener" class="ci"><div><div class="ci-lbl">Music</div><div class="ci-name">Spotify</div><div class="ci-val">What I listen to</div></div><span class="ci-arr">↗</span></a>
-      </div>
+    <div class="sk-side">
+      <div class="stage" data-stage="code" aria-hidden="true"></div>
+      <p class="sk-note plate" aria-live="polite">Pick a project to see what it was built with.</p>
     </div>
   </div>
-</div>
+</section>
 
+<section id="contact" class="contact wrap">
+  <div class="stage" data-stage="plane" aria-hidden="true"></div>
+  <h2 class="contact-h split">Let’s build<br><em>something.</em></h2>
+  <p class="sub plate">Deep technical thinking, system design, AI engineering, security analysis. If that’s what you need, let’s talk.</p>
+  <div class="mail plate"><a href="mailto:yasirrn786@gmail.com">yasirrn786@gmail.com</a><button type="button" class="btn-s copy" hidden>Copy email</button><span class="said" aria-live="polite" style="position:absolute;clip-path:inset(50%)"></span></div>
+  <ul class="links plate">
+    <li><a href="https://www.linkedin.com/in/yasir-nadaf/" target="_blank" rel="noopener"><b>LinkedIn</b><small>yasir-nadaf</small></a></li>
+    <li><a href="https://github.com/ya5ir-dev" target="_blank" rel="noopener"><b>GitHub</b><small>ya5ir-dev</small></a></li>
+    <li><a href="https://www.instagram.com/ya5ir___/" target="_blank" rel="noopener"><b>Instagram</b><small>@ya5ir___</small></a></li>
+    <li><a href="https://discord.com/users/767762793624895568" target="_blank" rel="noopener"><b>Discord</b><small>yasirnadaf</small></a></li>
+    <li><a href="https://open.spotify.com/user/2h2dxpm64oyymp0sntkv6ji61" target="_blank" rel="noopener"><b>Spotify</b><small>What I listen to</small></a></li>
+  </ul>
+</section>
 </main>
-<footer>
-  <div class="ft-logo">YRN</div>
-  <div class="ft-c">Yasir Ramjan Nadaf · Bengaluru · Built with intention</div>
-  <div class="ft-r">© 2027</div>
-</footer>
+
+<footer><b>YRN</b><span>Yasir Ramjan Nadaf, Bengaluru. Built with intention.</span><span>© 2027</span></footer>
+
+<dialog id="zoom" aria-label="Screenshot, full size"><button type="button" class="btn-s">Close</button></dialog>
 
 <script>
-// Scroll reveal
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);} });
-},{threshold:0.05});
-document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)};
 
-// ---------- Dot shapes: each is a list of [x, y, z, hot], roughly inside a unit sphere ----------
+// ---------- Entrances ----------
+$$('.split').forEach(h=>{
+  let i=0;const walk=n=>{for(const c of [...n.childNodes]){
+    if(c.nodeType===1) walk(c);
+    else if(c.nodeType===3) c.replaceWith(...c.textContent.split(/(\s+)/).filter(Boolean).map(t=>{
+      if(!t.trim()) return ' ';
+      const o=document.createElement('span'),s=document.createElement('span');o.className='w';o.style.setProperty('--i',i++);s.textContent=t;o.append(s);return o}));
+  }};walk(h);
+});
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.rv,.split,.stack-row').forEach(e=>seen.observe(e));
+const letters=$$('.hero-name .row').flatMap(r=>{const l=[...r.textContent].map(c=>{const i=document.createElement('i');i.textContent=c;return i});r.replaceChildren(...l);return l});
+letters.forEach((l,i)=>l.style.setProperty('--i',i));
+// Start the opening once the name's font is here, or after a second without it
+Promise.race([document.fonts.load('800 90px Syne','Yasir').catch(()=>{}),new Promise(r=>setTimeout(r,1000))]).then(()=>root.classList.add('go'));
+
+// ---------- Shapes: lists of [x, y, z, colour, part, size], roughly inside a unit sphere. "part" marks dots that move on their own ----------
 // Land map: 180x90 cells of 2 degrees, one bit each. From NASA imagery, see README.
 const LAND=Uint8Array.from(atob('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMA/AP8BAAAAAAAAAAAAAAAAAAAAAAD4/////wcAAAAAAAACAAAAAAAAAAAAgP/5//8PAPADAAAAwAIAAAAAAAAAwADEh////wAABAAAAABgAAAAAAAAAAAgUD8A/v8PAAAAAAwA/H8AGAAAAAAA8LPvD8D/fwAAAAAwIPz//wMDAACAAQD4w/4H+P8HAAAAAAL7/////xsAgP///3+68YD/HwAA/B+A///////////w/////x9++B8AAOD/8//7////////jP////+/6QE/gAcA38///////////w/w/////wAc4AEAAHz+//////////9/gP////8HeAAcAADg5/3/////////9ADgAf7/f4AvAAAAAH78////////H8QAAACA//8f8AcAAIBB4////////38ABwAAAPD//5//AQAAFAT/////////A3AAAAAA/v//+T8AAGDj//////////8BAwAAAMD/////AwAAsP//////////LwAAAAAA+P///2MAAAD+//////////8CAAAAAAD///s/AAAA4P//////////BwAAAAAA8P+//AcAAAD+/uHz/////z8AAAAAAAD///sHAAAA/JgPPP//////MQAAAAAA8P//PwAAAMBH8v/n/////wcBAAAAAAD///8BAAAAPgD7f/7///8xEAAAAAAA4P//DwAAAMBxAP//////f8YAAAAAAAD8//8AAAAA+AcA//////8jBwAAAAAAgP//AwAAAMD/APD/////fwgAAAAAAADw/x8AAAAA/n////////8HAAAAAAAAAPwDAwAAAOD////7////fwAAAAAAAACgHyAAAACA//9/f/7///8DAAAAAAAAAPQBAAAAAPz//+8v+P//HwAAAAAAAAAAHiAAAADA/////g////8EAAAAAAAAAOAhCAAAAPz//99/4D//AAAAAAAAAAAAPAMEAADA////+Qf84AcAAAAAAAAAAAA/AAAAAPz//78fgAf+QAAAAAAAAAAAAA8AAADA////+wA4gA8EAAAAAAAAAADAAAAAAPz///8BgAP4AQAAAAAAAAAAAAgOAACA////7wAwgAwAAAAAAAAAAAAA8w8AAPj///8HAAEIAAEAAAAAAAAAAID/AQAA////fwBAAAEQAAAAAAAAAAAA+P8AAGDg//8DAAA0GAAAAAAAAAAAAID/HwAAAPj/HwAAgMIBAAAAAAAAAAAA/P8BAACA//8AAAA4HgAAAAAAAAAAAMD/fwAAAPi/BwAAAOMFAQAAAAAAAAAA/P8/AACA/z8AAABgbvABAAAAAAAAAOD//w8AAPD/AwAAAAQAfAAAAAAAAAAA/P//AQAA/z8AAACAA4APAAAAAAAAAID//w8AAOD/AwAAAAAAgAAAAAAAAAAA+P//AAAA/j8AAAAAAAAAAAAAAAAAAAD//wcAAPD/QwAAAACAIwAAAAAAAAAA8P9/AAAA/z8GAAAAAD8GAAAAAAAAAAD8/wMAAPD/cQAAAAD4fwAAAAAAAAAAgP8/AAAA/w8HAAAAgP8HAAAAAAAAAAD4/wMAAOD/MAAAAAD//wEAAAAAAAAAgP8PAAAA/g8DAAAA+P8fAAAAAAAAAAD4PwAAAOB/EAAAAID//wMAAAAAAAAAgP8DAAAA/AMAAAAA+P9/AAAAAAAAAAD8HwAAAMA/AAAAAID//wcAAAAAAAAAwP8AAAAA+AEAAAAA8P9/AAAAAAAAAAD8DwAAAIAPAAAAAAAP/gMAAAAAAAAAwD8AAAAAAAAAAAAAEIAfAAAAAAAAAAD+AwAAAAAAAAAAAAAA8AEAAAAAAAAA4A8AAAAAAAAAAAAAAAAAAAYAAAAAAAA+AAAAAAAAAAAAAAAAgAAQAAAAAAAA4AMAAAAAAAAAAAAAAAAIgAEAAAAAAAAeAAAAAAAAAAAAAAAAAAAMAAAAAAAA4AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAB4APj/3/8DAAAAAAAAAAD0AAAAAABA/P/v/////w8AAAAAAAAA4A8AAPD/////////////PwAAAAAA/Mf/AADw//////////////8HAADg/8f//w8AwP//////////////DwAA/f//////H8D///////////////8A////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////'),c=>c.charCodeAt(0));
-const still=matchMedia('(prefers-reduced-motion:reduce)');
+const N=innerWidth<=640?14400:36864,CREAM=0xE8E6E1,HOT=0xFF5C1A,DIM=0x55534F,R=Math.random;
 const HOME=[77.6,13]; // Bengaluru, lon and lat
-const onGlobe=(lon,lat,r=1)=>{const a=(lon-HOME[0])*Math.PI/180,b=lat*Math.PI/180;return [r*Math.cos(b)*Math.sin(a),-r*Math.sin(b),r*Math.cos(b)*Math.cos(a),0]};
-const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const onGlobe=(lon,lat,r=1)=>{const a=(lon-HOME[0])*Math.PI/180,b=lat*Math.PI/180;return [r*Math.cos(b)*Math.sin(a),-r*Math.sin(b),r*Math.cos(b)*Math.cos(a)]};
+const ball=(n,r,x=0,y=0,z=0)=>Array.from({length:n},(_,i)=>{const u=1-2*(i+.5)/n,s=Math.sqrt(1-u*u),a=i*2.39996;return [x+r*s*Math.cos(a),y+r*u,z+r*s*Math.sin(a)]});
 
+function burst(){return Array.from({length:N},()=>{const a=R()*6.283,r=1.2+R()*3;return [Math.cos(a)*r,Math.sin(a)*r*.8,R()*2.4-1.2,R()<.06?HOT:CREAM]})}
 function globe(){
-  const out=[],M=13500;
+  const out=[],M=N*1.25|0;
   for(let i=0;i<M;i++){
     const lat=Math.asin(1-2*(i+.5)/M)*180/Math.PI,lon=(i*137.50776)%360-180;
-    const c=Math.min(89,(90-lat)/2|0)*180+Math.min(179,(lon+180)/2|0);
-    if(LAND[c>>3]>>(c&7)&1) out.push(onGlobe(lon,lat));
+    const c=clamp((90-lat)/2+R()*.7-.35|0,0,89)*180+clamp((lon+180)/2+R()*.7-.35|0,0,179);
+    if(LAND[c>>3]>>(c&7)&1) out.push([...onGlobe(lon,lat),CREAM]);
+    else if(i%4===0) out.push([...onGlobe(lon,lat,.995),DIM,0,.7]);
   }
-  return mix(out);
+  // Dust in a loose belt around it
+  for(let i=0;i<N*.07;i++){const a=R()*6.283,r=1.16+R()**2*.75;out.push([Math.cos(a)*r,(R()-.5)*.2+Math.cos(a)*.3,Math.sin(a)*r,R()<.14?HOT:0x8F8B87,1,.5+R()*.5])}
+  return out;
 }
-// Draw something on a small canvas and turn it into a grid of dots. Orange paint gives orange dots.
-function stencil(n,draw){
-  const c=document.createElement('canvas');c.width=c.height=240;
-  const g=c.getContext('2d',{willReadFrequently:true});g.translate(120,120);g.scale(100,100);
-  g.fillStyle=g.strokeStyle='#fff';draw(g);
-  const d=g.getImageData(0,0,240,240).data;let area=0;
-  for(let i=3;i<d.length;i+=4) if(d[i]>127) area++;
-  const s=Math.sqrt(area/n),out=[];
-  for(let y=s/2;y<240;y+=s) for(let x=s/2;x<240;x+=s){
-    const i=((y|0)*240+(x|0))*4;
-    if(d[i+3]>127) out.push([(x-120)/100,(y-120)/100,(Math.random()-.5)*.16,d[i+2]<128?1:0]);
+// Draw something flat on a small canvas, turn it into dots and give it sides. There is no back: it would show through the front. Orange paint gives orange dots.
+function solid(draw,deep=.16){
+  const c=document.createElement('canvas'),W=480,K=200;c.width=c.height=W;
+  const g=c.getContext('2d',{willReadFrequently:true});g.translate(W/2,W/2);g.scale(K,K);g.fillStyle=g.strokeStyle='#fff';draw(g);
+  const d=g.getImageData(0,0,W,W).data;let area=0;for(let i=3;i<d.length;i+=4) if(d[i]>127) area++;
+  const s=Math.sqrt(area/(N*.17)),out=[],on=(x,y)=>x>=0&&y>=0&&x<W&&y<W&&d[((y|0)*W+(x|0))*4+3]>127;
+  // The grid is staggered and turned, or it would make a plaid pattern with the screen's own pixels
+  const m=Math.ceil(W*.72/s);
+  for(let v=-m;v<=m;v++) for(let h=-m;h<=m;h++){
+    const a=(h+(v&1)/2)*s*1.07,b=v*s*.93,x=W/2+a*.94-b*.34,y=W/2+a*.34+b*.94;
+    if(!on(x,y)) continue;
+    const col=d[((y|0)*W+(x|0))*4+2]<128?HOT:CREAM,p=[(x-W/2)/K,(y-W/2)/K];
+    out.push([...p,deep,col]);
+    if(!on(x-s,y)||!on(x+s,y)||!on(x,y-s)||!on(x,y+s)) for(let k=-2;k<3;k++) out.push([...p,deep*k/2.5,col]);
   }
-  return mix(out);
+  out.dot=s/K*.68;return out;
 }
-const lock=open=>g=>{
-  g.lineWidth=.17;g.save();
-  if(open){g.translate(.36,-.02);g.rotate(.5);g.translate(-.36,.02)}
-  g.beginPath();g.moveTo(-.36,-.02);g.lineTo(-.36,-.42);g.arc(0,-.42,.36,Math.PI,0);g.lineTo(.36,-.02);g.stroke();g.restore();
-  g.beginPath();g.roundRect(-.62,-.06,1.24,.96,.12);g.fill();
-  g.globalCompositeOperation='destination-out';
-  g.beginPath();g.arc(0,.34,.13,0,7);g.fill();g.fillRect(-.05,.36,.1,.28);
+const lock=open=>()=>{
+  const out=solid(g=>{
+    g.lineWidth=.17;g.save();
+    if(open){g.translate(.36,-.02);g.rotate(.5);g.translate(-.36,.02)}
+    g.beginPath();g.moveTo(-.36,-.02);g.lineTo(-.36,-.42);g.arc(0,-.42,.36,Math.PI,0);g.lineTo(.36,-.02);g.stroke();g.restore();
+    g.beginPath();g.roundRect(-.62,-.06,1.24,.96,.12);g.fill();
+    g.globalCompositeOperation='destination-out';
+    g.beginPath();g.arc(0,.34,.13,0,7);g.fill();g.fillRect(-.05,.36,.1,.28);
+  });
+  // The thief: orange dots that keep running into the open lock
+  if(open){const d=out.dot,k=out.length*(open===2?.2:.05)|0;for(let i=0;i<k;i++) out.push([1.4,.3,.25,HOT,1,1.15]);out.dot=d}
+  return out;
 };
-const glyphNext=g=>{for(const x of [-.72,-.02]){g.beginPath();g.moveTo(x,-.55);g.lineTo(x+.68,0);g.lineTo(x,.55);g.fill()}g.fillRect(.68,-.55,.16,1.1)};
-const glyphAsk=g=>{g.fillStyle='#FF5C1A';g.font='800 2px Syne,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('?',0,.08)};
-// An eight-sided coin shape, like the one Ethereum uses
-function gem(n,k=1,hot=.14){
+const text=(s,font,col,y=.05)=>()=>solid(g=>{g.fillStyle=col||'#fff';g.font=font;g.textAlign='center';g.textBaseline='middle';g.fillText(s,0,y)});
+const next=()=>solid(g=>{for(const x of [-.78,-.08]){g.beginPath();g.moveTo(x,-.55);g.lineTo(x+.68,0);g.lineTo(x,.55);g.fill()}g.fillRect(.62,-.55,.17,1.1)});
+const tick=()=>solid(g=>{g.lineWidth=.26;g.strokeStyle='#FF5C1A';g.lineJoin='round';g.lineCap='round';g.beginPath();g.moveTo(-.68,.08);g.lineTo(-.18,.56);g.lineTo(.74,-.5);g.stroke()});
+// Your three choices in a row: a play sign for "act", a question mark for "ask first"
+const choices=picks=>()=>solid(g=>{g.font='800 .86px Syne,sans-serif';g.textAlign='center';g.textBaseline='middle';picks.forEach((n,i)=>{const x=(i-1)*.8;if(n){g.fillStyle='#fff';g.fillText('?',x,.03)}else{g.fillStyle='#FF5C1A';g.beginPath();g.moveTo(x-.25,-.34);g.lineTo(x+.33,0);g.lineTo(x-.25,.34);g.fill()}})},.12);
+// A gravestone for the failed startups, with something new growing on it
+const grave=()=>solid(g=>{
+  g.beginPath();g.moveTo(-.56,.86);g.lineTo(-.56,-.1);g.arc(0,-.1,.56,Math.PI,0);g.lineTo(.56,.86);g.fill();g.fillRect(-.8,.8,1.6,.12);
+  g.globalCompositeOperation='destination-out';g.font='700 .54px "DM Sans",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('312',0,.16);
+  g.globalCompositeOperation='source-over';g.fillStyle=g.strokeStyle='#FF5C1A';g.lineWidth=.055;
+  g.beginPath();g.moveTo(0,-.64);g.lineTo(0,-.92);g.stroke();
+  for(const k of [-1,1]){g.beginPath();g.moveTo(0,-.84);g.quadraticCurveTo(k*.08,-1.1,k*.34,-1.08);g.quadraticCurveTo(k*.3,-.84,0,-.84);g.fill()}
+},.09);
+// An eight-sided coin shape, like the one Ethereum uses. The edges get extra dots so the facets read.
+function gem(n=N*.5,k=1){
   const out=[];
   for(let i=0;i<n;i++){
-    let a=Math.random(),b=Math.random();if(a+b>1){a=1-a;b=1-b}
-    const sx=i&1?1:-1,sy=i&2?1:-1,sz=i&4?1:-1;
-    out.push([a*sx*.66*k,(1-a-b)*sy*k,b*sz*.66*k,Math.random()<hot?1:0]);
+    let a=R(),b=R();if(a+b>1){a=1-a;b=1-b}
+    if(i%3===0){if(i%2) a=0;else if(i%4) b=0;else b=1-a}
+    const sx=i&8?1:-1,sy=i&16?1:-1,sz=i&32?1:-1;
+    out.push([a*sx*.68*k,(1-a-b)*sy*k,b*sz*.68*k,a+b>.985?HOT:CREAM]);
   }
   return out;
 }
-function ring(n,r){return Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return [Math.cos(a)*r,0,Math.sin(a)*r,1]})}
-function spill(n){return Array.from({length:n},()=>{const a=Math.random()*6.283,r=Math.sqrt(Math.random())*.92;return [Math.cos(a)*r,.66+Math.random()*.05,Math.sin(a)*r,1]})}
-function wave(n){return Array.from({length:n},(_,i)=>{const c=i%21;return [(c-10)/10.5,(Math.random()*2-1)*(.18+.72*Math.exp(-((c-10)**2)/38)),(Math.random()-.5)*.14,c===10?1:0]})}
+const spill=()=>Array.from({length:N*.5|0},()=>{const a=R()*6.283,r=Math.sqrt(R())*1.05;return [Math.cos(a)*r,.6+R()*.05,Math.sin(a)*r,HOT]});
+const safe=()=>[...gem(N*.36,.76),...Array.from({length:N*.14|0},(_,i)=>{const a=i*2.39996,w=(R()-.5)*.1;return [Math.cos(a)*(1.1+w),0,Math.sin(a)*(1.1+w),HOT]})];
+const wave=()=>{const C=33;return Array.from({length:N*.55|0},(_,i)=>{const c=i%C,m=(C-1)/2,a=R()*6.283;return [(c-m)/m*1.1+Math.cos(a)*.017,(R()*2-1)*(.16+.78*Math.exp(-((c-m)**2)/70)),Math.sin(a)*.05,Math.abs(c-m)<2?HOT:CREAM]})};
+// A small weight on the long end of a beam lifts a big one
+function lever(){
+  const n=N/36864,out=ball(9000*n|0,.45,-.84,-.04).map(p=>[...p,CREAM,1]),add=(k,f)=>{for(let i=0;i<k*n;i++) out.push(f())};
+  out.push(...ball(2600*n|0,.13,1.02,.28).map(p=>[...p,0xFF7A3A,1,1.2]));
+  add(5200,()=>{const e=R()<.5;return [-1.02+R()*2.18,.45+(e?(R()<.5?-.028:.028):(R()-.5)*.056),e?(R()-.5)*.24:(R()<.5?-.12:.12),CREAM,1]});
+  add(3000,()=>{const h=Math.sqrt(R()),s=R()<.5?-1:1;return R()<.55?[-.35+s*h*.2,.48+h*.37,(R()-.5)*.28,0xB8B4AF]:[-.35+(R()*2-1)*h*.2,.48+h*.37,s*.14,0xB8B4AF]});
+  add(5200,()=>{const a=R()*6.283,r=Math.sqrt(R())*1.3;return [Math.cos(a)*r,.87,Math.sin(a)*r*.8,DIM,0,.7]});
+  return out;
+}
+function plane(){
+  const nose=[1,-.08,0],tail=[-.72,-.1],F=[[nose,[-.86,-.22,-.86],[...tail,-.07]],[nose,[-.86,-.22,.86],[...tail,.07]],[nose,[-.62,.34,0],[...tail,-.07]],[nose,[-.62,.34,0],[...tail,.07]]],out=[];
+  for(let i=0;i<N*.5;i++){
+    const f=i%7<5?F[i%2]:F[2+i%2];let a=R(),b=R();if(a+b>1){a=1-a;b=1-b}if(i%4===0){if(i%8) a=0;else b=0}
+    out.push([0,1,2].map(k=>f[0][k]+(f[1][k]-f[0][k])*a+(f[2][k]-f[0][k])*b).concat(i%7<5?CREAM:HOT));
+  }
+  for(let i=0;i<N*.05;i++) out.push([-.8,.05,0,HOT,1,.9]);
+  return out;
+}
+// A real screenshot, one dot for each block of pixels
+const picture=img=>()=>{
+  const w=img.naturalWidth||16,h=img.naturalHeight||9,cols=Math.sqrt(N*w/h)|0,rows=N/cols|0,out=[];let d;
+  try{const c=document.createElement('canvas');c.width=cols;c.height=rows;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(img,0,0,cols,rows);d=g.getImageData(0,0,cols,rows).data}catch(e){} // not loaded yet, or opened straight from a folder
+  for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){const i=(y*cols+x)*4;out.push([(x+.5)/cols*2-1,((y+.5)/rows*2-1)*h/w,0,d?d[i]<<16|d[i+1]<<8|d[i+2]:0x2A2A30])}
+  out.dot=2/cols;return out;
+};
 
-// ---------- Draws one cloud of dots and moves it from shape to shape ----------
-function Dots(cv,n,scene){
-  const g=cv.getContext('2d'),P=new Float32Array(n*3),T=new Float32Array(n*3),hot=new Uint8Array(n),speed=new Float32Array(n);
-  const X=new Float32Array(n),Y=new Float32Array(n),Z=new Float32Array(n),B=new Uint8Array(n);
-  let W=0,H=0,R=0,sc,t=0,last=0,live=false,raf=0,spin=0,nod=0,held=null,mx=0,my=0,push=0,over=false,lag=16,lite=false,edge=0;
-  for(let i=0;i<n;i++){const a=Math.random()*6.283,r=1.6+Math.random()*1.4;P.set([Math.cos(a)*r,Math.sin(a)*r,Math.random()*2-1],i*3);speed[i]=3+Math.random()*4}
-  function show(s){
-    sc=s;
-    for(let i=0;i<n;i++){const p=s.pts[i%s.pts.length];T[i*3]=p[0];T[i*3+1]=p[1];T[i*3+2]=p[2];hot[i]=p[3];
-      const m=still.matches&&s.move&&s.move(i,p[0],p[1],p[2],0);if(m&&m[3]){T.set(m.slice(0,3),i*3);hot[i]=1}}
-    if(still.matches){P.set(T);frame(0)}
+// How each shape sits and moves. live: 1 talks, 2 thief, 3 lever, 4 dust, 5 plane
+const S={
+  burst:{make:burst,dot:.006,base:.7},
+  globe:{make:globe,dot:N<2e4?.0105:.0072,yaw:.36,sway:.34,tilt:.2,base:.52,deep:.62,live:4},
+  open:{make:lock(1),sway:.42,tilt:.06,live:2},
+  worse:{make:lock(2),sway:.42,tilt:.06,live:2},
+  shut:{make:lock(0),sway:.42,tilt:.06},
+  gem:{make:gem,dot:.0105,turn:.5,tilt:.14,base:.5,deep:.75},
+  gone:{make:spill,dot:.0105,turn:.25,tilt:.32,base:.6,deep:.5},
+  safe:{make:safe,dot:.0105,turn:.5,tilt:.36,base:.5,deep:.75},
+  talk:{make:wave,dot:.0115,sway:.3,base:.85,live:1},
+  next:{make:next,sway:.42},
+  ask:{make:text('?','800 2px Syne,sans-serif','#FF5C1A',.08),sway:.42},
+  code:{make:text('{ }','500 1.5px "DM Sans",sans-serif',''),sway:.5,tilt:.05},
+  grave:{make:grave,sway:.45,tilt:.05},
+  lever:{make:lever,dot:.0092,sway:.3,tilt:.16,base:.56,deep:.6,live:3},
+  plane:{make:plane,dot:.0098,sway:.22,yaw:-.5,tilt:.3,base:.62,deep:.5,live:5},
+  tick:{make:tick,sway:.3}
+};
+
+// ---------- The swarm: one cloud of dots that flies from stage to stage as you scroll ----------
+const swarm=(()=>{
+  const cv=$('#sky canvas'),pin=$('.pin'),gl=cv.getContext('webgl',{alpha:true,antialias:false,depth:false});
+  const stages=$$('[data-stage]').map(el=>{const img=el.matches('img')&&el;return {el,img,shape:img?{make:picture(img),flat:true,base:1}:S[el.dataset.stage],from:null,m:1,time:1.5,spin:0,nod:0,vx:0}});
+  if(!gl) return {show(){},send(){}};
+  const VS=`precision highp float;
+attribute vec4 a,b,ca,cb,r;
+uniform vec4 Sa,Sb,Va,Vb,U,K;uniform vec3 M;uniform vec2 W,Q;
+varying vec4 c;varying float sq;
+vec4 place(vec4 v,float part,vec4 S,vec4 V){
+  vec3 p=v.xyz;float t=U.y;
+  if(S.w>4.5){
+    if(part>.5){float f=fract(r.x+t*.45);p=vec3(-.75-f*.95,.04+sin(f*6.-t*2.4)*.13*f+(r.y-.5)*.07*f,(r.z-.5)*.12*f);}
+    else{float g=sin(t*.9)*.2;p.yz=mat2(cos(g),sin(g),-sin(g),cos(g))*p.yz;}
+    p.y+=sin(t*1.3)*.06;p.xy=mat2(.9,-.436,.436,.9)*p.xy;
+  }else if(S.w>3.5){if(part>.5){float g=t*(.06+.1*r.y);p.xz=mat2(cos(g),sin(g),-sin(g),cos(g))*p.xz;}}
+  else if(S.w>2.5){if(part>.5){float g=.06+.17*sin(t*.85);vec2 o=vec2(-.35,.45);p.xy=mat2(cos(g),sin(g),-sin(g),cos(g))*(p.xy-o)+o;}}
+  else if(S.w>1.5){if(part>.5){float f=fract(r.x+t*.22);p=vec3(1.5-f*1.45,.3+sin(f*9.+t)*.12*(1.-f)+(r.y-.5)*.17,.25);}}
+  else if(S.w>.5)p.y*=.35+.65*abs(sin(t*2.6+p.x*5.));
+  float cy=cos(V.x),sy=sin(V.x),cp=cos(V.y),sp=sin(V.y);
+  vec2 h=vec2(p.x*cy+p.z*sy,p.z*cy-p.x*sy);
+  float z=h.y*cp-p.y*sp,k=3.6/(3.6-min(z,2.6));
+  return vec4(S.xy+vec2(h.x,p.y*cp+h.y*sp)*k*S.z,v.w*S.z*k,clamp(V.z+z*V.w,.07,1.));
+}
+void main(){
+  float t=U.y,d=r.x*.45+clamp(b.x*.4+.5,0.,1.)*.55,e=clamp(U.x*1.75-d*.75,0.,1.);e=e*e*(3.-2.*e);
+  vec4 A=place(a,ca.a,Sa,Va),B=place(b,cb.a,Sb,Vb),q=mix(A,B,e);
+  float w=sin(3.14159*e);vec2 D=B.xy-A.xy;float far=w*min(1.,length(D)/350.),pic=max(Q.x,Q.y);
+  q.xy+=vec2(-D.y,D.x)*w*(r.z-.5)*.55;
+  q.xy+=vec2(sin(q.y*.008+t+r.y*6.283),cos(q.x*.008+t*.8+r.w*6.283))*w*(20.+.42*min(Sb.z,300.)*r.y);
+  q.z*=1.+w*(7.-4.5*pic)*pow(r.w,9.);
+  c.rgb=mix(ca.rgb,cb.rgb,e);float lum=max(c.r,max(c.g,c.b));c.rgb=c.rgb*(1.+w*(1.1-lum))+w*.06*(1.-lum);
+  vec2 m=q.xy-M.xy;float l=max(length(m),1.),f=max(0.,1.-l/150.);f*=f*M.z;
+  q.xy+=(m*62.+vec2(-m.y,m.x)*46.)/l*f;
+  m=q.xy-K.xy;l=max(length(m),1.);float h=exp(-pow((l-K.z*1250.)/85.,2.))*K.w;
+  q.xy+=m/l*h*52.;q.z*=1.+h*.9;
+  c.rgb=mix(c.rgb,vec3(1.,.36,.1),clamp(f*.9+h,0.,1.));
+  c.a=q.w*(1.-.2*w)*(1.-far*(.22+.42*lum*pic));
+  sq=max(Q.x*(1.-smoothstep(0.,.3,e)),Q.y*smoothstep(.7,1.,e));
+  float s=max(q.z*U.w,1.25);
+  gl_Position=vec4((q.xy/W*2.-1.)*vec2(1.,-1.),0.,1.);gl_PointSize=min(s*U.z*mix(1.,1.06,sq),64.);
+}`;
+  const FS=`precision mediump float;varying vec4 c;varying float sq;
+void main(){float l=length(gl_PointCoord-.5),a=c.a*mix(smoothstep(.5,.34,l),1.,sq);gl_FragColor=vec4(c.rgb*a,a);}`;
+  const P=gl.createProgram();
+  for(const [type,src] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);gl.attachShader(P,s)}
+  ['a','b','ca','cb','r'].forEach((n,i)=>gl.bindAttribLocation(P,i,n));
+  gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS)){console.error(gl.getProgramInfoLog(P));return {show(){},send(){}}}
+  gl.useProgram(P);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  const u=Object.fromEntries(['Sa','Sb','Va','Vb','U','K','M','W','Q'].map(n=>[n,gl.getUniformLocation(P,n)]));
+  const load=(data,old)=>{const b=old||gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);return b};
+  const use=(i,b,bytes)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,bytes?gl.UNSIGNED_BYTE:gl.FLOAT,!!bytes,0,0)};
+  const rnd=Float32Array.from({length:N*4},R),order=Uint32Array.from({length:N},(_,i)=>i);
+  for(let i=N-1;i>0;i--){const j=R()*(i+1)|0,x=order[i];order[i]=order[j];order[j]=x}
+  use(4,load(rnd));
+
+  // Dots are paired left to right, so a cloud pours across instead of crossing itself
+  function ready(s){
+    if(s.xyz&&!s.stale) return s;
+    const L=s.make(),dot=L.dot||s.dot||.01,key=Float32Array.from(L,p=>p[0]+R()*.25),rank=Uint32Array.from(L,(_,i)=>i).sort((i,j)=>key[i]-key[j]);
+    s.xyz=s.xyz||new Float32Array(N*4);s.rgb=s.rgb||new Uint8Array(N*4);
+    for(let k=0;k<N;k++){
+      const p=L[rank[k*L.length/N|0]],i=order[k]*4;
+      s.xyz[i]=p[0];s.xyz[i+1]=p[1];s.xyz[i+2]=p[2];s.xyz[i+3]=dot*(p[5]||1)*(s.flat?1:.8+.4*rnd[i+1]);
+      s.rgb[i]=p[3]>>16;s.rgb[i+1]=p[3]>>8&255;s.rgb[i+2]=p[3]&255;s.rgb[i+3]=p[4]?255:0;
+    }
+    s.stale=false;s.bx=load(s.xyz,s.bx);s.bc=load(s.rgb,s.bc);return s;
   }
-  function project(x,y,z,cy,sy,cp,sp){
-    const x1=x*cy+z*sy,z1=z*cy-x*sy,y1=y*cp+z1*sp,z2=z1*cp-y*sp,k=3.6/(3.6-z2);
-    return [W/2+x1*k*R,H/2+y1*k*R,z2,k];
+  // Freeze a half-finished change, so a quick second click carries on from where the dots are
+  function halfway(st){
+    const a=ready(st.from),b=ready(st.shape),p=ease(0,1,st.m),xyz=new Float32Array(N*4),rgb=new Uint8Array(N*4);
+    for(let i=0;i<N*4;i+=4){
+      const e=ease(0,1,p*1.75-(rnd[i]*.45+clamp(b.xyz[i]*.4+.5)*.55)*.75);
+      for(let k=0;k<4;k++) xyz[i+k]=a.xyz[i+k]+(b.xyz[i+k]-a.xyz[i+k])*e;
+      for(let k=0;k<3;k++) rgb[i+k]=a.rgb[i+k]+(b.rgb[i+k]-a.rgb[i+k])*e;
+    }
+    return {...b,make:null,live:0,xyz,rgb,stale:false,bx:load(xyz),bc:load(rgb),temp:true};
   }
-  function draw(){
-    const yaw=(still.matches?0:sc.turn?t*sc.turn:Math.sin(t*.35)*sc.sway)+spin,pit=sc.tilt+nod;
-    const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit),dot=Math.max(1.1,R*sc.dot);
-    g.clearRect(0,0,W,H);
-    for(let i=0;i<n;i++){
-      let [x,y,z,k]=project(P[i*3],P[i*3+1],P[i*3+2],cy,sy,cp,sp);
-      if(push>.01){const dx=x-mx,dy=y-my,d=Math.hypot(dx,dy),q=R*.34;if(d<q&&d>0){const f=(1-d/q)**2*q*.5*push/d;x+=dx*f;y+=dy*f}}
-      X[i]=x;Y[i]=y;Z[i]=dot*k;
-      const a=sc.flat?4:Math.max(0,Math.min(5,(z+1)*3|0));B[i]=a*2+hot[i];
-    }
-    for(let b=0;b<12;b++){
-      g.globalAlpha=[.1,.16,.3,.55,.82,1][b>>1];g.fillStyle=b&1?'#FF5C1A':'#E8E6E1';
-      for(let i=0;i<n;i+=lite?2:1) if(B[i]===b){g.beginPath();g.arc(X[i],Y[i],Z[i],0,6.283);g.fill()}
-    }
-    g.globalAlpha=1;
-    if(sc.pin){
-      const [x,y,z]=project(...sc.pin,cy,sy,cp,sp);
-      if(z>.15){
-        const p=still.matches?.5:(t*.6)%1;
-        g.fillStyle=g.strokeStyle='#FF5C1A';g.beginPath();g.arc(x,y,5.5,0,7);g.fill();
-        g.globalAlpha=1-p;g.lineWidth=1.5;g.beginPath();g.arc(x,y,6+p*20,0,7);g.stroke();g.globalAlpha=1;
-        g.font='500 15px "DM Sans",sans-serif';g.lineWidth=5;g.strokeStyle='#0C0C0E';g.lineJoin='round';g.fillStyle='#E8E6E1';
-        const lx=x+92>edge?x-86:x+14;g.strokeText('Bengaluru',lx,y+5);g.fillText('Bengaluru',lx,y+5);
-      }
-    }
+
+  let H=0,w=0,over=0,dpr=1,pos=-1,t=1,last=0,raf=0,lag=16,lite=false,drawn=false,mouse=[0,0,0,0],shock=[0,0,9,0],bar=-1;
+  function size(){
+    const r=cv.getBoundingClientRect();w=r.width;H=r.height;over=(H-innerHeight)/2;
+    dpr=lite?1:Math.min(innerWidth<=640?2:1.6,devicePixelRatio||1);cv.width=w*dpr;cv.height=H*dpr;gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(u.W,w,H);wake();
+  }
+  const scale=(st,r)=>st.img?r.width/2:Math.min(r.width,r.height)*.39;
+  function side(n,st,sh,r,turn){
+    const yaw=sh.flat?turn:(still.matches?0:sh.turn?t*sh.turn:Math.sin(t*.35)*(sh.sway||0))+(sh.yaw||0)+st.spin;
+    // A paper plane that has been sent: a small pull back, then away to the top right
+    const k=sh===S.plane&&st.sent?st.sent**2*(2.9*st.sent-1.9):0;
+    gl.uniform4f(u['S'+n],r.left+r.width/2+k*w*.75,r.top+r.height/2+over-k*(r.top+r.height/2+scale(st,r)*1.4),scale(st,r)*(1-k*.25),sh.live||0);
+    gl.uniform4f(u['V'+n],yaw,sh.flat?0:(sh.tilt||0)+st.nod,sh.base||.92,sh.flat?0:sh.deep||1.1);
+    return yaw;
+  }
+  function paint(A,B,sa,sb,ra,rb,p){
+    ready(sa);ready(sb);
+    side('a',A,sa,ra,p*1.1);side('b',B,sb,rb,(p-1)*1.1);
+    use(0,sa.bx);use(1,sb.bx);use(2,sa.bc,1);use(3,sb.bc,1);
+    gl.uniform4f(u.U,p,t,dpr,lite?1.45:1);gl.uniform2f(u.Q,sa.flat?1:0,sb.flat?1:0);
+    gl.uniform3f(u.M,mouse[0],mouse[1]+over,mouse[2]);gl.uniform4f(u.K,shock[0],shock[1]+over,shock[2],shock[3]*Math.exp(-shock[2]*2));
+    gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.POINTS,0,lite?N>>1:N);drawn=true;
+  }
+  function label(st,r,show){
+    if(!show){if(pin.style.opacity!=='0') pin.style.opacity=0;return}
+    const yaw=(still.matches?0:Math.sin(t*.35)*S.globe.sway)+S.globe.yaw+st.spin,pit=S.globe.tilt+st.nod,[x,y,z]=onGlobe(...HOME,1.01);
+    const hx=x*Math.cos(yaw)+z*Math.sin(yaw),hz=z*Math.cos(yaw)-x*Math.sin(yaw),d=hz*Math.cos(pit)-y*Math.sin(pit),k=3.6/(3.6-d)*scale(st,r);
+    const px=r.left+r.width/2+hx*k,py=r.top+r.height/2+(y*Math.cos(pit)+hz*Math.sin(pit))*k;
+    pin.style.opacity=d>.15?1:0;pin.classList.toggle('flip',px+110>w);
+    pin.style.transform=`translate(${px+14}px,${py-7+scrollY}px)`;
   }
   function frame(now){
-    raf=0;const gap=now-last||16,dt=Math.min(.05,gap/1000);last=now;
-    // Slow device: draw every second dot, at normal resolution
-    if(!lite&&!still.matches&&(lag+=(Math.min(gap,120)-lag)*.06)>34){lite=true;size()}
-    if(!still.matches){
-      t+=dt;
-      for(let i=0;i<n;i++){
-        const e=1-Math.exp(-speed[i]*dt),j=i*3;let x=T[j],y=T[j+1],z=T[j+2];
-        if(sc.move){const m=sc.move(i,x,y,z,t);if(m){if(m[3]){P[j]=m[0];P[j+1]=m[1];P[j+2]=m[2];hot[i]=1;continue}x=m[0];y=m[1];z=m[2]}}
-        P[j]+=(x-P[j])*e;P[j+1]+=(y-P[j+1])*e;P[j+2]+=(z-P[j+2])*e;
-      }
-      push+=((over?1:0)-push)*Math.min(1,dt*6);
-      if(!held){const b=Math.exp(-dt*.7);spin*=b;nod*=b}
-    }
-    draw();
-    if(live&&!still.matches) raf=requestAnimationFrame(frame);
+    raf=0;const gap=now-last;last=now;const dt=Math.min(.05,Math.max(.001,gap/1000)),calm=still.matches;
+    // Slow device: half the dots, drawn a little bigger, at normal resolution
+    if(!lite&&!calm&&drawn&&gap<400&&(lag+=(Math.min(gap,120)-lag)*.05)>32){lite=true;size()}
+    if(!calm) t+=dt;
+    const vh=innerHeight,y=scrollY,rs=stages.map(s=>s.el.getBoundingClientRect()),end=stages.length-1;
+    let to=0;
+    for(let j=1;j<=end;j++){const c=rs[j].top+rs[j].height/2-vh/2,v=clamp(1-(c-.1*vh)/(.66*vh));if(v>0) to=j-1+v}
+    if(y+vh>=root.scrollHeight-4) to=end;
+    if(calm) to=Math.round(to);
+    if(pos<0||calm) pos=to;
+    if(Math.abs(to-pos)>1.6) pos=to-Math.sign(to-pos)*1.6;
+    pos+=(to-pos)*(1-Math.exp(-dt*6));if(Math.abs(to-pos)<.002) pos=to;
+    const i=Math.min(Math.floor(pos),end-1),p=clamp((pos-i-.03)/.9),at=p<.12?i:p>.88?i+1:-1;
+    stages.forEach((s,j)=>{
+      if(s.m<1){if(j===at&&!calm) s.m=Math.min(1,s.m+dt/s.time);else s.m=1}
+      if(s.m===1&&s.from){if(s.from.temp){gl.deleteBuffer(s.from.bx);gl.deleteBuffer(s.from.bc)}s.from=null}
+      if(s.sent) s.sent=Math.min(1,s.sent+dt/1.1);
+      if(s.held) s.vx*=.8;else{s.spin+=s.vx*dt;s.vx*=Math.exp(-dt*2.2);const b=Math.exp(-dt*.7);if(!calm){s.spin*=b;s.nod*=b}}
+      if(s.img){const o=calm||j<=i?1:j===i+1?ease(.84,1,p):0;if(s.o!==o) s.img.style.opacity=s.o=o}
+    });
+    mouse[2]+=((mouse[3]>now&&!calm?1:0)-mouse[2])*Math.min(1,dt*7);shock[2]+=dt;
+    cv.style.transform=`translateY(${y-over}px)`;
+    const one=at>=0&&(stages[at].m<1||p===0||p===1)?stages[at]:null,r=one&&rs[at];
+    if(one?!one.img&&r.bottom>-60&&r.top<vh+60:!calm){
+      if(one) paint(one,one,one.from||one.shape,one.shape,r,r,one.from?ease(0,1,one.m):1);
+      else paint(stages[i],stages[i+1],stages[i].shape,stages[i+1].shape,rs[i],rs[i+1],p);
+    }else if(drawn){gl.clear(gl.COLOR_BUFFER_BIT);drawn=false}
+    label(stages[0],rs[0],i===0&&p<.02&&(stages[0].m>.8)&&rs[0].bottom>0);
+    if(calm?stages.some(s=>s.held):drawn||pos!==to) raf=requestAnimationFrame(frame);
   }
-  const wake=()=>{if(!raf&&W) raf=requestAnimationFrame(frame)};
-  function size(){
-    const d=lite?1:Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;R=Math.min(W,H)*.39;
-    edge=document.documentElement.clientWidth-cv.getBoundingClientRect().left; // the globe can reach past the window
-    cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);wake();
+  const wake=()=>{if(!raf&&w){last=performance.now();raf=requestAnimationFrame(frame)}};
+  addEventListener('scroll',wake,{passive:true});
+  // Phones fire resize each time the address bar moves, which changes nothing here
+  let was='';new ResizeObserver(()=>{const k=cv.clientWidth+'x'+cv.clientHeight;if(k!==was){was=k;size()}else wake()}).observe(cv);
+  new ResizeObserver(wake).observe(document.body);
+  addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse[0]=e.clientX;mouse[1]=e.clientY;mouse[3]=e.buttons?0:performance.now()+1500}},{passive:true});
+  addEventListener('click',e=>{if(!still.matches&&(e.clientX||e.clientY)) shock=[e.clientX,e.clientY,0,1]});
+  cv.addEventListener('webglcontextlost',()=>{root.classList.remove('gl');stages.forEach(s=>s.img&&(s.img.style.opacity=1))});
+  for(const s of stages){
+    if(s.img){const fresh=()=>{s.shape.stale=true;wake()};s.img.addEventListener('load',fresh);continue}
+    s.el.addEventListener('pointerdown',e=>{s.held=[e.clientX,e.clientY,s.spin,s.nod];s.el.setPointerCapture(e.pointerId);$('.tip').classList.add('gone');wake()});
+    s.el.addEventListener('pointermove',e=>{if(!s.held) return;const k=scale(s,s.el.getBoundingClientRect()),n=s.held[2]+(e.clientX-s.held[0])/k;s.vx=s.vx*.6+(n-s.spin)*60*.4;s.spin=n;s.nod=clamp(s.held[3]+(e.clientY-s.held[1])/k,-.9,.9)});
+    for(const k of ['pointerup','pointercancel']) s.el.addEventListener(k,()=>{s.held=null;if(still.matches) s.vx=0});
   }
-  new ResizeObserver(size).observe(cv);
-  new IntersectionObserver(e=>{live=e[0].isIntersecting;if(live){last=performance.now();wake()}}).observe(cv);
-  const at=e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top};
-  cv.addEventListener('pointerdown',e=>{held=[e.clientX,e.clientY,spin,nod];cv.setPointerCapture(e.pointerId);if(cv.id==='globe') document.querySelector('.tip').classList.add('gone')});
-  cv.addEventListener('pointermove',e=>{
-    at(e);over=!held&&e.pointerType==='mouse';
-    if(held){spin=held[2]+(e.clientX-held[0])/R;nod=Math.max(-.9,Math.min(.9,held[3]+(e.clientY-held[1])/R));if(still.matches) wake()}
-  });
-  for(const k of ['pointerup','pointercancel']) cv.addEventListener(k,()=>held=null);
-  cv.addEventListener('pointerleave',()=>over=false);
-  show(scene);
-  return {show};
-}
-
-const GLOBE={pts:globe(),sway:.45,tilt:.2,dot:.0052,pin:onGlobe(...HOME,1.01).slice(0,3)};
-Dots(document.getElementById('globe'),innerWidth<640?2000:3900,GLOBE);
+  root.classList.add('gl');
+  function show(el,shape,time=1.5){
+    const s=stages.find(s=>s.el===el);if(s.shape===shape) return;
+    s.from=s.from&&s.m<1&&s.m>0?halfway(s):s.shape;s.shape=shape;s.m=0;s.time=time;if(shape===S.plane) s.sent=0;wake();
+  }
+  const send=el=>{const s=stages.find(s=>s.el===el);s.sent=.001;wake()};
+  if(!still.matches){const s=stages[0];s.from=S.burst;s.m=0;s.time=2.6}
+  // Build the other shapes while nothing else is happening, then fetch the screenshots early
+  const queue=[...stages.map(s=>s.shape),...Object.values(S)].filter(s=>!s.flat);
+  const idle=()=>{const s=queue.shift();if(!s){stages.forEach(s=>s.img&&(s.img.loading='eager'));return}ready(s);setTimeout(idle,60)};
+  document.fonts.ready.then(()=>setTimeout(idle,900));
+  return {show,send};
+})();
 
 // ---------- The game: act now, or ask first? ----------
 (()=>{
-  const box=document.getElementById('game'),$=s=>box.querySelector(s),N=1400,flat={sway:.3,tilt:0,dot:.0125,flat:true};
+  const box=$('#game'),stage=$('.stage',box),view={show:s=>swarm.show(stage,s)};
   box.hidden=false;
-  // The thief: orange dots that keep running into the open lock
-  const thief=k=>(i,x,y,z,t)=>{if(i>=k) return;const p=(i/k+t*.22)%1;return [1.38-p*1.33,.3+Math.sin(p*9+t)*.1*(1-p)+((i*7%11)-5)*.014,.25,1]};
-  const talk=(i,x,y,z,t)=>[x,y*(.35+.65*Math.abs(Math.sin(t*2.6+x*5))),z,0];
-  const S={
-    open:{...flat,pts:stencil(N,lock(true)),move:thief(90)},
-    worse:{...flat,pts:stencil(N,lock(true)),move:thief(300)},
-    shut:{...flat,pts:stencil(N,lock(false))},
-    gem:{turn:.5,tilt:.12,dot:.0125,pts:gem(N)},
-    gone:{turn:.25,tilt:.3,dot:.0125,pts:spill(N)},
-    safe:{turn:.5,tilt:.36,dot:.0125,pts:[...gem(N-320,.78,0),...ring(320,1.08)]},
-    talk:{...flat,pts:wave(N),move:talk},
-    next:{...flat,pts:stencil(N,glyphNext)},
-    ask:{...flat,pts:stencil(N,glyphAsk)},
-    score:k=>({...flat,pts:stencil(N,g=>{g.font='800 1.3px "DM Sans",sans-serif';g.textAlign='center';g.textBaseline='middle';const w=g.measureText(k+'/3').width,a=g.measureText(k).width;g.textAlign='left';g.fillStyle='#FF5C1A';g.fillText(k,-w/2,.05);g.fillStyle='#fff';g.fillText('/3',a-w/2,.05)})})
-  };
   const Q=[
     {start:S.open,q:'Someone is using your AWS key. 212 AI calls in 3 minutes. Your live app runs on the same key.',
      a:[['Lock it now',S.shut,'That key is dead. Your app may be down too. Now check what the thief left behind.'],
@@ -697,9 +848,7 @@ Dots(document.getElementById('globe'),innerWidth<640?2000:3900,GLOBE);
         ['Ask me first',S.ask,'“Are you sure you want the next song?” You’d switch it off in a day.']],
      mine:'CHASE just does it. It only stops for a button press when it matters, like restarting your PC or clicking Send, Buy or Delete.',id:'chase',name:'CHASE',what:'Next song',does:'just does it'}
   ];
-  document.fonts.load('800 20px Syne','?').then(()=>S.ask.pts=stencil(N,glyphAsk)).catch(()=>{});
   const picks=[];
-  const view=Dots($('canvas'),N,Q[0].start);
   const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls) e.className=cls;if(text) e.textContent=text;return e};
   const link=(href,cls,text)=>{const a=el('a',cls,text);a.href=href;return a};
   const button=(cls,text,fn)=>{const b=el('button',cls,text);b.type='button';b.onclick=fn;return b};
@@ -711,7 +860,7 @@ Dots(document.getElementById('globe'),innerWidth<640?2000:3900,GLOBE);
         view.show(scene);picks[i]=n;
         for(const o of $('.game-btns').children) o.setAttribute('aria-pressed',o===b);
         const row=el('div','game-go');
-        row.append(button('btn-p',i+1<Q.length?'Next question':'Finish',()=>i+1<Q.length?ask(i+1,true):end()),link('#'+k.id,'proj-link','See '+k.name));
+        row.append(button('btn-p',i+1<Q.length?'Next question':'Finish',()=>i+1<Q.length?ask(i+1,true):end()),link('#'+k.id,'lnk','See '+k.name));
         $('.game-a').replaceChildren(el('p','game-out',out),el('p','game-mine',k.mine),row);
       });
       b.setAttribute('aria-pressed','false');return b;
@@ -724,17 +873,91 @@ Dots(document.getElementById('globe'),innerWidth<640?2000:3900,GLOBE);
     if($('.game-grid').getBoundingClientRect().top<62) $('.game-grid').scrollIntoView({block:'start'});
   }
   function end(){
-    const acted=picks.filter(n=>n===0).length;view.show(S.score(acted));
-    $('.game-n').textContent='Your score isn’t right or wrong';
+    const acted=picks.filter(n=>n===0).length;view.show({make:choices([...picks]),sway:.3});
+    $('.game-n').textContent='There’s no right answer';
     $('.game-q').textContent=['You asked first every time.','You let software act once, and asked first twice.','You let software act twice, and asked first once.','You let software act every time.'][acted];
     $('.game-btns').replaceChildren();
     const list=el('dl','game-list');
-    Q.forEach((k,i)=>{const d=el('dd');d.append(el('span','','You: '+k.a[picks[i]][0].toLowerCase()),link('#'+k.id,'',k.name+' '+k.does));list.append(el('dt','',k.what),d)});
+    Q.forEach((k,i)=>{const d=el('dd');d.append(el('span','','You: '+k.a[picks[i]][0].toLowerCase()),link('#'+k.id,'lnk',k.name+' '+k.does));list.append(el('dt','',k.what),d)});
     const row=el('div','game-go');row.append(link('#projects','btn-p','See how I built them'),button('btn-s','Play again',()=>ask(0,true)));
     $('.game-a').replaceChildren(list,el('p','game-mine','It depends on what could go wrong, so each project draws the line in a different place.'),row);
     settle();
   }
   ask(0);
+})();
+
+// ---------- Skills: pick a project, see what it was built with (taken from the code on GitHub) ----------
+(()=>{
+  const USED={
+    'Night Warden':['shut','Python','JS/TS','HTML','CSS','React','LLM/RAG','Git','AWS'],
+    SignerShield:['gem','JS/TS','Solidity','CSS','React','Git'],
+    CHASE:['talk','Python','HTML','LLM/RAG','Git'],
+    ReFound:['grave','JS/TS','SQL','CSS','React','Git']
+  };
+  const tiles=$$('.ti'),stage=$('.sk-side .stage'),note=$('.sk-note'),first=note.textContent,grid=$('.sk-rows');
+  $('.pick').hidden=false;
+  tiles.forEach(t=>t.style.setProperty('--r',(R()*50-25|0)+'deg'));$$('.stack-row').forEach(r=>$$('.ti',r).forEach((t,i)=>t.style.setProperty('--i',i)));
+  $$('.pick button').forEach(b=>b.onclick=()=>{
+    const use=USED[b.textContent];
+    $$('.pick button').forEach(o=>o.setAttribute('aria-pressed',o===b));
+    let k=0;for(const t of tiles){const on=!!use&&use.includes(t.textContent.trim(),1);t.classList.toggle('on',on);t.classList.toggle('off',!!use&&!on);t.style.transitionDelay=on?k++*45+'ms':''}
+    setTimeout(()=>tiles.forEach(t=>t.style.transitionDelay=''),900);
+    note.textContent=use?`${b.textContent}: ${use.slice(1).join(', ')}`:first;
+    swarm.show(stage,S[use?use[0]:'code']);
+  });
+  // Tiles swell near the pointer, like a dock
+  if(still.matches) return;
+  grid.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse') return;
+    const at=tiles.map(t=>{const r=t.getBoundingClientRect();return Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)});
+    tiles.forEach((t,i)=>t.style.setProperty('--k',clamp(1-at[i]/170).toFixed(3)))});
+  grid.addEventListener('pointerleave',()=>tiles.forEach(t=>t.style.setProperty('--k',0)));
+})();
+
+// ---------- Contact: copying the address sends the paper plane off ----------
+(()=>{
+  const b=$('.copy'),stage=$('.contact .stage'),said=$('.said'),mail=$('.mail a').textContent;let timer;
+  b.hidden=false;
+  b.onclick=async()=>{
+    try{await navigator.clipboard.writeText(mail)}catch(e){getSelection().selectAllChildren($('.mail a'));said.textContent=b.textContent='Press Ctrl+C';return}
+    b.textContent='Copied';said.textContent='Email address copied';
+    clearTimeout(timer);swarm.show(stage,S.plane,.4);if(!still.matches) swarm.send(stage);
+    timer=setTimeout(()=>{swarm.show(stage,S.tick,1.2);timer=setTimeout(()=>{swarm.show(stage,S.plane);b.textContent='Copy email';said.textContent=''},3200)},still.matches?0:1150);
+  };
+})();
+
+// ---------- Screenshots open full size ----------
+(()=>{
+  const box=$('#zoom'),big=new Image();box.prepend(big);let from;
+  const swap=(a,b,go)=>{
+    if(!document.startViewTransition||still.matches) return go();
+    a.style.viewTransitionName='shot';
+    document.startViewTransition(()=>{a.style.viewTransitionName='';b.style.viewTransitionName='shot';go()}).finished.finally(()=>b.style.viewTransitionName='');
+  };
+  const shut=()=>swap(big,from,()=>box.close());
+  $$('.shot button').forEach(b=>b.onclick=async()=>{from=$('img',b);big.src=from.getAttribute('src');big.alt=from.alt;await big.decode().catch(()=>{});swap(from,big,()=>{box.showModal();box.scrollLeft=(box.scrollWidth-box.clientWidth)/2})});
+  box.onclick=shut;box.oncancel=e=>{e.preventDefault();shut()};
+})();
+
+// ---------- Menu marker, and the two hover effects ----------
+(()=>{
+  const ul=$('.nav-links'),links=$$('a',ul);
+  const mark=a=>{links.forEach(l=>l===a?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));ul.style.setProperty('--w',a?a.offsetWidth+'px':'0px');if(a) ul.style.setProperty('--x',a.offsetLeft+'px')};
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting) mark(links.find(l=>l.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -54% 0px'});
+  $$('.hero,#game,#projects,#about,#skills,#contact').forEach(s=>spy.observe(s));
+  if(still.matches||!matchMedia('(hover:hover)').matches) return;
+  // The letters of the name lift out of the pointer's way, as the dots do
+  const hero=$('.hero');let at=[];
+  const rest=()=>letters.forEach(l=>l.style.translate=l.style.rotate='');
+  hero.addEventListener('pointerenter',()=>{rest();at=letters.map(l=>[l.offsetLeft+l.offsetWidth/2,l.offsetTop+l.offsetHeight/2])});
+  hero.addEventListener('pointermove',e=>{
+    const o=$('.hero-name').getBoundingClientRect();
+    letters.forEach((l,i)=>{const dx=e.clientX-o.left-at[i][0],k=ease(0,1,1-Math.hypot(dx,(e.clientY-o.top-at[i][1])*1.4)/220);l.style.translate=`0 ${(-.15*k).toFixed(3)}em`;l.style.rotate=(dx>0?-1:1)*Math.min(1,Math.abs(dx)/80)*7*k+'deg'});
+  });
+  hero.addEventListener('pointerleave',rest);
+  $$('.btn-p,.nav-cta,.copy').forEach(b=>{
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.18}px ${(e.clientY-r.top-r.height/2)*.28}px`});
+    b.addEventListener('pointerleave',()=>b.style.translate='');
+  });
 })();
 </script>
 </body>
