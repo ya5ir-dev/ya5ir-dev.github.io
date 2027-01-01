@@ -74,7 +74,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;height:62px;display:flex;ali
 .btn-s:hover{border-color:var(--t3);color:var(--text)}
 
 .hero>*{width:fit-content;position:relative;z-index:1}
-#globe{position:absolute;z-index:0;right:-110px;top:calc(50% - min(28vw,380px));width:min(56vw,760px);height:min(56vw,760px);mask-image:linear-gradient(90deg,rgba(0,0,0,.1) 28%,#000 50%)}
+#globe{position:absolute;z-index:0;right:max(-110px,calc(-5vw - max(0px,100vw - 1240px)/4));top:calc(50% - min(28vw,380px));width:min(56vw,760px);height:min(56vw,760px);mask-image:linear-gradient(90deg,rgba(0,0,0,.1) 28%,#000 50%)}
 main{overflow-x:clip}
 .hero>.tip{position:absolute;right:52px;bottom:56px;font-size:14px;color:var(--t3);transition:opacity .5s;pointer-events:none}
 .hero>.tip.gone{opacity:0}
@@ -586,7 +586,7 @@ function wave(n){return Array.from({length:n},(_,i)=>{const c=i%21;return [(c-10
 function Dots(cv,n,scene){
   const g=cv.getContext('2d'),P=new Float32Array(n*3),T=new Float32Array(n*3),hot=new Uint8Array(n),speed=new Float32Array(n);
   const X=new Float32Array(n),Y=new Float32Array(n),Z=new Float32Array(n),B=new Uint8Array(n);
-  let W=0,H=0,R=0,sc,t=0,last=0,live=false,raf=0,spin=0,nod=0,held=null,mx=0,my=0,push=0,over=false,lag=16,lite=false;
+  let W=0,H=0,R=0,sc,t=0,last=0,live=false,raf=0,spin=0,nod=0,held=null,mx=0,my=0,push=0,over=false,lag=16,lite=false,edge=0;
   for(let i=0;i<n;i++){const a=Math.random()*6.283,r=1.6+Math.random()*1.4;P.set([Math.cos(a)*r,Math.sin(a)*r,Math.random()*2-1],i*3);speed[i]=3+Math.random()*4}
   function show(s){
     sc=s;
@@ -620,7 +620,7 @@ function Dots(cv,n,scene){
         g.fillStyle=g.strokeStyle='#FF5C1A';g.beginPath();g.arc(x,y,5.5,0,7);g.fill();
         g.globalAlpha=1-p;g.lineWidth=1.5;g.beginPath();g.arc(x,y,6+p*20,0,7);g.stroke();g.globalAlpha=1;
         g.font='500 15px "DM Sans",sans-serif';g.lineWidth=5;g.strokeStyle='#0C0C0E';g.lineJoin='round';g.fillStyle='#E8E6E1';
-        const lx=x+92>W?x-86:x+14;g.strokeText('Bengaluru',lx,y+5);g.fillText('Bengaluru',lx,y+5);
+        const lx=x+92>edge?x-86:x+14;g.strokeText('Bengaluru',lx,y+5);g.fillText('Bengaluru',lx,y+5);
       }
     }
   }
@@ -644,6 +644,7 @@ function Dots(cv,n,scene){
   const wake=()=>{if(!raf&&W) raf=requestAnimationFrame(frame)};
   function size(){
     const d=lite?1:Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;R=Math.min(W,H)*.39;
+    edge=document.documentElement.clientWidth-cv.getBoundingClientRect().left; // the globe can reach past the window
     cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);wake();
   }
   new ResizeObserver(size).observe(cv);
