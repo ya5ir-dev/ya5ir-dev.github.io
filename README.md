@@ -10,3 +10,7 @@ My personal site: who I am, what I work with, and case studies of my public proj
 ## Run it
 
 Open `index.html` in a browser. It is one HTML file plus the pictures in `images/`, with nothing to install or build.
+
+## Credits
+
+The land map behind the dot globe comes from NASA imagery, taken from the MIT-licensed `three-globe` package.

@@ -45,7 +45,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;height:62px;display:flex;ali
 .nav-cta:hover{border-color:var(--acc);background:var(--adim);color:var(--acc)}
 
 /* HERO */
-.hero{min-height:100vh;padding:130px 52px 80px;max-width:1240px;margin:0 auto;display:flex;flex-direction:column;justify-content:center}
+.hero{position:relative;min-height:100vh;padding:130px 52px 80px;max-width:1240px;margin:0 auto;display:flex;flex-direction:column;justify-content:center}
 .eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:40px;opacity:0;animation:fup .5s .1s ease forwards}
 .edot{flex-shrink:0;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(34,197,94,.15);animation:dp 2.5s ease-in-out infinite}
 @keyframes dp{0%,100%{box-shadow:0 0 0 3px rgba(34,197,94,.15)}50%{box-shadow:0 0 0 7px rgba(34,197,94,.05)}}
@@ -64,20 +64,51 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;height:62px;display:flex;ali
 .hero-sub span{font-family:var(--d);font-size:clamp(20px,2.8vw,34px);font-weight:700;color:var(--acc);letter-spacing:-.01em}
 .hero-sub .dot{color:var(--t3);font-weight:300;font-size:1.2em}
 
-.hero-bottom{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;opacity:0;animation:fup .65s .75s ease forwards}
+.hero-bottom{max-width:500px;opacity:0;animation:fup .65s .75s ease forwards}
 .hero-desc{font-size:17px;line-height:1.78;color:var(--t2);font-weight:300;max-width:500px}
 .hero-desc strong{font-weight:500;color:var(--text)}
-.hero-right{display:flex;flex-direction:column;align-items:flex-end;gap:24px}
-.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;width:100%;max-width:300px}
-.stat{background:var(--surface);padding:22px 22px 18px}
-.stat-n{position:relative;font-variant-numeric:lining-nums;font-family:var(--d);font-size:44px;font-weight:700;line-height:1;color:var(--text);letter-spacing:-.02em}
-.stat-n sup{position:absolute;top:.2em;font-size:.42em;color:var(--acc)}
-.stat-l{font-family:var(--m);font-size:12px;letter-spacing:.1em;color:var(--t3);margin-top:6px;text-transform:uppercase}
-.hero-cta{display:flex;gap:12px}
+.hero-cta{display:flex;gap:12px;margin-top:32px}
 .btn-p{font-size:14px;font-weight:500;padding:13px 28px;background:var(--acc);color:#000;text-decoration:none;border-radius:8px;transition:opacity .2s,transform .15s;display:inline-flex;align-items:center;gap:8px}
 .btn-p:hover{opacity:.88;transform:translateY(-1px)}
 .btn-s{font-size:14px;font-weight:400;padding:13px 28px;background:transparent;color:var(--t2);border:1px solid var(--line);text-decoration:none;border-radius:8px;transition:border-color .2s,color .2s}
 .btn-s:hover{border-color:var(--t3);color:var(--text)}
+
+.hero>*{width:fit-content;position:relative;z-index:1}
+#globe{position:absolute;z-index:0;right:-110px;top:calc(50% - min(28vw,380px));width:min(56vw,760px);height:min(56vw,760px);mask-image:linear-gradient(90deg,rgba(0,0,0,.1) 28%,#000 50%)}
+main{overflow-x:clip}
+.hero>.tip{position:absolute;right:52px;bottom:56px;font-size:14px;color:var(--t3);transition:opacity .5s;pointer-events:none}
+.hero>.tip.gone{opacity:0}
+canvas{touch-action:pan-y;cursor:grab}
+canvas:active{cursor:grabbing}
+
+/* GAME */
+.game-h{font-family:var(--d);font-size:clamp(30px,4.3vw,62px);font-weight:700;line-height:1.08;letter-spacing:-.025em;max-width:17em;text-wrap:balance}
+.game-h span{color:var(--acc);white-space:nowrap}
+.game-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;margin-top:64px}
+.game-grid{scroll-margin-top:84px}
+.game-grid canvas{width:100%;height:480px;mask-image:linear-gradient(270deg,transparent,#000 11%)}
+.game-text{min-height:480px}
+.game-n{font-size:15px;color:var(--t3);margin-bottom:14px}
+.game-q{font-size:clamp(21px,2vw,27px);line-height:1.42;color:var(--text);outline:none;text-wrap:pretty}
+.game-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.game-btns:empty{display:none}
+button{font-family:var(--b);cursor:pointer}
+button.btn-p{border:0}
+.btn-g{flex:1 1 140px;font-size:17px;font-weight:500;padding:19px 24px;color:var(--text);background:var(--surface);border:1px solid rgba(255,255,255,.2);border-radius:8px;transition:border-color .2s,background .2s,transform .15s}
+.btn-g:hover{border-color:var(--acc)}
+.btn-g:active{transform:scale(.98)}
+.btn-g[aria-pressed=true]{background:var(--adim);border-color:var(--acc)}
+.game-a{margin-top:30px}
+.game-a>*{animation:fup .45s ease both}
+.game-out{font-size:19px;line-height:1.5;font-weight:500;color:var(--text)}
+.game-mine{font-size:16px;line-height:1.7;color:var(--t2);margin-top:12px}
+.game-list{display:grid;grid-template-columns:auto 1fr;gap:14px 28px;font-size:16px;line-height:1.5}
+.game-list dt{color:var(--t3)}
+.game-list dd{display:flex;flex-direction:column;color:var(--text)}
+.game-list a{color:var(--acc);text-decoration:none}
+.game-list a:hover{text-decoration:underline;text-underline-offset:4px}
+.game-list+.game-mine{margin-top:22px}
+.game-go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:26px}
 
 /* DIVIDER */
 .hr{height:1px;background:var(--line);margin:0 52px}
@@ -182,15 +213,14 @@ nav,footer{padding-inline:max(52px,calc((100% - 1136px)/2))}
   .nav-links{gap:26px}
   .hero,.wrap{padding-left:28px;padding-right:28px}
   .hr{margin:0 28px}
-  .hero-bottom{grid-template-columns:1fr;gap:36px}
-  .hero-right{align-items:flex-start}
-  .hero-stats{max-width:100%}
   .about-grid{grid-template-columns:1fr}
   .profile-card{position:static}
   .contact-grid{grid-template-columns:1fr;gap:40px}
   footer{flex-direction:column;gap:10px;text-align:center}
 }
 @media(max-width:800px){
+  .game-grid{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:28px}
+  .game-grid canvas{order:-1;height:250px;mask-image:none}
   .proj-card{grid-template-columns:minmax(0,1fr);gap:24px;padding:32px 24px}
   .lead .proj-body{grid-template-columns:minmax(0,1fr)}
 }
@@ -205,6 +235,10 @@ nav,footer{padding-inline:max(52px,calc((100% - 1136px)/2))}
   .hero-sub .dot{display:none}
   .ti{width:80px}
   .case-grid{grid-template-columns:1fr}
+  .hero{padding-bottom:24px}
+  .hero>.tip{position:relative;right:auto;bottom:auto;margin:4px auto 0}
+  .hero-sub{margin-bottom:28px}
+  #globe{mask-image:none;position:relative;right:auto;top:auto;width:100%;height:340px;margin-top:28px}
 }
 @media(max-width:380px){
   nav{padding:0 14px}
@@ -214,12 +248,19 @@ nav,footer{padding-inline:max(52px,calc((100% - 1136px)/2))}
   .btn-p,.btn-s{white-space:nowrap;padding-inline:20px}
   .proj-name,.lead .proj-name{font-size:24px}
 }
-a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:4px}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:4px}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }
 [id]{scroll-margin-top:62px}
+.proj-card{scroll-margin-top:104px}
+@media(prefers-reduced-motion:no-preference){
+  @supports(animation-timeline:view()){
+    .lead img{animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+    @keyframes grow{from{transform:perspective(1200px) rotateX(14deg) scale(.9);transform-origin:50% 100%}to{transform:none;transform-origin:50% 100%}}
+  }
+}
 </style>
 </head>
 <body>
@@ -256,19 +297,28 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offse
     <span>Builder</span>
   </div>
   <div class="hero-bottom">
-    <p class="hero-desc">
-      I build things that work: <strong>AI tools, security systems, automation and apps</strong>.<br><br>
-      I study Information Technology at Alliance University, and I keep coming back to one question: <strong>when should software act on its own, and when should it ask first?</strong>
-    </p>
-    <div class="hero-right">
-      <div class="hero-stats">
-        <div class="stat"><div class="stat-n">4</div><div class="stat-l">Public projects</div></div>
-        <div class="stat"><div class="stat-n">6<sup>+</sup></div><div class="stat-l">Years building</div></div>
+    <p class="hero-desc">I build things that work: <strong>AI tools, security systems, automation and apps</strong>. I study Information Technology at Alliance University.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-p">View projects →</a>
+      <a href="#contact" class="btn-s">Contact</a>
+    </div>
+  </div>
+  <canvas id="globe" aria-hidden="true"></canvas>
+  <p class="tip" aria-hidden="true">Drag the globe</p>
+</section>
+
+<!-- GAME -->
+<section id="game" class="wrap" aria-labelledby="game-h" hidden>
+  <div class="section">
+    <h2 class="game-h rv" id="game-h">When should software act on its own, and when should it <span>ask first?</span></h2>
+    <div class="game-grid">
+      <div class="game-text">
+        <p class="game-n"></p>
+        <p class="game-q" tabindex="-1"></p>
+        <div class="game-btns"></div>
+        <div class="game-a" aria-live="polite"></div>
       </div>
-      <div class="hero-cta">
-        <a href="#projects" class="btn-p">View projects →</a>
-        <a href="#contact" class="btn-s">Contact</a>
-      </div>
+      <canvas aria-hidden="true"></canvas>
     </div>
   </div>
 </section>
@@ -281,7 +331,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offse
     <div class="sec-hd rv"><span class="sec-num">01</span><h2 class="sec-title">Projects & Case Studies</h2><div class="sec-line"></div></div>
 
     <div class="proj-list">
-      <article class="proj-card lead rv">
+      <article id="night-warden" class="proj-card lead rv">
         <div class="proj-body">
           <div><span class="badge badge-n">Hackathon project</span>
           <div><h3 class="proj-name">Night Warden</h3><div class="proj-code">Incident response for startups on AWS</div></div></div>
@@ -297,7 +347,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offse
           <div><h4>Where it stands</h4><p>39 tests run against a simulated AWS. It does one job, from the alarm to the approved report, and is meant for sandbox accounts with fake data. Built with Harshit Talreja, Divyansh and Abdul, and with AI coding assistance.</p></div>
         </div></details>
       </article>
-      <article class="proj-card rv">
+      <article id="signershield" class="proj-card rv">
         <div class="proj-body">
           <span class="badge badge-n">Test networks only</span>
           <div><h3 class="proj-name">SignerShield</h3><div class="proj-code">A safety layer for Safe multisig wallets</div></div>
@@ -313,7 +363,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offse
           <div><h4>Known limits</h4><p>The delay is fixed when the guard is deployed. Any owner can veto, so one bad owner can also block good changes. It should never be attached to a wallet holding real funds.</p></div>
         </div></details>
       </article>
-      <article class="proj-card rv">
+      <article id="chase" class="proj-card rv">
         <div class="proj-body">
           <span class="badge badge-a">Active build</span>
           <div><h3 class="proj-name">CHASE</h3><div class="proj-code">A voice assistant that runs on your own PC</div></div>
@@ -329,7 +379,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offse
           <div><h4>Credit and limits</h4><p>CHASE is a modified version of <a class="proj-link" href="https://github.com/FatihMakes/Mark-LV" target="_blank" rel="noopener">Mark LV by FatihMakes</a>. It understands spoken English, and replies are slow without a graphics card.</p></div>
         </div></details>
       </article>
-      <article class="proj-card rv">
+      <article id="refound" class="proj-card rv">
         <div class="proj-body">
           <span class="badge badge-n">Code is public</span>
           <div><h3 class="proj-name">ReFound</h3><div class="proj-code">A searchable library of failed startups</div></div>
@@ -371,6 +421,8 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offse
         <div class="card-row"><span class="card-k">Archetype</span><span class="card-v">Builder / Analyst</span></div>
         <div class="card-row"><span class="card-k">Primary OS</span><span class="card-v">Kali Linux</span></div>
         <div class="card-row"><span class="card-k">Core Lang</span><span class="card-v">Python + TypeScript</span></div>
+        <div class="card-row"><span class="card-k">Public projects</span><span class="card-v">4</span></div>
+        <div class="card-row"><span class="card-k">Building for</span><span class="card-v">6+ years</span></div>
         <div class="card-row"><span class="card-k">Status</span><span class="card-v g">Always learning</span></div>
       </div>
     </div>
@@ -475,6 +527,214 @@ const obs = new IntersectionObserver(entries => {
 },{threshold:0.05});
 document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
 
+// ---------- Dot shapes: each is a list of [x, y, z, hot], roughly inside a unit sphere ----------
+// Land map: 180x90 cells of 2 degrees, one bit each. From NASA imagery, see README.
+const LAND=Uint8Array.from(atob('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMA/AP8BAAAAAAAAAAAAAAAAAAAAAAD4/////wcAAAAAAAACAAAAAAAAAAAAgP/5//8PAPADAAAAwAIAAAAAAAAAwADEh////wAABAAAAABgAAAAAAAAAAAgUD8A/v8PAAAAAAwA/H8AGAAAAAAA8LPvD8D/fwAAAAAwIPz//wMDAACAAQD4w/4H+P8HAAAAAAL7/////xsAgP///3+68YD/HwAA/B+A///////////w/////x9++B8AAOD/8//7////////jP////+/6QE/gAcA38///////////w/w/////wAc4AEAAHz+//////////9/gP////8HeAAcAADg5/3/////////9ADgAf7/f4AvAAAAAH78////////H8QAAACA//8f8AcAAIBB4////////38ABwAAAPD//5//AQAAFAT/////////A3AAAAAA/v//+T8AAGDj//////////8BAwAAAMD/////AwAAsP//////////LwAAAAAA+P///2MAAAD+//////////8CAAAAAAD///s/AAAA4P//////////BwAAAAAA8P+//AcAAAD+/uHz/////z8AAAAAAAD///sHAAAA/JgPPP//////MQAAAAAA8P//PwAAAMBH8v/n/////wcBAAAAAAD///8BAAAAPgD7f/7///8xEAAAAAAA4P//DwAAAMBxAP//////f8YAAAAAAAD8//8AAAAA+AcA//////8jBwAAAAAAgP//AwAAAMD/APD/////fwgAAAAAAADw/x8AAAAA/n////////8HAAAAAAAAAPwDAwAAAOD////7////fwAAAAAAAACgHyAAAACA//9/f/7///8DAAAAAAAAAPQBAAAAAPz//+8v+P//HwAAAAAAAAAAHiAAAADA/////g////8EAAAAAAAAAOAhCAAAAPz//99/4D//AAAAAAAAAAAAPAMEAADA////+Qf84AcAAAAAAAAAAAA/AAAAAPz//78fgAf+QAAAAAAAAAAAAA8AAADA////+wA4gA8EAAAAAAAAAADAAAAAAPz///8BgAP4AQAAAAAAAAAAAAgOAACA////7wAwgAwAAAAAAAAAAAAA8w8AAPj///8HAAEIAAEAAAAAAAAAAID/AQAA////fwBAAAEQAAAAAAAAAAAA+P8AAGDg//8DAAA0GAAAAAAAAAAAAID/HwAAAPj/HwAAgMIBAAAAAAAAAAAA/P8BAACA//8AAAA4HgAAAAAAAAAAAMD/fwAAAPi/BwAAAOMFAQAAAAAAAAAA/P8/AACA/z8AAABgbvABAAAAAAAAAOD//w8AAPD/AwAAAAQAfAAAAAAAAAAA/P//AQAA/z8AAACAA4APAAAAAAAAAID//w8AAOD/AwAAAAAAgAAAAAAAAAAA+P//AAAA/j8AAAAAAAAAAAAAAAAAAAD//wcAAPD/QwAAAACAIwAAAAAAAAAA8P9/AAAA/z8GAAAAAD8GAAAAAAAAAAD8/wMAAPD/cQAAAAD4fwAAAAAAAAAAgP8/AAAA/w8HAAAAgP8HAAAAAAAAAAD4/wMAAOD/MAAAAAD//wEAAAAAAAAAgP8PAAAA/g8DAAAA+P8fAAAAAAAAAAD4PwAAAOB/EAAAAID//wMAAAAAAAAAgP8DAAAA/AMAAAAA+P9/AAAAAAAAAAD8HwAAAMA/AAAAAID//wcAAAAAAAAAwP8AAAAA+AEAAAAA8P9/AAAAAAAAAAD8DwAAAIAPAAAAAAAP/gMAAAAAAAAAwD8AAAAAAAAAAAAAEIAfAAAAAAAAAAD+AwAAAAAAAAAAAAAA8AEAAAAAAAAA4A8AAAAAAAAAAAAAAAAAAAYAAAAAAAA+AAAAAAAAAAAAAAAAgAAQAAAAAAAA4AMAAAAAAAAAAAAAAAAIgAEAAAAAAAAeAAAAAAAAAAAAAAAAAAAMAAAAAAAA4AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAB4APj/3/8DAAAAAAAAAAD0AAAAAABA/P/v/////w8AAAAAAAAA4A8AAPD/////////////PwAAAAAA/Mf/AADw//////////////8HAADg/8f//w8AwP//////////////DwAA/f//////H8D///////////////8A////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////'),c=>c.charCodeAt(0));
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+const HOME=[77.6,13]; // Bengaluru, lon and lat
+const onGlobe=(lon,lat,r=1)=>{const a=(lon-HOME[0])*Math.PI/180,b=lat*Math.PI/180;return [r*Math.cos(b)*Math.sin(a),-r*Math.sin(b),r*Math.cos(b)*Math.cos(a),0]};
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function globe(){
+  const out=[],M=13500;
+  for(let i=0;i<M;i++){
+    const lat=Math.asin(1-2*(i+.5)/M)*180/Math.PI,lon=(i*137.50776)%360-180;
+    const c=Math.min(89,(90-lat)/2|0)*180+Math.min(179,(lon+180)/2|0);
+    if(LAND[c>>3]>>(c&7)&1) out.push(onGlobe(lon,lat));
+  }
+  return mix(out);
+}
+// Draw something on a small canvas and turn it into a grid of dots. Orange paint gives orange dots.
+function stencil(n,draw){
+  const c=document.createElement('canvas');c.width=c.height=240;
+  const g=c.getContext('2d',{willReadFrequently:true});g.translate(120,120);g.scale(100,100);
+  g.fillStyle=g.strokeStyle='#fff';draw(g);
+  const d=g.getImageData(0,0,240,240).data;let area=0;
+  for(let i=3;i<d.length;i+=4) if(d[i]>127) area++;
+  const s=Math.sqrt(area/n),out=[];
+  for(let y=s/2;y<240;y+=s) for(let x=s/2;x<240;x+=s){
+    const i=((y|0)*240+(x|0))*4;
+    if(d[i+3]>127) out.push([(x-120)/100,(y-120)/100,(Math.random()-.5)*.16,d[i+2]<128?1:0]);
+  }
+  return mix(out);
+}
+const lock=open=>g=>{
+  g.lineWidth=.17;g.save();
+  if(open){g.translate(.36,-.02);g.rotate(.5);g.translate(-.36,.02)}
+  g.beginPath();g.moveTo(-.36,-.02);g.lineTo(-.36,-.42);g.arc(0,-.42,.36,Math.PI,0);g.lineTo(.36,-.02);g.stroke();g.restore();
+  g.beginPath();g.roundRect(-.62,-.06,1.24,.96,.12);g.fill();
+  g.globalCompositeOperation='destination-out';
+  g.beginPath();g.arc(0,.34,.13,0,7);g.fill();g.fillRect(-.05,.36,.1,.28);
+};
+const glyphNext=g=>{for(const x of [-.72,-.02]){g.beginPath();g.moveTo(x,-.55);g.lineTo(x+.68,0);g.lineTo(x,.55);g.fill()}g.fillRect(.68,-.55,.16,1.1)};
+const glyphAsk=g=>{g.fillStyle='#FF5C1A';g.font='800 2px Syne,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('?',0,.08)};
+// An eight-sided coin shape, like the one Ethereum uses
+function gem(n,k=1,hot=.14){
+  const out=[];
+  for(let i=0;i<n;i++){
+    let a=Math.random(),b=Math.random();if(a+b>1){a=1-a;b=1-b}
+    const sx=i&1?1:-1,sy=i&2?1:-1,sz=i&4?1:-1;
+    out.push([a*sx*.66*k,(1-a-b)*sy*k,b*sz*.66*k,Math.random()<hot?1:0]);
+  }
+  return out;
+}
+function ring(n,r){return Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return [Math.cos(a)*r,0,Math.sin(a)*r,1]})}
+function spill(n){return Array.from({length:n},()=>{const a=Math.random()*6.283,r=Math.sqrt(Math.random())*.92;return [Math.cos(a)*r,.66+Math.random()*.05,Math.sin(a)*r,1]})}
+function wave(n){return Array.from({length:n},(_,i)=>{const c=i%21;return [(c-10)/10.5,(Math.random()*2-1)*(.18+.72*Math.exp(-((c-10)**2)/38)),(Math.random()-.5)*.14,c===10?1:0]})}
+
+// ---------- Draws one cloud of dots and moves it from shape to shape ----------
+function Dots(cv,n,scene){
+  const g=cv.getContext('2d'),P=new Float32Array(n*3),T=new Float32Array(n*3),hot=new Uint8Array(n),speed=new Float32Array(n);
+  const X=new Float32Array(n),Y=new Float32Array(n),Z=new Float32Array(n),B=new Uint8Array(n);
+  let W=0,H=0,R=0,sc,t=0,last=0,live=false,raf=0,spin=0,nod=0,held=null,mx=0,my=0,push=0,over=false,lag=16,lite=false;
+  for(let i=0;i<n;i++){const a=Math.random()*6.283,r=1.6+Math.random()*1.4;P.set([Math.cos(a)*r,Math.sin(a)*r,Math.random()*2-1],i*3);speed[i]=3+Math.random()*4}
+  function show(s){
+    sc=s;
+    for(let i=0;i<n;i++){const p=s.pts[i%s.pts.length];T[i*3]=p[0];T[i*3+1]=p[1];T[i*3+2]=p[2];hot[i]=p[3];
+      const m=still.matches&&s.move&&s.move(i,p[0],p[1],p[2],0);if(m&&m[3]){T.set(m.slice(0,3),i*3);hot[i]=1}}
+    if(still.matches){P.set(T);frame(0)}
+  }
+  function project(x,y,z,cy,sy,cp,sp){
+    const x1=x*cy+z*sy,z1=z*cy-x*sy,y1=y*cp+z1*sp,z2=z1*cp-y*sp,k=3.6/(3.6-z2);
+    return [W/2+x1*k*R,H/2+y1*k*R,z2,k];
+  }
+  function draw(){
+    const yaw=(still.matches?0:sc.turn?t*sc.turn:Math.sin(t*.35)*sc.sway)+spin,pit=sc.tilt+nod;
+    const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit),dot=Math.max(1.1,R*sc.dot);
+    g.clearRect(0,0,W,H);
+    for(let i=0;i<n;i++){
+      let [x,y,z,k]=project(P[i*3],P[i*3+1],P[i*3+2],cy,sy,cp,sp);
+      if(push>.01){const dx=x-mx,dy=y-my,d=Math.hypot(dx,dy),q=R*.34;if(d<q&&d>0){const f=(1-d/q)**2*q*.5*push/d;x+=dx*f;y+=dy*f}}
+      X[i]=x;Y[i]=y;Z[i]=dot*k;
+      const a=sc.flat?4:Math.max(0,Math.min(5,(z+1)*3|0));B[i]=a*2+hot[i];
+    }
+    for(let b=0;b<12;b++){
+      g.globalAlpha=[.1,.16,.3,.55,.82,1][b>>1];g.fillStyle=b&1?'#FF5C1A':'#E8E6E1';
+      for(let i=0;i<n;i+=lite?2:1) if(B[i]===b){g.beginPath();g.arc(X[i],Y[i],Z[i],0,6.283);g.fill()}
+    }
+    g.globalAlpha=1;
+    if(sc.pin){
+      const [x,y,z]=project(...sc.pin,cy,sy,cp,sp);
+      if(z>.15){
+        const p=still.matches?.5:(t*.6)%1;
+        g.fillStyle=g.strokeStyle='#FF5C1A';g.beginPath();g.arc(x,y,5.5,0,7);g.fill();
+        g.globalAlpha=1-p;g.lineWidth=1.5;g.beginPath();g.arc(x,y,6+p*20,0,7);g.stroke();g.globalAlpha=1;
+        g.font='500 15px "DM Sans",sans-serif';g.lineWidth=5;g.strokeStyle='#0C0C0E';g.lineJoin='round';g.fillStyle='#E8E6E1';
+        const lx=x+92>W?x-86:x+14;g.strokeText('Bengaluru',lx,y+5);g.fillText('Bengaluru',lx,y+5);
+      }
+    }
+  }
+  function frame(now){
+    raf=0;const gap=now-last||16,dt=Math.min(.05,gap/1000);last=now;
+    // Slow device: draw every second dot, at normal resolution
+    if(!lite&&!still.matches&&(lag+=(Math.min(gap,120)-lag)*.06)>34){lite=true;size()}
+    if(!still.matches){
+      t+=dt;
+      for(let i=0;i<n;i++){
+        const e=1-Math.exp(-speed[i]*dt),j=i*3;let x=T[j],y=T[j+1],z=T[j+2];
+        if(sc.move){const m=sc.move(i,x,y,z,t);if(m){if(m[3]){P[j]=m[0];P[j+1]=m[1];P[j+2]=m[2];hot[i]=1;continue}x=m[0];y=m[1];z=m[2]}}
+        P[j]+=(x-P[j])*e;P[j+1]+=(y-P[j+1])*e;P[j+2]+=(z-P[j+2])*e;
+      }
+      push+=((over?1:0)-push)*Math.min(1,dt*6);
+      if(!held){const b=Math.exp(-dt*.7);spin*=b;nod*=b}
+    }
+    draw();
+    if(live&&!still.matches) raf=requestAnimationFrame(frame);
+  }
+  const wake=()=>{if(!raf&&W) raf=requestAnimationFrame(frame)};
+  function size(){
+    const d=lite?1:Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;R=Math.min(W,H)*.39;
+    cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);wake();
+  }
+  new ResizeObserver(size).observe(cv);
+  new IntersectionObserver(e=>{live=e[0].isIntersecting;if(live){last=performance.now();wake()}}).observe(cv);
+  const at=e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top};
+  cv.addEventListener('pointerdown',e=>{held=[e.clientX,e.clientY,spin,nod];cv.setPointerCapture(e.pointerId);if(cv.id==='globe') document.querySelector('.tip').classList.add('gone')});
+  cv.addEventListener('pointermove',e=>{
+    at(e);over=!held&&e.pointerType==='mouse';
+    if(held){spin=held[2]+(e.clientX-held[0])/R;nod=Math.max(-.9,Math.min(.9,held[3]+(e.clientY-held[1])/R));if(still.matches) wake()}
+  });
+  for(const k of ['pointerup','pointercancel']) cv.addEventListener(k,()=>held=null);
+  cv.addEventListener('pointerleave',()=>over=false);
+  show(scene);
+  return {show};
+}
+
+const GLOBE={pts:globe(),sway:.45,tilt:.2,dot:.0052,pin:onGlobe(...HOME,1.01).slice(0,3)};
+Dots(document.getElementById('globe'),innerWidth<640?2000:3900,GLOBE);
+
+// ---------- The game: act now, or ask first? ----------
+(()=>{
+  const box=document.getElementById('game'),$=s=>box.querySelector(s),N=1400,flat={sway:.3,tilt:0,dot:.0125,flat:true};
+  box.hidden=false;
+  // The thief: orange dots that keep running into the open lock
+  const thief=k=>(i,x,y,z,t)=>{if(i>=k) return;const p=(i/k+t*.22)%1;return [1.38-p*1.33,.3+Math.sin(p*9+t)*.1*(1-p)+((i*7%11)-5)*.014,.25,1]};
+  const talk=(i,x,y,z,t)=>[x,y*(.35+.65*Math.abs(Math.sin(t*2.6+x*5))),z,0];
+  const S={
+    open:{...flat,pts:stencil(N,lock(true)),move:thief(90)},
+    worse:{...flat,pts:stencil(N,lock(true)),move:thief(300)},
+    shut:{...flat,pts:stencil(N,lock(false))},
+    gem:{turn:.5,tilt:.12,dot:.0125,pts:gem(N)},
+    gone:{turn:.25,tilt:.3,dot:.0125,pts:spill(N)},
+    safe:{turn:.5,tilt:.36,dot:.0125,pts:[...gem(N-320,.78,0),...ring(320,1.08)]},
+    talk:{...flat,pts:wave(N),move:talk},
+    next:{...flat,pts:stencil(N,glyphNext)},
+    ask:{...flat,pts:stencil(N,glyphAsk)},
+    score:k=>({...flat,pts:stencil(N,g=>{g.font='800 1.3px "DM Sans",sans-serif';g.textAlign='center';g.textBaseline='middle';const w=g.measureText(k+'/3').width,a=g.measureText(k).width;g.textAlign='left';g.fillStyle='#FF5C1A';g.fillText(k,-w/2,.05);g.fillStyle='#fff';g.fillText('/3',a-w/2,.05)})})
+  };
+  const Q=[
+    {start:S.open,q:'Someone is using your AWS key. 212 AI calls in 3 minutes. Your live app runs on the same key.',
+     a:[['Lock it now',S.shut,'That key is dead. Your app may be down too. Now check what the thief left behind.'],
+        ['Ask me first',S.worse,'Your app stays up. The thief keeps going until you answer.']],
+     mine:'Night Warden lets you choose for each key. New keys start on “ask first”.',id:'night-warden',name:'Night Warden',what:'Stolen key',does:'lets you choose for each key'},
+    {start:S.gem,q:'Your team wallet has enough signatures to send. The screen shows a normal transfer.',
+     a:[['Send it now',S.gone,'It wasn’t a transfer. It swapped the wallet’s code, and now the wallet is empty. Bybit was hit this way.'],
+        ['Make it wait',S.safe,'An owner looks closer, sees it would swap the wallet’s code, and blocks it.']],
+     mine:'SignerShield lets routine payments through. Risky ones wait, and any one owner can block them. It runs on test networks for now.',id:'signershield',name:'SignerShield',what:'Risky transaction',does:'makes it wait'},
+    {start:S.talk,q:'You say, “Hey Chase, next song.”',
+     a:[['Just do it',S.next,'Next song. Nobody wants a pop-up for that.'],
+        ['Ask me first',S.ask,'“Are you sure you want the next song?” You’d switch it off in a day.']],
+     mine:'CHASE just does it. It only stops for a button press when it matters, like restarting your PC or clicking Send, Buy or Delete.',id:'chase',name:'CHASE',what:'Next song',does:'just does it'}
+  ];
+  document.fonts.load('800 20px Syne','?').then(()=>S.ask.pts=stencil(N,glyphAsk)).catch(()=>{});
+  const picks=[];
+  const view=Dots($('canvas'),N,Q[0].start);
+  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls) e.className=cls;if(text) e.textContent=text;return e};
+  const link=(href,cls,text)=>{const a=el('a',cls,text);a.href=href;return a};
+  const button=(cls,text,fn)=>{const b=el('button',cls,text);b.type='button';b.onclick=fn;return b};
+  function ask(i,focus){
+    const k=Q[i];view.show(k.start);
+    $('.game-n').textContent=`Question ${i+1} of ${Q.length}`;$('.game-q').textContent=k.q;$('.game-a').replaceChildren();
+    $('.game-btns').replaceChildren(...k.a.map(([label,scene,out],n)=>{
+      const b=button('btn-g',label,()=>{
+        view.show(scene);picks[i]=n;
+        for(const o of $('.game-btns').children) o.setAttribute('aria-pressed',o===b);
+        const row=el('div','game-go');
+        row.append(button('btn-p',i+1<Q.length?'Next question':'Finish',()=>i+1<Q.length?ask(i+1,true):end()),link('#'+k.id,'proj-link','See '+k.name));
+        $('.game-a').replaceChildren(el('p','game-out',out),el('p','game-mine',k.mine),row);
+      });
+      b.setAttribute('aria-pressed','false');return b;
+    }));
+    if(focus) settle();
+  }
+  // Move focus to the new question, and bring the picture back if it has scrolled under the menu
+  function settle(){
+    $('.game-q').focus({preventScroll:true});
+    if($('.game-grid').getBoundingClientRect().top<62) $('.game-grid').scrollIntoView({block:'start'});
+  }
+  function end(){
+    const acted=picks.filter(n=>n===0).length;view.show(S.score(acted));
+    $('.game-n').textContent='Your score isn’t right or wrong';
+    $('.game-q').textContent=['You asked first every time.','You let software act once, and asked first twice.','You let software act twice, and asked first once.','You let software act every time.'][acted];
+    $('.game-btns').replaceChildren();
+    const list=el('dl','game-list');
+    Q.forEach((k,i)=>{const d=el('dd');d.append(el('span','','You: '+k.a[picks[i]][0].toLowerCase()),link('#'+k.id,'',k.name+' '+k.does));list.append(el('dt','',k.what),d)});
+    const row=el('div','game-go');row.append(link('#projects','btn-p','See how I built them'),button('btn-s','Play again',()=>ask(0,true)));
+    $('.game-a').replaceChildren(list,el('p','game-mine','It depends on what could go wrong, so each project draws the line in a different place.'),row);
+    settle();
+  }
+  ask(0);
+})();
 </script>
 </body>
 </html>
